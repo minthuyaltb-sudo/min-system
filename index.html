@@ -374,7 +374,7 @@ body:not([data-view=tasks]) #chips{display:none}
 .trhero .wtabs button{background:rgba(255,255,255,.16);color:rgba(255,255,255,.85)}.trhero .wtabs button[aria-selected=true]{background:#fff;color:#1b4fd6}
 .gto{display:block;font-size:12px;font-weight:800;color:var(--sub);margin-bottom:1px}.trhero .gto{color:rgba(255,255,255,.75)}
 .gadd .gto-in{flex:0 0 34%}.gsub{margin:2px 0 0;font-size:12.5px;font-weight:600;color:var(--sub)}.trhero .gsub{color:rgba(255,255,255,.8)}.gnote{display:block;font-size:12.5px;font-weight:600;color:var(--sub);margin-top:2px}.trhero .gnote{color:rgba(255,255,255,.8)}
-.offbar{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:12px 14px;margin:16px 0 8px;box-shadow:var(--shadow)}.offbar>svg{flex:none;width:22px;height:22px;color:var(--sub)}.offbar div{flex:1;min-width:0}.offbar b{display:block;font-size:15px;font-weight:800}.offbar span{display:block;font-size:13px;color:var(--sub);font-weight:600}.offbar.old>svg,.offbar.old span{color:#f76707}.offbar .svbtn{flex:none}
+.offwrap{margin:16px 0 8px}.offwrap .offbar{margin:0 0 10px}.offbar{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:12px 14px;margin:16px 0 8px;box-shadow:var(--shadow)}.offbar>svg{flex:none;width:22px;height:22px;color:var(--sub)}.offbar div{flex:1;min-width:0}.offbar b{display:block;font-size:15px;font-weight:800}.offbar span{display:block;font-size:13px;color:var(--sub);font-weight:600}.offbar.old>svg,.offbar.old span{color:#f76707}.offbar .svbtn{flex:none}
 .wempty{margin:10px 2px 4px;font-size:14px;font-weight:600;color:var(--sub)}.trhero .wempty{color:rgba(255,255,255,.8)}
 .prx{border:0;background:none;color:var(--sub);font-size:20px;width:36px;height:36px;border-radius:10px;cursor:pointer;opacity:.6}.prx:hover{opacity:1;background:var(--bg)}
 .pradd{display:flex;gap:8px;margin-top:6px}.pradd input{flex:1;min-width:0;font-size:16px;font-family:inherit;border:2px solid var(--track);border-radius:12px;padding:0 12px;min-height:44px;color:var(--ink);background:var(--card)}.pradd input:focus{outline:none;border-color:var(--blue)}
@@ -1522,8 +1522,9 @@ $("qs").addEventListener("submit",e=>{e.preventDefault();if(!Array.isArray(qs))q
 let DL=null;const OFFK="min-offline-at";
 const offAt=()=>{try{return +localStorage.getItem(OFFK)||0}catch(e){return 0}};
 const agoTxt=ms=>{const m=Math.round((Date.now()-ms)/60000);if(m<2)return "just now";if(m<60)return m+" min ago";const h=Math.round(m/60);if(h<24)return h+" h ago";const d=Math.round(h/24);return d+" day"+(d>1?"s":"")+" ago"};
-const drawOff=()=>{const b=$("offbar");if(!b)return;if(!DL||offView!=="tasks"){b.hidden=true;return}const t=offAt(),old=!t||Date.now()-t>3*864e5;b.hidden=false;b.className="offbar"+(old?" old":"");
-  b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><div><b>Offline copy</b><span>${t?(old?"Old · ":"")+"saved "+agoTxt(t):"Not saved yet · view your system with no internet"}</span></div><button type="button" class="svbtn${old?" pri":""}" data-offsave="1">${t?"Update":"Save"}</button>`};
+const drawOff=()=>{const b=$("offbar");if(!b)return;if(!DL||offView!=="tasks"){b.hidden=true;return}const t=offAt(),old=!t||Date.now()-t>3*864e5;b.hidden=false;b.className="offwrap";
+  b.innerHTML=`<div class="offbar${old?" old":""}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><div><b>Offline copy</b><span>${t?(old?"Old · ":"")+"saved "+agoTxt(t):"Not saved yet · view your system with no internet"}</span></div><button type="button" class="svbtn${old?" pri":""}" data-offsave="1">${t?"Update":"Save"}</button></div>
+  <div class="offbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><div><b>Move to the offline app</b><span>Saves min-system-data.json for the new app</span></div><button type="button" class="svbtn pri" data-export="1">Export</button></div>`};
 const offHTML=()=>{
   const E=x=>esc(x==null?"":String(x)),now=new Date(),stamp=now.toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
   const tl=t=>{const p=prog(t);return `<li class="${p.full?"ok":""}"><div><b>${t.time?`<span class="tm">${E(t.time)}${t.end?"–"+E(t.end):""}</span> `:""}${E(t.title)}</b>${t.cat?`<i class="${E(t.cat)}">${t.cat==="work"?"Work":"Personal"}</i>`:""}</div>
@@ -1561,7 +1562,8 @@ i{font-style:normal;font-size:11px;font-weight:700;border-radius:6px;padding:1px
 <h2 id="res">Research</h2>${rH||`<p class="em">Nothing yet.</p>`}
 <h2 id="feel">Feelings (latest 8)</h2>${fH||`<p class="em">Nothing yet.</p>`}
 <p class="em" style="margin-top:30px">To change anything, open the system online. Tap "Update" there to refresh this copy.</p></div></body></html>`};
-$("offbar").addEventListener("click",async e=>{if(!e.target.closest("[data-offsave]")||!DL)return;
+$("offbar").addEventListener("click",async e=>{if(e.target.closest("[data-export]")&&DL){try{const st=snapState();await DL.save({filename:"min-system-data.json",data:JSON.stringify({v:1,exported:Date.now(),state:st,money:mExport()})});toast("Exported. Now import it in the new app")}catch(err){if(!err||err.code!=="declined")toast("Couldn't export. Try again")}return}
+  if(!e.target.closest("[data-offsave]")||!DL)return;
   try{await DL.save({filename:`Min-system-offline.html`,data:offHTML()});try{localStorage.setItem(OFFK,String(Date.now()))}catch(_){}drawOff();toast("Offline copy saved")}
   catch(err){const c=err&&err.code;if(c==="declined")return;toast(c==="host_unavailable"?"This app can't save files. Try in a browser.":c==="rate_limited"?"Please wait a moment and try again":"Couldn't save the offline copy")}});
 (async()=>{try{if(!window.claude||!window.claude.use)return;DL=await window.claude.use("downloads");drawOff()}catch(e){}})();
@@ -1641,7 +1643,7 @@ $("ach").addEventListener("submit",e=>{if(e.target.id!=="acform")return;e.preven
   if(achEdit==="new")ach.push({id:"a"+Date.now(),...v});else{const q=ach.find(x=>x.id===achEdit);if(q)Object.assign(q,v)}
   achEdit=null;buzz();save();drawAch();toast("Saved")});
 
-let drawMoney=()=>{},mAttach=()=>{};
+let drawMoney=()=>{},mAttach=()=>{},mExport=()=>null;
 {
 // ================= Money =================
 const MKEY="min-money-v1",CATS=["Food","Transport","Daily goods","Shopping","Study","Phone / Internet","Rent / Bills","Fun","Gift","Other"];
@@ -1842,7 +1844,7 @@ $("money").addEventListener("click",e=>{
     mChange(sp.acc,sp.amt,`spend deleted: ${sp.cat} ${sp.note}`.trim());mCommit(`${sp.cat} ${jy(sp.amt)} deleted, back to ${sp.acc}`,mUndoTo(s));return}
 });
 
-mAttach=(db,uid)=>{mref=db.doc("data/users/"+uid+"/money");
+mExport=()=>M;mAttach=(db,uid)=>{mref=db.doc("data/users/"+uid+"/money");
   mref.onSnapshot(snap=>{if(snap.metadata.hasPendingWrites)return;
     if(!snap.exists){if(M&&!snap.metadata.fromCache)mPush();return}
     const d=snap.data();if(!d||!Array.isArray(d.accounts))return;
@@ -1949,7 +1951,7 @@ const loadData=async()=>{if(loading)return;loading=true;
   if(w&&JSON.stringify(w)!==JSON.stringify(W)){W=w;ch=true}
   if(r&&JSON.stringify(r)!==JSON.stringify(R)){R=r;roomBuilt=false;ch=true}
   loading=false;if(ch)render()};
-const APP_VERSION="2026-12-06.1";
+const APP_VERSION="2026-12-06.2";
 let verShown=false;
 const checkVersion=async()=>{if(verShown)return;try{const t=await fetch("index.html?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"");const m=t.match(/APP_VERSION="([^"]+)"/);
   if(m&&m[1]!==APP_VERSION){verShown=true;const b=document.createElement("button");b.className="upd";b.type="button";b.innerHTML="<b>New version ready</b><span>Tap to update</span>";b.onclick=()=>location.reload();document.body.appendChild(b)}}catch(e){}};
