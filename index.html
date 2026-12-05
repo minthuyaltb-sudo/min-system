@@ -883,7 +883,7 @@ const merge3=(b,l,r)=>{b=b||{};const o={};
   ["phoneOut","phoneIn","phonePick","phoneSaved"].forEach(k=>{o[k]=SJ(l[k])!==SJ(b[k])?l[k]:r[k]});
   o.seen=[...new Set([...(r.seen||[]),...(l.seen||[])])];return o};
 const setSync=(st,t)=>{const el=$("sync");el.dataset.s=st;el.lastChild.textContent=t};
-const push=async()=>{if(!ref)return;if(!srv){return}if(busy){again=true;return}busy=true;setSync("saving","Saving");
+const push=async()=>{if(!ref)return;if(!srv){return}if(!base&&(srv.updatedAt||0)>0){return}if(busy){again=true;return}busy=true;setSync("saving","Saving");
   try{let st=snapState();const merged=base&&(srv.updatedAt||0)!==(base.updatedAt||0);
     if(merged||!base){st=merge3(base||srv,st,srv);adopt(st)}
     stamp=Math.max(Date.now(),(srv.updatedAt||0)+1);st=snapState();
@@ -1951,7 +1951,7 @@ const loadData=async()=>{if(loading)return;loading=true;
   if(w&&JSON.stringify(w)!==JSON.stringify(W)){W=w;ch=true}
   if(r&&JSON.stringify(r)!==JSON.stringify(R)){R=r;roomBuilt=false;ch=true}
   loading=false;if(ch)render()};
-const APP_VERSION="2026-12-06.2";
+const APP_VERSION="2026-12-06.3";
 let verShown=false;
 const checkVersion=async()=>{if(verShown)return;try{const t=await fetch("index.html?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"");const m=t.match(/APP_VERSION="([^"]+)"/);
   if(m&&m[1]!==APP_VERSION){verShown=true;const b=document.createElement("button");b.className="upd";b.type="button";b.innerHTML="<b>New version ready</b><span>Tap to update</span>";b.onclick=()=>location.reload();document.body.appendChild(b)}}catch(e){}};
@@ -1977,7 +1977,7 @@ load();render();tick();const timer=setInterval(tick,30000);
     if(stamp&&(d.updatedAt||0)===stamp){srv=d;if(!unsynced){base=clone(d);if(!busy)setSync("ok","Synced")}return}
     srv=d;
     if(!bkDone){bkDone=true;(async()=>{try{const bk=db.doc("data/users/"+uid+"/bk-"+TODAY),b=await bk.get();if(!b.exists)await bk.set(d)}catch(e){}})()}
-    if(unsynced){push();return}
+    if(unsynced&&base){push();return}
     if(base&&(d.updatedAt||0)===(base.updatedAt||0)){if(!busy)setSync("ok","Synced");return}
     const added=adopt(d);base=clone(d);local();render();if(added){unsynced=true;push()}else if(!busy)setSync("ok","Synced");
   },()=>{clearTimeout(wait);setSync("off","Not synced")});
