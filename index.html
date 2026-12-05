@@ -1567,10 +1567,20 @@ $("offbar").addEventListener("click",async e=>{if(e.target.closest("[data-export
   try{await DL.save({filename:`Min-system-offline.html`,data:offHTML()});try{localStorage.setItem(OFFK,String(Date.now()))}catch(_){}drawOff();toast("Offline copy saved")}
   catch(err){const c=err&&err.code;if(c==="declined")return;toast(c==="host_unavailable"?"This app can't save files. Try in a browser.":c==="rate_limited"?"Please wait a moment and try again":"Couldn't save the offline copy")}});
 (async()=>{try{if(!window.claude||!window.claude.use)return;DL=await window.claude.use("downloads");drawOff()}catch(e){}})();
+
+/* ---- inbox: items Claude adds for Min (offline app only; applied once, tracked in doneAt) ---- */
+window.minInboxApplied=name=>!!doneAt["_ib_"+name];
+window.minApplyInbox=(name,ops)=>{if(doneAt["_ib_"+name]||!Array.isArray(ops))return false;
+  const get=f=>({tasks,plans,trips,ach,feels,qs,res})[f],put=(f,v)=>{if(f==="tasks")tasks=v;else if(f==="plans")plans=v;else if(f==="trips")trips=v;else if(f==="ach")ach=v;else if(f==="feels")feels=v;else if(f==="qs")qs=v;else if(f==="res")res=v};
+  let n=0;ops.forEach(o=>{try{let a=get(o.f);if(!Array.isArray(a)){a=[];put(o.f,a)}
+    if(o.t==="add"&&o.v&&o.v.id&&!a.some(x=>x&&x.id===o.v.id)){a.push(o.v);if(o.f==="tasks"&&Array.isArray(seen)&&!seen.includes(o.v.id))seen.push(o.v.id);n++}
+    else if(o.t==="set"){const it=a.find(x=>x&&x.id===o.id);if(it){it[o.k]=o.v;n++}}
+    else if(o.t==="del"){const i=a.findIndex(x=>x&&x.id===o.id);if(i>=0){a.splice(i,1);n++}}}catch(e){}});
+  doneAt["_ib_"+name]=Date.now();save();render();if(n)toast(n===1?"Claude added 1 update":"Claude added "+n+" updates");return true};
 let MOB=null,mobLoading=false;
 const drawMob=()=>{
   const el=$("mob");
-  if(!MOB){el.innerHTML=`<div class="plhd"><h2>Mobile data</h2><p>Loading…</p></div>`;if(!mobLoading){mobLoading=true;fetch("mobile.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{MOB=d&&Array.isArray(d.d)?d:{d:[]};if(filter==="mob")drawMob()}).catch(()=>{MOB={d:[]};if(filter==="mob")drawMob()})}return}
+  if(!MOB){el.innerHTML=`<div class="plhd"><h2>Mobile data</h2><p>Loading…</p></div>`;if(!mobLoading){mobLoading=true;(window.minGetEnc?window.minGetEnc("mobile"):Promise.resolve(null)).then(d=>{MOB=d&&Array.isArray(d.d)?d:{d:[]};if(filter==="mob")drawMob()}).catch(()=>{MOB={d:[]};if(filter==="mob")drawMob()})}return}
   const D=MOB.d;if(!D.length){el.innerHTML=`<div class="plhd"><h2>Mobile data</h2></div><div class="empty">No data yet.</div>`;return}
   const MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],f2=v=>v>=10?v.toFixed(1):v.toFixed(2);
   const byM={};D.forEach(([d,v])=>{const m=d.slice(0,7);(byM[m]=byM[m]||{s:0,n:0,max:0,maxd:""});const o=byM[m];o.s+=v;o.n++;if(v>o.max){o.max=v;o.maxd=d}});
@@ -1942,7 +1952,7 @@ const drawWeight=()=>{
   }));
 };
 
-const getJ=(f,ok)=>fetch(f+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>d&&ok(d)?d:null).catch(()=>null);
+const getJ=(f,ok)=>(window.minGetEnc?window.minGetEnc(f.replace(".json","")):Promise.resolve(null)).then(d=>d&&ok(d)?d:null).catch(()=>null);
 let loading=false;
 const loadData=async()=>{if(loading)return;loading=true;
   const [c,w,r]=await Promise.all([getJ("commute.json",d=>Array.isArray(d.days)&&d.days.length),getJ("weight.json",d=>Array.isArray(d.w)&&d.w.length),getJ("room.json",d=>Array.isArray(d.day)&&d.day.length)]);
@@ -1951,7 +1961,7 @@ const loadData=async()=>{if(loading)return;loading=true;
   if(w&&JSON.stringify(w)!==JSON.stringify(W)){W=w;ch=true}
   if(r&&JSON.stringify(r)!==JSON.stringify(R)){R=r;roomBuilt=false;ch=true}
   loading=false;if(ch)render()};
-const APP_VERSION="2026-12-06.3";
+const APP_VERSION="2026-12-06.4";
 let verShown=false;
 const checkVersion=async()=>{if(verShown)return;try{const t=await fetch("index.html?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"");const m=t.match(/APP_VERSION="([^"]+)"/);
   if(m&&m[1]!==APP_VERSION){verShown=true;const b=document.createElement("button");b.className="upd";b.type="button";b.innerHTML="<b>New version ready</b><span>Tap to update</span>";b.onclick=()=>location.reload();document.body.appendChild(b)}}catch(e){}};
@@ -1980,6 +1990,7 @@ load();render();tick();const timer=setInterval(tick,30000);
     if(unsynced&&base){push();return}
     if(base&&(d.updatedAt||0)===(base.updatedAt||0)){if(!busy)setSync("ok","Synced");return}
     const added=adopt(d);base=clone(d);local();render();if(added){unsynced=true;push()}else if(!busy)setSync("ok","Synced");
+    try{window.minOnSynced&&window.minOnSynced()}catch(e){}
   },()=>{clearTimeout(wait);setSync("off","Not synced")});
 }catch(e){setSync("off","Not synced")}})();
 }
