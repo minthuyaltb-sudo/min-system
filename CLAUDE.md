@@ -1,0 +1,12 @@
+# Min's Life System — offline app (GitHub Pages + Firebase)
+
+Live: https://minthuyaltb-sudo.github.io/min-system/ (PWA; data in Firebase project `min-system`, Firestore `users/<uid>/docs/{state,money,keys}`).
+No personal data in plain text in this repo. Everything personal is encrypted to the app's public key (`claude-key.json`).
+
+## Claude: how to change Min's data
+- **"update my data"** (weight / room / commute / mobile): build the JSON files as before, then
+  `python3 tools/enc.py claude-key.json weight.json data/weight.enc` (same for room, commute, mobile), commit, push.
+- **"add … to my system"** (feeling, task, plan, question, present…): write a list of ops to a temp file, run
+  `python3 tools/inbox.py ops.json`, commit `inbox/`, push. The app applies it once when it next opens online.
+  Item shapes match the app's state (e.g. feel: {id:"f<ms>",at:<ms>,done:0,mood,about,next,text}).
+- App code: index.html is generated from the claude.ai artifact page + Firebase shim `fb.js` (built from entry.js with esbuild). Bump `const C=` in sw.js on each code change.
