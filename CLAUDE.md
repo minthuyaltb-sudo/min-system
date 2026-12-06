@@ -4,7 +4,8 @@ Live: https://minthuyaltb-sudo.github.io/min-system/ (PWA; data in Firebase proj
 No personal data in plain text in this repo. Everything personal is encrypted to the app's public key (`claude-key.json`).
 
 ## Claude: how to change Min's data
-- **"update my data"** (weight / room / commute / mobile): build the JSON files as before, then
+- Mobile data: Min types daily GB in the app (Me → Mobile data → Add usage, stored in state.mobIn). data/mobile.enc only holds the old txt history.
+- **"update my data"** (weight / room / commute): build the JSON files as before, then
   `python3 tools/enc.py claude-key.json weight.json data/weight.enc` (same for room, commute, mobile), commit, push.
 - **"add … to my system"** (feeling, task, plan, question, present…): write a list of ops to a temp file, run
   `python3 tools/inbox.py ops.json`, commit `inbox/`, push. The app applies it once when it next opens online.

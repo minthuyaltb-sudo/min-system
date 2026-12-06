@@ -510,6 +510,10 @@ body:not([data-view=tasks]) #chips{display:none}
 .histhd{display:flex;align-items:flex-start;gap:12px;margin:18px 4px 4px}.histhd h2{margin:0;font-size:22px;font-weight:900;letter-spacing:-.03em}.histhd p{margin:4px 0 0;color:var(--sub);font-size:13.5px;font-weight:600}
 .histhd .go{flex:none;margin:0;border:0;background:var(--blue-soft);color:var(--blue);font-weight:800;font-size:14px;min-height:40px;padding:0 14px;border-radius:12px;cursor:pointer;font-family:inherit}
 .later.hist{margin-top:10px;background:none;box-shadow:none;border:2px dashed var(--track)}
+.mobadd{background:var(--card);border-radius:20px;padding:14px;margin:12px 0;box-shadow:var(--shadow)}.mobadd .mbt{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}.mobadd .mbt b{font-size:16px;font-weight:800}.mobadd .mbt span{font-size:13px;color:var(--sub);font-weight:600}
+.mobadd .mbr{display:flex;gap:8px;align-items:flex-end}.mobadd label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:800;color:var(--sub);flex:1;min-width:0}.mobadd label.gb{flex:0 0 92px}
+.mobadd input{font-size:16px;font-family:inherit;border:2px solid var(--track);border-radius:12px;padding:0 10px;min-height:46px;color:var(--ink);background:var(--card);width:100%;box-sizing:border-box}.mobadd input:focus{outline:none;border-color:var(--blue)}.mobadd .svbtn{min-height:46px;flex:none}
+.mobadd .mbh{margin:8px 2px 0;font-size:13px;color:var(--sub);font-weight:600}
 .mobhero{background:linear-gradient(160deg,#22b8cf,#1971c2 80%);color:#fff;border-radius:28px;padding:22px 20px 18px;margin-top:8px;position:relative;overflow:hidden}
 .mobhero::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.08)}.mobhero>*{position:relative;z-index:1}
 .mobhero p{margin:0;font-size:14px;font-weight:700;opacity:.85}.mobhero h2{margin:4px 0 4px;font-size:44px;font-weight:900;letter-spacing:-.04em;line-height:1.1}.mobhero h2 small{font-size:20px;font-weight:800}
@@ -834,7 +838,7 @@ const START=[
   {id:"shoes",col:"ongoing",icon:"shoe",title:"Buy new shoes",note:"All Star bottom is very thin and has holes.",steps:["Buy new shoes"]},
   {id:"fea",col:"ongoing",icon:"mesh",title:"Learn finite element analysis",note:"To understand my research more.",steps:["Learn finite element analysis"]}
 ];
-let editId=null,W=null,C=null,tcat="all",pickCat="personal",phonePick="18p",phoneSaved=0,plans=[],ach=[],feels=[],res=null,qs=[],doneAt={},trips=null,tripEdit=null,tripKind="personal",planEdit=null,editSaved=false,lastTask="today",phoneOut=[],phoneIn=[],phz="all",R=null,metric="t",roomBuilt=false,tasks,ticks,filter="today",showDone=false,pick="today",pickIco="star",undo=null,tt=0;
+let editId=null,W=null,C=null,tcat="all",pickCat="personal",phonePick="18p",phoneSaved=0,plans=[],ach=[],feels=[],res=null,qs=[],doneAt={},mobIn={},trips=null,tripEdit=null,tripKind="personal",planEdit=null,editSaved=false,lastTask="today",phoneOut=[],phoneIn=[],phz="all",R=null,metric="t",roomBuilt=false,tasks,ticks,filter="today",showDone=false,pick="today",pickIco="star",undo=null,tt=0;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let seen=[],stamp=0,dirty=false,ref=null,busy=false,again=false,base=null,srv=null,unsynced=false;
@@ -863,13 +867,13 @@ const fixes=()=>{let ch=false;const c=tasks.find(t=>t.id==="clothes");
   {const sk=trips.find(t=>t.id==="tr1795763732056");if(sk&&sk.kind==="business"&&!sk.kfix){sk.kind="both";sk.kfix=1;ch=true}}
   if(!Array.isArray(res)){res=[{id:"lim",title:"Limitations (weaknesses)",items:[{id:"i1",t:"Strong simplification of the geometry of the oral cavity and the tongue"}]}];ch=true}
   return ch};
-const adopt=d=>{tasks=d.tasks;ticks=d.ticks||{};phoneOut=Array.isArray(d.phoneOut)?d.phoneOut:[];phoneIn=Array.isArray(d.phoneIn)?d.phoneIn:[];phonePick=typeof d.phonePick==="string"||d.phonePick===null?d.phonePick:"18p";phoneSaved=+d.phoneSaved||0;plans=Array.isArray(d.plans)?d.plans:[];ach=Array.isArray(d.ach)?d.ach:[];feels=Array.isArray(d.feels)?d.feels:[];qs=Array.isArray(d.qs)?d.qs:[];res=Array.isArray(d.res)?d.res:null;doneAt=d.doneAt&&typeof d.doneAt==="object"?d.doneAt:{};trips=Array.isArray(d.trips)?d.trips:null;seen=Array.isArray(d.seen)?d.seen:START.map(t=>t.id).filter(id=>!NEW_IDS.includes(id));stamp=d.updatedAt||0;const a=seedMerge();return fixes()||a};
+const adopt=d=>{tasks=d.tasks;ticks=d.ticks||{};phoneOut=Array.isArray(d.phoneOut)?d.phoneOut:[];phoneIn=Array.isArray(d.phoneIn)?d.phoneIn:[];phonePick=typeof d.phonePick==="string"||d.phonePick===null?d.phonePick:"18p";phoneSaved=+d.phoneSaved||0;plans=Array.isArray(d.plans)?d.plans:[];ach=Array.isArray(d.ach)?d.ach:[];feels=Array.isArray(d.feels)?d.feels:[];qs=Array.isArray(d.qs)?d.qs:[];res=Array.isArray(d.res)?d.res:null;doneAt=d.doneAt&&typeof d.doneAt==="object"?d.doneAt:{};mobIn=d.mobIn&&typeof d.mobIn==="object"?d.mobIn:{};trips=Array.isArray(d.trips)?d.trips:null;seen=Array.isArray(d.seen)?d.seen:START.map(t=>t.id).filter(id=>!NEW_IDS.includes(id));stamp=d.updatedAt||0;const a=seedMerge();return fixes()||a};
 const load=()=>{try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.tasks)){
   let rb=null;try{rb=JSON.parse(localStorage.getItem(KEY+"-base"))}catch(e){}
   base=null;if(rb&&Array.isArray(rb.tasks)){adopt(rb);base=snapState();base.updatedAt=rb.updatedAt||0}
   const ch=adopt(d);if(!base)base=snapState();
   unsynced=!!d.unsynced||!!ch;if(ch)local();return}}catch(e){}tasks=clone(START);ticks={};seen=START.map(t=>t.id);stamp=0;fixes();base=null;unsynced=false};
-const snapState=()=>JSON.parse(JSON.stringify({tasks,ticks,seen,phoneOut,phoneIn,phonePick,phoneSaved,plans,trips,ach,feels,res,qs,doneAt,updatedAt:stamp}));
+const snapState=()=>JSON.parse(JSON.stringify({tasks,ticks,seen,phoneOut,phoneIn,phonePick,phoneSaved,plans,trips,ach,feels,res,qs,doneAt,mobIn,updatedAt:stamp}));
 const local=()=>{try{const st=snapState();st.unsynced=unsynced;localStorage.setItem(KEY,JSON.stringify(st));if(base)localStorage.setItem(KEY+"-base",JSON.stringify(base))}catch(e){}};
 // 3-way merge: keep changes from both this device and the server, so one stale device can never wipe the other's data
 const SJ=x=>JSON.stringify(x===undefined?null:x);
@@ -879,7 +883,7 @@ const mergeArr=(b,l,r)=>{if(!Array.isArray(r))return l;if(!Array.isArray(l))retu
 const mergeMap=(b,l,r)=>{b=b||{};l=l||{};const out=Object.assign({},r||{});Object.keys(l).forEach(k=>{if(!(k in b)||SJ(l[k])!==SJ(b[k]))out[k]=l[k]});Object.keys(b).forEach(k=>{if(!(k in l))delete out[k]});return out};
 const merge3=(b,l,r)=>{b=b||{};const o={};
   ["tasks","plans","trips","ach","feels","res","qs"].forEach(k=>{o[k]=mergeArr(b[k],l[k],r[k])});
-  ["ticks","doneAt"].forEach(k=>{o[k]=mergeMap(b[k],l[k],r[k])});
+  ["ticks","doneAt","mobIn"].forEach(k=>{o[k]=mergeMap(b[k],l[k],r[k])});
   ["phoneOut","phoneIn","phonePick","phoneSaved"].forEach(k=>{o[k]=SJ(l[k])!==SJ(b[k])?l[k]:r[k]});
   o.seen=[...new Set([...(r.seen||[]),...(l.seen||[])])];return o};
 const setSync=(st,t)=>{const el=$("sync");el.dataset.s=st;el.lastChild.textContent=t};
@@ -1581,7 +1585,13 @@ let MOB=null,mobLoading=false;
 const drawMob=()=>{
   const el=$("mob");
   if(!MOB){el.innerHTML=`<div class="plhd"><h2>Mobile data</h2><p>Loading…</p></div>`;if(!mobLoading){mobLoading=true;(window.minGetEnc?window.minGetEnc("mobile"):Promise.resolve(null)).then(d=>{MOB=d&&Array.isArray(d.d)?d:{d:[]};if(filter==="mob")drawMob()}).catch(()=>{MOB={d:[]};if(filter==="mob")drawMob()})}return}
-  const D=MOB.d;if(!D.length){el.innerHTML=`<div class="plhd"><h2>Mobile data</h2></div><div class="empty">No data yet.</div>`;return}
+  const mm={};MOB.d.forEach(([d,v])=>{mm[d]=v});Object.keys(mobIn||{}).forEach(d=>{const v=mobIn[d];if(v===null||v===""||v<0)delete mm[d];else mm[d]=+v});
+  const D=Object.keys(mm).sort().map(d=>[d,mm[d]]);
+  const yd=addDays(TODAY,-1),fd=mobDate||yd,has=mm[fd];
+  const form=`<form class="mobadd" id="mobform"><div class="mbt"><b>Add usage</b><span>from Rakuten Link</span></div>
+    <div class="mbr"><label><span>Date</span><input type="date" id="mob-d" value="${fd}" max="${TODAY}" required></label><label class="gb"><span>GB</span><input id="mob-g" type="number" inputmode="decimal" step="0.01" min="0" max="99" placeholder="0.00" value="${has!=null&&mobDate?has:""}" required></label><button type="submit" class="svbtn pri">Save</button></div>
+    <p class="mbh">${has!=null?`${fd===yd?"Yesterday":dayShort(fd)} already has <b>${has} GB</b>. Saving replaces it.`:`${fd===yd?"Yesterday":dayShort(fd)} · no entry yet`}</p></form>`;
+  if(!D.length){el.innerHTML=`<div class="plhd"><h2>Mobile data</h2></div>${form}<div class="empty">No data yet.</div>`;return}
   const MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],f2=v=>v>=10?v.toFixed(1):v.toFixed(2);
   const byM={};D.forEach(([d,v])=>{const m=d.slice(0,7);(byM[m]=byM[m]||{s:0,n:0,max:0,maxd:""});const o=byM[m];o.s+=v;o.n++;if(v>o.max){o.max=v;o.maxd=d}});
   const months=Object.keys(byM).sort(),cur=months[months.length-1],prev=months[months.length-2],c=byM[cur],p=prev?byM[prev]:null;
@@ -1595,13 +1605,19 @@ const drawMob=()=>{
     `<line x1="0" x2="${W}" y1="${ay.toFixed(1)}" y2="${ay.toFixed(1)}" stroke="#e64980" stroke-width="1.5" stroke-dasharray="4 3"/>`+
     [0,Math.floor(L.length/2),L.length-1].map(i=>`<text x="${(i*lw+lw/2).toFixed(1)}" y="${H-2}" text-anchor="middle" class="mbx">${+L[i][0].slice(5,7)}/${+L[i][0].slice(8)}</text>`).join("");
   const top=D.slice().sort((a,b)=>b[1]-a[1]).slice(0,3);
-  el.innerHTML=`<section class="mobhero"><p>${mName(cur)} so far</p><h2>${f2(c.s)}<small> GB</small></h2><span>${c.n} day${c.n>1?"s":""} · last entry ${+last[0].slice(5,7)}/${+last[0].slice(8)} (${f2(last[1])} GB)</span>
+  el.innerHTML=form+`<section class="mobhero"><p>${mName(cur)} so far</p><h2>${f2(c.s)}<small> GB</small></h2><span>${c.n} day${c.n>1?"s":""} · last entry ${+last[0].slice(5,7)}/${+last[0].slice(8)} (${f2(last[1])} GB)</span>
       <div class="mobst"><div><span>Daily average</span><b>${f2(c.s/c.n)} GB</b></div>${p?`<div><span>${mName(prev)} total</span><b>${f2(p.s)} GB</b></div><div><span>${mName(prev)} daily avg</span><b>${f2(p.s/p.n)} GB</b></div>`:""}</div></section>
     <section class="msec"><div class="mh"><h3>By month</h3><small>GB</small></div><svg class="mobch" viewBox="0 -6 ${W} ${H+6}" role="img" aria-label="Mobile data by month">${mbars}</svg>${months.some(m=>byM[m].n<20)?`<p class="mnone">* not a full month of data</p>`:""}</section>
     <section class="msec"><div class="mh"><h3>Last 30 days</h3><small><span style="color:#e64980">- - -</span> average ${f2(avg)} GB/day</small></div><svg class="mobch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Daily mobile data, last 30 days">${dbars}</svg></section>
+    <section class="msec"><div class="mh"><h3>Last entries</h3></div>${D.slice(-5).reverse().map(([d,v])=>`<div class="mrow static"><span class="mrt"><span>${dayShort(d)}</span></span><b>${f2(v)} GB</b></div>`).join("")}</section>
     <section class="msec"><div class="mh"><h3>Biggest days</h3></div>${top.map(([d,v])=>`<div class="mrow static"><span class="mrt"><span>${dayShort(d)} ${d.slice(0,4)}</span></span><b>${f2(v)} GB</b></div>`).join("")}</section>`;
 };
 
+let mobDate=null;
+$("mob").addEventListener("change",e=>{if(e.target.id==="mob-d"){mobDate=e.target.value||null;drawMob();const g=$("mob-g");if(g)g.focus()}});
+$("mob").addEventListener("submit",e=>{if(e.target.id!=="mobform")return;e.preventDefault();const d=$("mob-d").value,v=parseFloat($("mob-g").value);
+  if(!d||!(v>=0)||v>99)return;mobIn=mobIn||{};const old=mobIn[d];mobIn[d]=Math.round(v*100)/100;mobDate=null;buzz();save();drawMob();
+  toast(`${d===addDays(TODAY,-1)?"Yesterday":dayShort(d)}: ${mobIn[d]} GB saved`,()=>{if(old===undefined)delete mobIn[d];else mobIn[d]=old;save();drawMob()})});
 const ACH_T={work:["Publication","Co-author article","Presentation","Co-presenter","Newsletter","Lecture / webinar","Award","Grant","Other"],personal:["Certificate","Award","Milestone","Course","Other"]};
 const ACH_C={"Publication":"#3182f6","Co-author article":"#4dabf7","Presentation":"#7048e8","Co-presenter":"#9775fa","Newsletter":"#0ca678","Lecture / webinar":"#1098ad","Award":"#f59f00","Grant":"#e8590c","Certificate":"#0ca678","Milestone":"#e64980","Course":"#3182f6","Other":"#868e96"};
 let achArea="work",achEdit=null,achType=null,achF="all";
@@ -1961,7 +1977,7 @@ const loadData=async()=>{if(loading)return;loading=true;
   if(w&&JSON.stringify(w)!==JSON.stringify(W)){W=w;ch=true}
   if(r&&JSON.stringify(r)!==JSON.stringify(R)){R=r;roomBuilt=false;ch=true}
   loading=false;if(ch)render()};
-const APP_VERSION="2026-12-06.4";
+const APP_VERSION="2026-12-06.5";
 let verShown=false;
 const checkVersion=async()=>{if(verShown)return;try{const t=await fetch("index.html?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"");const m=t.match(/APP_VERSION="([^"]+)"/);
   if(m&&m[1]!==APP_VERSION){verShown=true;const b=document.createElement("button");b.className="upd";b.type="button";b.innerHTML="<b>New version ready</b><span>Tap to update</span>";b.onclick=()=>location.reload();document.body.appendChild(b)}}catch(e){}};
