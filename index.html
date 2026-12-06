@@ -510,6 +510,13 @@ body:not([data-view=tasks]) #chips{display:none}
 .histhd{display:flex;align-items:flex-start;gap:12px;margin:18px 4px 4px}.histhd h2{margin:0;font-size:22px;font-weight:900;letter-spacing:-.03em}.histhd p{margin:4px 0 0;color:var(--sub);font-size:13.5px;font-weight:600}
 .histhd .go{flex:none;margin:0;border:0;background:var(--blue-soft);color:var(--blue);font-weight:800;font-size:14px;min-height:40px;padding:0 14px;border-radius:12px;cursor:pointer;font-family:inherit}
 .later.hist{margin-top:10px;background:none;box-shadow:none;border:2px dashed var(--track)}
+.stkrow{display:flex;justify-content:flex-end;margin-top:6px}.stk{border:0;background:none;color:var(--sub);font-size:13px;font-weight:700;padding:6px 4px;cursor:pointer;font-family:inherit}.stk:hover{color:var(--ink)}
+.stuckf{margin-top:12px;background:var(--bg);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}.stuckf b{font-size:14px;font-weight:800}
+.stuckf .swhy,.stuckf .sdays{display:flex;flex-wrap:wrap;gap:6px}.stuckf .swhy button,.stuckf .sdays button{border:2px solid var(--track);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;min-height:40px}
+.stuckf [aria-pressed=true]{border-color:var(--blue)!important;background:var(--blue-soft)!important;color:var(--blue)!important}
+.stuckf label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:800;color:var(--sub)}.stuckf input{font-size:16px;font-family:inherit;border:2px solid var(--track);border-radius:12px;padding:0 10px;min-height:44px;color:var(--ink);background:var(--card)}.stuckf input:focus{outline:none;border-color:var(--blue)}
+.parkinfo{margin-top:10px;background:var(--bg);border-radius:14px;padding:10px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}.parkinfo span{flex:1 1 100%;font-size:14px;font-weight:700;overflow-wrap:anywhere}.parkinfo small{flex:1;font-size:13px;color:var(--sub);font-weight:600}
+.parkback{margin:8px 0 0;font-size:13px;font-weight:700;color:#e8590c;overflow-wrap:anywhere}
 .mobadd{background:var(--card);border-radius:20px;padding:14px;margin:12px 0;box-shadow:var(--shadow)}.mobadd .mbt{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}.mobadd .mbt b{font-size:16px;font-weight:800}.mobadd .mbt span{font-size:13px;color:var(--sub);font-weight:600}
 .mobadd .mbr{display:flex;gap:8px;align-items:flex-end}.mobadd label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:800;color:var(--sub);flex:1;min-width:0}.mobadd label.gb{flex:0 0 92px}
 .mobadd input{font-size:16px;font-family:inherit;border:2px solid var(--track);border-radius:12px;padding:0 10px;min-height:46px;color:var(--ink);background:var(--card);width:100%;box-sizing:border-box}.mobadd input:focus{outline:none;border-color:var(--blue)}.mobadd .svbtn{min-height:46px;flex:none}
@@ -769,7 +776,9 @@ let TODAY=iso(new Date());
   const th=[];for(let i=0;i<=200;i++)th.push(i/200);
   new IntersectionObserver(es=>{const e=es[es.length-1],b=e.boundingClientRect,v=e.intersectionRect;if(!b.height)return;
     let off=e.isIntersecting?Math.round(b.bottom-v.bottom):0;if(off<0||off>b.height*.4)off=0;io=off;set()},{threshold:th}).observe(sn)})();
-const bucket=t=>t.due?(t.due<TODAY?(prog(t).full?"past":"today"):t.due===TODAY?"today":t.due===addDays(TODAY,1)?"tomorrow":"upcoming"):t.col==="break"?"upcoming":"someday";
+const isParked=t=>!!(t&&t.park&&t.park.until>TODAY&&!prog(t).full);
+const bucket=t=>isParked(t)?"parked":bucket0(t);
+const bucket0=t=>t.due?(t.due<TODAY?(prog(t).full?"past":"today"):t.due===TODAY?"today":t.due===addDays(TODAY,1)?"tomorrow":"upcoming"):t.col==="break"?"upcoming":"someday";
 const VIEWS=[{id:"today",name:"Today"},{id:"tomorrow",name:"Tomorrow"},{id:"upcoming",name:"Upcoming"},{id:"someday",name:"Someday"},{id:"cal",name:"Calendar"}];
 let calSel=null,calMon=null,lastNonCal="today",offView="tasks";
 const WHEN=[["today","Today"],["tomorrow","Tomorrow"],["date","Pick a date"],["break","Before break"],["someday","Someday"]];
@@ -921,8 +930,18 @@ const card=(t,showDue)=>{
     </div>
     ${t.note?`<p class="note">${esc(t.note)}</p>`:""}
     ${t.id==="phone"?`<button class="golink" type="button" data-f="phone">My plan: ${(PHONES.find(q=>q.id===phonePick)||{name:"iPhone"}).name} 256GB<span>See plan ›</span></button>`:""}
+    ${t.park&&!isParked(t)&&!full?`<p class="parkback">⏸ Was stuck${t.park.note?` · ${esc(t.park.note)}`:""}</p>`:""}
     <ul>${t.steps.map((s,i)=>`<li><label><input class="ck" type="checkbox" data-k="${esc(t.id)}:${i}"${ticks[t.id+":"+i]?" checked":""}><span>${esc(s)}</span></label></li>`).join("")}</ul>
+    ${isParked(t)?`<div class="parkinfo"><span>${PARK_WHY[t.park.why]?PARK_WHY[t.park.why][0]:"⏸"} ${t.park.note?esc(t.park.note):"Parked"}</span><small>Back on ${dayShort(t.park.until)}</small><button type="button" class="svbtn" data-unpark="${esc(t.id)}">Bring back now</button></div>`:full?"":stuckOpen===t.id?stuckForm(t):`<div class="stkrow"><button type="button" class="stk" data-stuck="${esc(t.id)}">Stuck?</button></div>`}
   </article>`};
+const PARK_WHY={how:["🤔","I don't know how","My question","What exactly don't you know?"],wait:["⏳","Waiting for someone","Waiting for","Who or what? e.g. Hori sensei's reply"],big:["🧱","Too big","Tiny first step (5 min)","e.g. Open the file and read page 1"]};
+let stuckOpen=null,stuckWhy="how",stuckDays=3,stuckTxt="";
+const stuckForm=t=>{const W=PARK_WHY[stuckWhy],opts=[[1,"Tomorrow"],[3,"In 3 days"],[7,"In 1 week"]];
+  return `<form class="stuckf" data-stuckf="${esc(t.id)}"><b>Why is it stuck?</b>
+    <div class="swhy">${Object.keys(PARK_WHY).map(k=>`<button type="button" data-swhy="${k}" aria-pressed="${k===stuckWhy}">${PARK_WHY[k][0]} ${PARK_WHY[k][1]}</button>`).join("")}</div>
+    <label>${W[2]}<input id="stuck-t" maxlength="300" placeholder="${W[3]}" value="${esc(stuckTxt)}" required></label>
+    <b>Show it again</b><div class="sdays">${opts.map(([d,l])=>`<button type="button" data-sdays="${d}" aria-pressed="${d===stuckDays}">${l}</button>`).join("")}</div>
+    <div class="plfb"><button type="button" class="svbtn" data-scancel="1">Cancel</button><button type="submit" class="svbtn pri">Park it</button></div></form>`};
 
 const VIEW_IDS=VIEWS.map(v=>v.id);
 const openN=a=>a.filter(t=>!prog(t).full).length;
@@ -955,7 +974,7 @@ const calHTML=vis=>{
 };
 const render=()=>{
   TODAY=iso(new Date());
-  if(!VIEW_IDS.includes(filter)&&filter!=="done"&&!["room","phone","school","weight","trips","money","ach","feel","res","mob","qs"].includes(filter))filter="today";
+  if(!VIEW_IDS.includes(filter)&&filter!=="done"&&filter!=="parked"&&!["room","phone","school","weight","trips","money","ach","feel","res","mob","qs"].includes(filter))filter="today";
   document.body.dataset.view=["room","phone","school","weight","trips","money","ach","feel","res","mob","qs"].includes(filter)?filter:"tasks";
   $("room").hidden=filter!=="room";$("phone").hidden=filter!=="phone";$("school").hidden=filter!=="school";$("weight").hidden=filter!=="weight";$("trips").hidden=filter!=="trips";if(filter==="trips")drawTrips();$("money").hidden=filter!=="money";if(filter==="money")drawMoney();$("ach").hidden=filter!=="ach";if(filter==="ach")drawAch();$("feel").hidden=filter!=="feel";if(filter==="feel")drawFeel();$("res").hidden=filter!=="res";if(filter==="res")drawRes();$("mob").hidden=filter!=="mob";if(filter==="mob")drawMob();$("qs").hidden=filter!=="qs";if(filter==="qs")drawQs();if(filter==="weight")drawWeight();if(filter==="phone")drawPhone();if(filter==="school")drawSchool();
   const cur=VIEW_IDS.includes(filter)?filter:lastTask;
@@ -998,13 +1017,17 @@ const render=()=>{
   const later=openN(vis.filter(inV("upcoming"))),tmr=openN(vis.filter(inV("tomorrow")));
   const foot=cur==="today"&&open.length&&(tmr||later)?(tmr?`<button class="later" type="button" data-f="tomorrow">${tmr} task${tmr>1?"s":""} tomorrow<span>See Tomorrow ›</span></button>`:`<button class="later" type="button" data-f="upcoming">${later} more coming up<span>See Upcoming ›</span></button>`):"";
   if(filter==="room")drawRoom();
-  const histBtn=`<button class="later hist" type="button" data-f="done">Completed history<span>See all ›</span></button>`;
+  const nPark=vis.filter(isParked).length;
+  const histBtn=(nPark?`<button class="later hist" type="button" data-f="parked">⏸ Parked · ${nPark} stuck task${nPark>1?"s":""}<span>See ›</span></button>`:"")+`<button class="later hist" type="button" data-f="done">Completed history<span>See all ›</span></button>`;
   if(filter==="done"){
     const D=vis.filter(t=>prog(t).full).map(t=>({t,at:doneAt[t.id]||0})).sort((a,b)=>b.at-a.at);let h="",last=null;
     D.forEach(({t,at})=>{const d=at?iso(new Date(at)):"",lab=!at?"Earlier":d===TODAY?"Today":d===addDays(TODAY,-1)?"Yesterday":dayShort(d);
       if(lab!==last){h+=`${last!==null?"</section>":""}<section class="group"><div class="gh"><h2>${lab}</h2><span>${D.filter(x=>{const dd=x.at?iso(new Date(x.at)):"";return (!x.at?"Earlier":dd===TODAY?"Today":dd===addDays(TODAY,-1)?"Yesterday":dayShort(dd))===lab}).length} done</span></div>`;last=lab}
       h+=card(t)});if(last!==null)h+="</section>";
     $("list").innerHTML=`<div class="histhd"><button class="go" type="button" data-f="${lastTask}">‹ Back</button><div><h2>Completed history</h2><p>Newest first. Untick a step to bring a task back.</p></div></div>`+(h||`<div class="empty">${svg("star")}No completed tasks yet.</div>`);
+  }else if(filter==="parked"){
+    const P=vis.filter(isParked).sort((a,b)=>a.park.until.localeCompare(b.park.until));
+    $("list").innerHTML=`<div class="histhd"><button class="go" type="button" data-f="${lastTask}">‹ Back</button><div><h2>Parked</h2><p>Stuck tasks rest here and come back on their date.</p></div></div>`+(P.length?`<section class="group">${P.map(t=>card(t)).join("")}</section>`:`<div class="empty">${svg("star")}Nothing parked.</div>`);
   }else if(cur==="cal")$("list").innerHTML=calHTML(vis);
   else $("list").innerHTML=html+emptyMsg+foot+doneHtml+histBtn;
   if(typeof drawNext==="function")try{drawNext()}catch(e){}
@@ -1014,7 +1037,7 @@ const tick=()=>{if(iso(new Date())!==TODAY)render();else drawNext()};
 const drawNext=()=>{
   const now=new Date(),el=$("next"),cd=$("cd");
   const mk=(d,hm)=>{const [y,mo,da]=d.split("-").map(Number),[h,mi]=hm.split(":").map(Number);return new Date(y,mo-1,da,h,mi)};
-  const TEV=tasks.filter(t=>t.due&&t.time&&!["teach","meet"].includes(t.id)&&!prog(t).full).map(t=>{const st=mk(t.due,t.time),en=t.end?mk(t.due,t.end):new Date(st.getTime()+30*60000);return {title:t.title,from:t.time,to:t.end||"",start:st,end:en,day:t.due}});
+  const TEV=tasks.filter(t=>t.due&&t.time&&!["teach","meet"].includes(t.id)&&!prog(t).full&&!isParked(t)).map(t=>{const st=mk(t.due,t.time),en=t.end?mk(t.due,t.end):new Date(st.getTime()+30*60000);return {title:t.title,from:t.time,to:t.end||"",start:st,end:en,day:t.due}});
   const ALL=[...EVENTS,...TEV].sort((a,b)=>a.start-b.start),ev=ALL.find(e=>now<e.end);
   if(!ev){el.hidden=true;return}
   el.hidden=false;
@@ -1040,6 +1063,14 @@ const burst=el=>{
 };
 const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
 
+$("list").addEventListener("submit",e=>{const f=e.target;if(!f.dataset||!f.dataset.stuckf)return;e.preventDefault();
+  const t=tasks.find(x=>x.id===f.dataset.stuckf),txt=($("stuck-t")||{}).value?$("stuck-t").value.trim():"";if(!t||!txt)return;
+  const until=addDays(TODAY,stuckDays);let note=txt;
+  if(stuckWhy==="how"){qs=Array.isArray(qs)?qs:[];qs.push({id:"q"+Date.now(),at:Date.now(),q:txt,task:t.id,taskT:t.title,ans:"",done:0})}
+  else if(stuckWhy==="wait")note="Waiting for "+txt.replace(/^waiting for\s*/i,"");
+  else if(stuckWhy==="big"){const n=t.steps.length;for(let i=n-1;i>=0;i--){if(ticks[t.id+":"+i])ticks[t.id+":"+(i+1)]=ticks[t.id+":"+i];else delete ticks[t.id+":"+(i+1)];}delete ticks[t.id+":0"];t.steps.unshift(txt);note="First step: "+txt}
+  t.park={why:stuckWhy,note,until,at:Date.now()};stuckOpen=null;stuckTxt="";buzz();save();render();
+  toast(stuckWhy==="how"?`Parked until ${dayShort(until)} · question added`:`Parked until ${dayShort(until)}`,null)});
 $("list").addEventListener("change",e=>{
   const k=e.target.dataset.k;if(!k)return;
   const id=k.slice(0,k.lastIndexOf(":")),t=tasks.find(x=>x.id===id),was=prog(t).full;
@@ -1051,6 +1082,12 @@ $("list").addEventListener("change",e=>{
   render();
 });
 $("list").addEventListener("click",e=>{
+  {const keep=()=>{const i=$("stuck-t");if(i)stuckTxt=i.value};
+  const sb=e.target.closest("[data-stuck]");if(sb){stuckOpen=sb.dataset.stuck;const tt=tasks.find(x=>x.id===stuckOpen);stuckWhy="how";stuckDays=3;stuckTxt="";buzz();render();setTimeout(()=>{const i=$("stuck-t");if(i)i.focus()},40);return}
+  const sw=e.target.closest("[data-swhy]");if(sw){keep();stuckWhy=sw.dataset.swhy;if(stuckWhy==="big"&&stuckDays===3)stuckDays=1;render();const i=$("stuck-t");if(i)i.focus();return}
+  const sd=e.target.closest("[data-sdays]");if(sd){keep();stuckDays=+sd.dataset.sdays;render();return}
+  if(e.target.closest("[data-scancel]")){stuckOpen=null;render();return}
+  const ub=e.target.closest("[data-unpark]");if(ub){const t=tasks.find(x=>x.id===ub.dataset.unpark);if(!t)return;const old=t.park;delete t.park;buzz();save();render();toast("Back in your list",()=>{t.park=old;save();render()});return}}
   const cd=e.target.closest("[data-cday]");if(cd){calSel=cd.dataset.cday;calMon=calSel.slice(0,7);buzz();render();return}
   const cm=e.target.closest("[data-cm]");if(cm){const k=+cm.dataset.cm;if(!k){calSel=TODAY;calMon=TODAY.slice(0,7)}else{const [y,m]=calMon.split("-").map(Number),d=new Date(y,m-1+k,1);calMon=iso(d).slice(0,7);calSel=calMon===TODAY.slice(0,7)?TODAY:iso(d)}buzz();render();return}
   if(e.target.closest("[data-ctrip]")){filter="trips";buzz();render();window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});return}
@@ -1510,7 +1547,7 @@ $("qs").addEventListener("click",e=>{
   if(e.target.closest("[data-qshow]")){qShowDone=!qShowDone;drawQs();return}
   const qe=e.target.closest("[data-qedit]");if(qe){qEdit=qe.dataset.qedit;qAns=null;drawQs();setTimeout(()=>{const f=$("qform");if(f)f.scrollIntoView({block:"start",behavior:"smooth"})},40);return}
   const qa=e.target.closest("[data-qans]");if(qa){qAns=qa.dataset.qans;drawQs();rFocus(`[data-qaf="${qAns}"] textarea`);return}
-  const qd=e.target.closest("[data-qdone]");if(qd){const q=qs.find(x=>x.id===qd.dataset.qdone);if(!q)return;q.done=q.done?0:1;q.doneAt=q.done?Date.now():0;qAns=null;buzz();save();drawQs();toast(q.done?"Solved. Nice!":"Back to open");return}
+  const qd=e.target.closest("[data-qdone]");if(qd){const q=qs.find(x=>x.id===qd.dataset.qdone);if(!q)return;q.done=q.done?0:1;q.doneAt=q.done?Date.now():0;qAns=null;let back=false;if(q.done&&q.task){const t=tasks.find(x=>x.id===q.task);if(t&&t.park){delete t.park;back=true}}buzz();save();drawQs();toast(q.done?(back?"Solved! The task is back in your list":"Solved. Nice!"):"Back to open");return}
   const dl=e.target.closest("[data-qdel]");if(dl){const i=qs.findIndex(x=>x.id===dl.dataset.qdel);if(i<0)return;const [gone]=qs.splice(i,1);buzz();save();drawQs();toast("Deleted",()=>{qs.splice(i,0,gone);save();drawQs()})}
 });
 $("qs").addEventListener("keydown",e=>{if(e.key==="Escape"){qAns=null;drawQs()}});
@@ -1977,7 +2014,7 @@ const loadData=async()=>{if(loading)return;loading=true;
   if(w&&JSON.stringify(w)!==JSON.stringify(W)){W=w;ch=true}
   if(r&&JSON.stringify(r)!==JSON.stringify(R)){R=r;roomBuilt=false;ch=true}
   loading=false;if(ch)render()};
-const APP_VERSION="2026-12-06.5";
+const APP_VERSION="2026-12-06.6";
 let verShown=false;
 const checkVersion=async()=>{if(verShown)return;try{const t=await fetch("index.html?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"");const m=t.match(/APP_VERSION="([^"]+)"/);
   if(m&&m[1]!==APP_VERSION){verShown=true;const b=document.createElement("button");b.className="upd";b.type="button";b.innerHTML="<b>New version ready</b><span>Tap to update</span>";b.onclick=()=>location.reload();document.body.appendChild(b)}}catch(e){}};
