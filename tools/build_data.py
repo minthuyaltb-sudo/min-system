@@ -91,7 +91,10 @@ def build_commute(path):
     if not os.path.exists(path):
         return None
     ev = []
-    for line in open(path, encoding='utf-8-sig'):
+    # events Min reports by hand when the phone missed one (kept outside the public repo)
+    extra = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'manual_events.csv')
+    lines = list(open(path, encoding='utf-8-sig')) + (list(open(extra, encoding='utf-8')) if os.path.exists(extra) else [])
+    for line in lines:
         line = line.strip()
         if not line or line.startswith('timestamp') or ',' not in line:
             continue
