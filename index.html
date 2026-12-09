@@ -520,8 +520,16 @@ body:not([data-view=tasks]) #chips{display:none}
 .stuckf label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:800;color:var(--sub)}.stuckf input{font-size:16px;font-family:inherit;border:2px solid var(--track);border-radius:12px;padding:0 10px;min-height:44px;color:var(--ink);background:var(--card)}.stuckf input:focus{outline:none;border-color:var(--blue)}
 .parkinfo{margin-top:10px;background:var(--bg);border-radius:14px;padding:10px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}.parkinfo span{flex:1 1 100%;font-size:14px;font-weight:700;overflow-wrap:anywhere}.parkinfo small{flex:1;font-size:13px;color:var(--sub);font-weight:600}
 .parkback{margin:8px 0 0;font-size:13px;font-weight:700;color:#e8590c;overflow-wrap:anywhere}
+.thero{background:var(--card);border-radius:22px;padding:16px;margin:12px 0;box-shadow:var(--shadow);display:flex;gap:12px;align-items:flex-end;justify-content:space-between}
+.thero small{display:block;font-size:13px;color:var(--sub);font-weight:600}.thero b{display:block;font-size:44px;font-weight:900;letter-spacing:-.03em;color:var(--lc);line-height:1.1}.thero b i{font-style:normal;font-size:20px;margin-left:2px}
+.thero .tlv{display:inline-block;margin-top:4px;font-size:13px;font-weight:800;color:var(--lc)}.thero .tside{text-align:right}.thero .tside p{margin:0 0 4px;font-size:14px;font-weight:700;color:var(--sub)}.thero .tside em{font-style:normal;color:var(--ink)}
+.trange{display:flex;gap:6px;margin:4px 0 8px}.trange button{flex:1;border:0;background:var(--card);color:var(--sub);border-radius:12px;min-height:40px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit}.trange button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tchart{background:var(--card);border-radius:22px;padding:10px 8px 4px;box-shadow:var(--shadow);color:var(--ink)}.tchart svg{display:block;width:100%;height:230px}
+.tstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.tstats div{background:var(--card);border-radius:16px;padding:10px 12px;box-shadow:var(--shadow)}.tstats small{display:block;font-size:12px;color:var(--sub);font-weight:700}.tstats b{display:block;font-size:18px;font-weight:900}.tstats span{font-size:12px;color:var(--sub);font-weight:600}
+.tday{font-size:13px;font-weight:800;color:var(--sub);margin:12px 2px 4px}.trow{display:flex;align-items:center;gap:10px}.trow b{margin-left:auto}
 .mobadd{background:var(--card);border-radius:20px;padding:14px;margin:12px 0;box-shadow:var(--shadow)}.mobadd .mbt{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}.mobadd .mbt b{font-size:16px;font-weight:800}.mobadd .mbt span{font-size:13px;color:var(--sub);font-weight:600}
 .mobadd .mbr{display:flex;gap:8px;align-items:flex-end}.mobadd label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:800;color:var(--sub);flex:1;min-width:0}.mobadd label.gb{flex:0 0 92px}
+#tform label.gb{flex:0 0 76px}#tform input[type=datetime-local]{padding-left:8px;padding-right:6px}
 .mobadd input{font-size:16px;font-family:inherit;border:2px solid var(--track);border-radius:12px;padding:0 10px;min-height:46px;color:var(--ink);background:var(--card);width:100%;box-sizing:border-box}.mobadd input:focus{outline:none;border-color:var(--blue)}.mobadd .svbtn{min-height:46px;flex:none}
 .mobadd .mbh{margin:8px 2px 0;font-size:13px;color:var(--sub);font-weight:600}
 .mobhero{background:linear-gradient(160deg,#22b8cf,#1971c2 80%);color:#fff;border-radius:28px;padding:22px 20px 18px;margin-top:8px;position:relative;overflow:hidden}
@@ -727,6 +735,7 @@ body.lock{overflow:hidden}
   <div id="feel" hidden></div>
   <div id="res" hidden></div>
   <div id="qs" hidden></div>
+  <div id="temp" hidden></div>
   <div id="mob" hidden></div>
 </main>
 
@@ -850,7 +859,7 @@ const START=[
   {id:"shoes",col:"ongoing",icon:"shoe",title:"Buy new shoes",note:"All Star bottom is very thin and has holes.",steps:["Buy new shoes"]},
   {id:"fea",col:"ongoing",icon:"mesh",title:"Learn finite element analysis",note:"To understand my research more.",steps:["Learn finite element analysis"]}
 ];
-let editId=null,W=null,C=null,tcat="all",pickCat="personal",phonePick="18p",phoneSaved=0,plans=[],ach=[],feels=[],res=null,qs=[],doneAt={},mobIn={},trips=null,tripEdit=null,tripKind="personal",planEdit=null,editSaved=false,lastTask="today",phoneOut=[],phoneIn=[],phz="all",R=null,metric="t",roomBuilt=false,tasks,ticks,filter="today",showDone=false,pick="today",pickIco="star",undo=null,tt=0;
+let editId=null,W=null,C=null,tcat="all",pickCat="personal",phonePick="18p",phoneSaved=0,plans=[],ach=[],feels=[],res=null,qs=[],doneAt={},mobIn={},temps=[],trips=null,tripEdit=null,tripKind="personal",planEdit=null,editSaved=false,lastTask="today",phoneOut=[],phoneIn=[],phz="all",R=null,metric="t",roomBuilt=false,tasks,ticks,filter="today",showDone=false,pick="today",pickIco="star",undo=null,tt=0;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let seen=[],stamp=0,dirty=false,ref=null,busy=false,again=false,base=null,srv=null,unsynced=false;
@@ -879,13 +888,13 @@ const fixes=()=>{let ch=false;const c=tasks.find(t=>t.id==="clothes");
   {const sk=trips.find(t=>t.id==="tr1795763732056");if(sk&&sk.kind==="business"&&!sk.kfix){sk.kind="both";sk.kfix=1;ch=true}}
   if(!Array.isArray(res)){res=[{id:"lim",title:"Limitations (weaknesses)",items:[{id:"i1",t:"Strong simplification of the geometry of the oral cavity and the tongue"}]}];ch=true}
   return ch};
-const adopt=d=>{tasks=d.tasks;ticks=d.ticks||{};phoneOut=Array.isArray(d.phoneOut)?d.phoneOut:[];phoneIn=Array.isArray(d.phoneIn)?d.phoneIn:[];phonePick=typeof d.phonePick==="string"||d.phonePick===null?d.phonePick:"18p";phoneSaved=+d.phoneSaved||0;plans=Array.isArray(d.plans)?d.plans:[];ach=Array.isArray(d.ach)?d.ach:[];feels=Array.isArray(d.feels)?d.feels:[];qs=Array.isArray(d.qs)?d.qs:[];res=Array.isArray(d.res)?d.res:null;doneAt=d.doneAt&&typeof d.doneAt==="object"?d.doneAt:{};mobIn=d.mobIn&&typeof d.mobIn==="object"?d.mobIn:{};trips=Array.isArray(d.trips)?d.trips:null;seen=Array.isArray(d.seen)?d.seen:START.map(t=>t.id).filter(id=>!NEW_IDS.includes(id));stamp=d.updatedAt||0;const a=seedMerge();return fixes()||a};
+const adopt=d=>{tasks=d.tasks;ticks=d.ticks||{};phoneOut=Array.isArray(d.phoneOut)?d.phoneOut:[];phoneIn=Array.isArray(d.phoneIn)?d.phoneIn:[];phonePick=typeof d.phonePick==="string"||d.phonePick===null?d.phonePick:"18p";phoneSaved=+d.phoneSaved||0;plans=Array.isArray(d.plans)?d.plans:[];ach=Array.isArray(d.ach)?d.ach:[];feels=Array.isArray(d.feels)?d.feels:[];qs=Array.isArray(d.qs)?d.qs:[];temps=Array.isArray(d.temps)?d.temps:[];res=Array.isArray(d.res)?d.res:null;doneAt=d.doneAt&&typeof d.doneAt==="object"?d.doneAt:{};mobIn=d.mobIn&&typeof d.mobIn==="object"?d.mobIn:{};trips=Array.isArray(d.trips)?d.trips:null;seen=Array.isArray(d.seen)?d.seen:START.map(t=>t.id).filter(id=>!NEW_IDS.includes(id));stamp=d.updatedAt||0;const a=seedMerge();return fixes()||a};
 const load=()=>{try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.tasks)){
   let rb=null;try{rb=JSON.parse(localStorage.getItem(KEY+"-base"))}catch(e){}
   base=null;if(rb&&Array.isArray(rb.tasks)){adopt(rb);base=snapState();base.updatedAt=rb.updatedAt||0}
   const ch=adopt(d);if(!base)base=snapState();
   unsynced=!!d.unsynced||!!ch;if(ch)local();return}}catch(e){}tasks=clone(START);ticks={};seen=START.map(t=>t.id);stamp=0;fixes();base=null;unsynced=false};
-const snapState=()=>JSON.parse(JSON.stringify({tasks,ticks,seen,phoneOut,phoneIn,phonePick,phoneSaved,plans,trips,ach,feels,res,qs,doneAt,mobIn,updatedAt:stamp}));
+const snapState=()=>JSON.parse(JSON.stringify({tasks,ticks,seen,phoneOut,phoneIn,phonePick,phoneSaved,plans,trips,ach,feels,res,qs,temps,doneAt,mobIn,updatedAt:stamp}));
 const local=()=>{try{const st=snapState();st.unsynced=unsynced;localStorage.setItem(KEY,JSON.stringify(st));if(base)localStorage.setItem(KEY+"-base",JSON.stringify(base))}catch(e){}};
 // 3-way merge: keep changes from both this device and the server, so one stale device can never wipe the other's data
 const SJ=x=>JSON.stringify(x===undefined?null:x);
@@ -894,7 +903,7 @@ const mergeArr=(b,l,r)=>{if(!Array.isArray(r))return l;if(!Array.isArray(l))retu
   l.forEach(x=>{const k=id(x);if(R2.has(k))return;if(!B.has(k)||SJ(x)!==SJ(B.get(k)))out.push(x)});return out};
 const mergeMap=(b,l,r)=>{b=b||{};l=l||{};const out=Object.assign({},r||{});Object.keys(l).forEach(k=>{if(!(k in b)||SJ(l[k])!==SJ(b[k]))out[k]=l[k]});Object.keys(b).forEach(k=>{if(!(k in l))delete out[k]});return out};
 const merge3=(b,l,r)=>{b=b||{};const o={};
-  ["tasks","plans","trips","ach","feels","res","qs"].forEach(k=>{o[k]=mergeArr(b[k],l[k],r[k])});
+  ["tasks","plans","trips","ach","feels","res","qs","temps"].forEach(k=>{o[k]=mergeArr(b[k],l[k],r[k])});
   ["ticks","doneAt","mobIn"].forEach(k=>{o[k]=mergeMap(b[k],l[k],r[k])});
   ["phoneOut","phoneIn","phonePick","phoneSaved"].forEach(k=>{o[k]=SJ(l[k])!==SJ(b[k])?l[k]:r[k]});
   o.seen=[...new Set([...(r.seen||[]),...(l.seen||[])])];return o};
@@ -977,9 +986,9 @@ const calHTML=vis=>{
 };
 const render=()=>{
   TODAY=iso(new Date());
-  if(!VIEW_IDS.includes(filter)&&filter!=="done"&&filter!=="parked"&&filter!=="waiting"&&!["room","phone","school","weight","trips","money","ach","feel","res","mob","qs"].includes(filter))filter="today";
-  document.body.dataset.view=["room","phone","school","weight","trips","money","ach","feel","res","mob","qs"].includes(filter)?filter:"tasks";
-  $("room").hidden=filter!=="room";$("phone").hidden=filter!=="phone";$("school").hidden=filter!=="school";$("weight").hidden=filter!=="weight";$("trips").hidden=filter!=="trips";if(filter==="trips")drawTrips();$("money").hidden=filter!=="money";if(filter==="money")drawMoney();$("ach").hidden=filter!=="ach";if(filter==="ach")drawAch();$("feel").hidden=filter!=="feel";if(filter==="feel")drawFeel();$("res").hidden=filter!=="res";if(filter==="res")drawRes();$("mob").hidden=filter!=="mob";if(filter==="mob")drawMob();$("qs").hidden=filter!=="qs";if(filter==="qs")drawQs();if(filter==="weight")drawWeight();if(filter==="phone")drawPhone();if(filter==="school")drawSchool();
+  if(!VIEW_IDS.includes(filter)&&filter!=="done"&&filter!=="parked"&&filter!=="waiting"&&!["room","phone","school","weight","trips","money","ach","feel","res","mob","qs","temp"].includes(filter))filter="today";
+  document.body.dataset.view=["room","phone","school","weight","trips","money","ach","feel","res","mob","qs","temp"].includes(filter)?filter:"tasks";
+  $("temp").hidden=filter!=="temp";if(filter==="temp")drawTemp();$("room").hidden=filter!=="room";$("phone").hidden=filter!=="phone";$("school").hidden=filter!=="school";$("weight").hidden=filter!=="weight";$("trips").hidden=filter!=="trips";if(filter==="trips")drawTrips();$("money").hidden=filter!=="money";if(filter==="money")drawMoney();$("ach").hidden=filter!=="ach";if(filter==="ach")drawAch();$("feel").hidden=filter!=="feel";if(filter==="feel")drawFeel();$("res").hidden=filter!=="res";if(filter==="res")drawRes();$("mob").hidden=filter!=="mob";if(filter==="mob")drawMob();$("qs").hidden=filter!=="qs";if(filter==="qs")drawQs();if(filter==="weight")drawWeight();if(filter==="phone")drawPhone();if(filter==="school")drawSchool();
   const cur=VIEW_IDS.includes(filter)?filter:lastTask;
   const vis=tasks.filter(catOK),inV=v=>t=>bucket(t)===v;
   if(!calSel)calSel=TODAY;if(!calMon)calMon=calSel.slice(0,7);
@@ -993,7 +1002,7 @@ const render=()=>{
   $("title").textContent=!scope.length?(cur==="today"?"Nothing due today":cur==="cal"?"Nothing on "+dayShort(calSel):"Nothing here yet"):left?`${left} task${left>1?"s":""} ${word}`:"All done. Well done!";
   $("sub").textContent=(tcat!=="all"?(tcat==="work"?"Work only · ":"Personal only · "):"")+`${done} of ${all} steps done`;
   $("stack").innerHTML=scope.map(t=>`<span class="chipi${prog(t).full?" ok":""}" title="${esc(t.title)}">${svg(t.icon)}</span>`).join("");
-  const view=["room","phone","school","weight","trips","money","ach","feel","res","mob","qs"].includes(filter)?filter:"tasks";if($("tab-school"))$("tab-school").hidden=!C;if($("tab-weight"))$("tab-weight").hidden=!W;if(view==="tasks")lastTask=filter;offView=view;try{drawOff()}catch(e){}if(VIEW_IDS.includes(filter)&&filter!=="cal")lastNonCal=filter;
+  const view=["room","phone","school","weight","trips","money","ach","feel","res","mob","qs","temp"].includes(filter)?filter:"tasks";if($("tab-school"))$("tab-school").hidden=!C;if($("tab-weight"))$("tab-weight").hidden=!W;if(view==="tasks")lastTask=filter;offView=view;try{drawOff()}catch(e){}if(VIEW_IDS.includes(filter)&&filter!=="cal")lastNonCal=filter;
   const grp=Object.keys(GROUPS).find(g=>GROUPS[g].includes(view))||view;if(GROUPS[grp])lastSub[grp]=view;
   document.querySelectorAll("#tabbar [data-v]").forEach(b=>b.setAttribute("aria-current",b.dataset.v===grp?"page":"false"));
   {const sn=$("subnav");if(GROUPS[grp]){const subs=GROUPS[grp].filter(subOK);sn.hidden=subs.length<2;sn.innerHTML=subs.map(v=>`<button type="button" data-s="${v}" aria-pressed="${v===view}">${SUBL[v]}</button>`).join("")}else{sn.hidden=true;sn.innerHTML=""}}{const cb=document.querySelector('#tabbar [aria-current=page]'),bar=cb&&cb.parentNode;if(bar&&bar.scrollWidth>bar.clientWidth){const l=cb.offsetLeft,r=l+cb.offsetWidth;if(l<bar.scrollLeft||r>bar.scrollLeft+bar.clientWidth)bar.scrollLeft=l-(bar.clientWidth-cb.offsetWidth)/2}}
@@ -1624,7 +1633,7 @@ $("offbar").addEventListener("click",async e=>{if(e.target.closest("[data-export
 /* ---- inbox: items Claude adds for Min (offline app only; applied once, tracked in doneAt) ---- */
 window.minInboxApplied=name=>!!doneAt["_ib_"+name];
 window.minApplyInbox=(name,ops)=>{if(doneAt["_ib_"+name]||!Array.isArray(ops))return false;
-  const get=f=>({tasks,plans,trips,ach,feels,qs,res})[f],put=(f,v)=>{if(f==="tasks")tasks=v;else if(f==="plans")plans=v;else if(f==="trips")trips=v;else if(f==="ach")ach=v;else if(f==="feels")feels=v;else if(f==="qs")qs=v;else if(f==="res")res=v};
+  const get=f=>({tasks,plans,trips,ach,feels,qs,res,temps})[f],put=(f,v)=>{if(f==="tasks")tasks=v;else if(f==="plans")plans=v;else if(f==="trips")trips=v;else if(f==="ach")ach=v;else if(f==="feels")feels=v;else if(f==="qs")qs=v;else if(f==="res")res=v;else if(f==="temps")temps=v};
   let n=0;ops.forEach(o=>{try{let a=get(o.f);if(!Array.isArray(a)){a=[];put(o.f,a)}
     if(o.t==="add"&&o.v&&o.v.id&&!a.some(x=>x&&x.id===o.v.id)){a.push(o.v);if(o.f==="tasks"&&Array.isArray(seen)&&!seen.includes(o.v.id))seen.push(o.v.id);n++}
     else if(o.t==="set"){const it=a.find(x=>x&&x.id===o.id);if(it){it[o.k]=o.v;n++}}
@@ -1662,6 +1671,57 @@ const drawMob=()=>{
     <section class="msec"><div class="mh"><h3>Biggest days</h3></div>${top.map(([d,v])=>`<div class="mrow static"><span class="mrt"><span>${dayShort(d)} ${d.slice(0,4)}</span></span><b>${f2(v)} GB</b></div>`).join("")}</section>`;
 };
 
+
+/* ---- Body temperature log ---- */
+let tRange="3d",tEditAt=null;
+const TRG={"24h":[1,"24 h"],"3d":[3,"3 days"],"7d":[7,"7 days"],all:[0,"All"]};
+const tp2=n=>String(n).padStart(2,"0");
+const localDT=ms=>{const d=new Date(ms);return `${d.getFullYear()}-${tp2(d.getMonth()+1)}-${tp2(d.getDate())}T${tp2(d.getHours())}:${tp2(d.getMinutes())}`};
+const thm=ms=>{const d=new Date(ms);return `${tp2(d.getHours())}:${tp2(d.getMinutes())}`};
+const tLevel=c=>c>=38?["High fever","#e03131"]:c>=37.5?["Fever","#f76707"]:c>=37?["Slightly high","#f59f00"]:c<35.5?["Low","#1c7ed6"]:["Normal","#0ca678"];
+const drawTemp=()=>{const el=$("temp");if(!el)return;
+  const all=(temps||[]).filter(x=>x&&x.at&&x.c).slice().sort((a,b)=>a.at-b.at);
+  const days=TRG[tRange][0],from=days?Date.now()-days*864e5:0,R=all.filter(x=>x.at>=from);
+  const last=all[all.length-1],prev=all[all.length-2];
+  const form=`<form class="mobadd" id="tform"><div class="mbt"><b>Add temperature</b><span>°C</span></div>
+    <div class="mbr"><label><span>Time</span><input type="datetime-local" id="t-at" value="${localDT(Date.now())}" required></label><label class="gb"><span>°C</span><input id="t-c" type="number" inputmode="decimal" step="0.1" min="34" max="43" placeholder="36.5" required></label><button type="submit" class="svbtn pri">Save</button></div></form>`;
+  if(!all.length){el.innerHTML=`<div class="plhd"><h2>Body temperature</h2><p>Add a reading every 1–3 hours to see the trend.</p></div>${form}<div class="empty">No readings yet.</div>`;return}
+  const [lv,lc]=tLevel(last.c),diff=prev?Math.round((last.c-prev.c)*10)/10:null;
+  // trend: latest vs the readings 2-8 h before it
+  const ref=all.filter(x=>x.at<last.at-2*36e5&&x.at>=last.at-8*36e5);let trend="";
+  if(ref.length){const avg=ref.reduce((s,x)=>s+x.c,0)/ref.length,d=last.c-avg;trend=d<=-0.3?"Going down":d>=0.3?"Going up":"Steady"}
+  const hi=R.length?R.reduce((m,x)=>x.c>m.c?x:m):null,lo=R.length?R.reduce((m,x)=>x.c<m.c?x:m):null;
+  const groups={};all.slice().reverse().forEach(x=>{const k=iso(new Date(x.at));(groups[k]=groups[k]||[]).push(x)});
+  el.innerHTML=`<div class="plhd"><h2>Body temperature</h2><p>Add a reading every 1–3 hours to see the trend.</p></div>${form}
+    <section class="thero" style="--lc:${lc}"><div><small>Latest · ${dayShort(iso(new Date(last.at)))} ${thm(last.at)}</small><b>${last.c.toFixed(1)}<i>°C</i></b><span class="tlv">${lv}</span></div>
+      <div class="tside">${diff!==null?`<p><em>${diff>0?"▲":diff<0?"▼":"–"} ${diff>0?"+":""}${diff.toFixed(1)}</em> since ${thm(prev.at)}</p>`:""}${trend?`<p><em>${trend==="Going down"?"↘":trend==="Going up"?"↗":"→"}</em> ${trend}</p>`:""}</div></section>
+    <div class="trange">${Object.keys(TRG).map(k=>`<button type="button" data-tr="${k}" aria-pressed="${k===tRange}">${TRG[k][1]}</button>`).join("")}</div>
+    <section class="tchart"><svg id="tsvg" role="img" aria-label="Body temperature graph"></svg></section>
+    ${R.length?`<div class="tstats"><div><small>Highest</small><b>${hi.c.toFixed(1)}°C</b><span>${dayShort(iso(new Date(hi.at)))} ${thm(hi.at)}</span></div><div><small>Lowest</small><b>${lo.c.toFixed(1)}°C</b><span>${dayShort(iso(new Date(lo.at)))} ${thm(lo.at)}</span></div><div><small>Readings</small><b>${R.length}</b><span>${TRG[tRange][1]}</span></div></div>`:""}
+    <section class="msec"><div class="mh"><h3>All readings</h3></div>${Object.keys(groups).map(k=>`<div class="tday">${dayShort(k)}</div>`+groups[k].map(x=>{const [l,c]=tLevel(x.c);return `<div class="mrow static trow"><span class="mrt"><span>${thm(x.at)}</span></span><b style="color:${c}">${x.c.toFixed(1)}°C</b><button type="button" class="prx" data-tdel="${esc(x.id)}" aria-label="Delete ${x.c} at ${thm(x.at)}">×</button></div>`}).join("")).join("")}</section>`;
+  drawTChart(R.length?R:all.slice(-1));
+};
+const drawTChart=R=>{const sv=$("tsvg");if(!sv)return;const W=sv.clientWidth||340,H=sv.clientHeight||220,pl=34,pr=12,pt=12,pb=26;
+  const t0=R[0].at,t1=Math.max(R[R.length-1].at,t0+36e5),cs=R.map(x=>x.c);
+  const y0=Math.min(35.5,Math.floor((Math.min(...cs)-0.2)*2)/2),y1=Math.max(38.5,Math.ceil((Math.max(...cs)+0.2)*2)/2);
+  const X=t=>pl+(t-t0)/(t1-t0)*(W-pl-pr),Y=c=>pt+(y1-c)/(y1-y0)*(H-pt-pb);
+  let g=`<rect x="${pl}" y="${Y(Math.min(y1,43))}" width="${W-pl-pr}" height="${Math.max(0,Y(37.5)-Y(Math.min(y1,43)))}" fill="#f76707" opacity=".08"/>
+    <rect x="${pl}" y="${Y(37)}" width="${W-pl-pr}" height="${Y(36)-Y(37)}" fill="#0ca678" opacity=".08"/>`;
+  for(let c=Math.ceil(y0);c<=y1;c+=0.5){const yy=Y(c);g+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="currentColor" opacity="${c%1?0.06:0.14}"/>${c%1?"":`<text x="${pl-6}" y="${yy+4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".6">${c}</text>`}`}
+  g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(37.5)}" y2="${Y(37.5)}" stroke="#f76707" stroke-dasharray="4 4" opacity=".7"/><text x="${W-pr}" y="${Y(37.5)-4}" text-anchor="end" font-size="10" fill="#f76707">37.5 fever</text>`;
+  const span=t1-t0,step=span<=36*36e5?(W<420?6:3)*36e5:864e5,first=Math.ceil(t0/step)*step;
+  for(let t=first;t<=t1;t+=step){const d=new Date(t),lab=step<864e5?(d.getHours()===0?`${d.getMonth()+1}/${d.getDate()}`:`${d.getHours()}:00`):`${d.getMonth()+1}/${d.getDate()}`;g+=`<text x="${X(t)}" y="${H-8}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".6">${lab}</text>`}
+  if(R.length>1)g+=`<polyline fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${R.map(x=>`${X(x.at).toFixed(1)},${Y(x.c).toFixed(1)}`).join(" ")}"/>`;
+  g+=R.map(x=>`<circle cx="${X(x.at).toFixed(1)}" cy="${Y(x.c).toFixed(1)}" r="${R.length>40?2.5:4}" fill="${tLevel(x.c)[1]}" stroke="var(--card)" stroke-width="1.5"><title>${thm(x.at)} · ${x.c.toFixed(1)}°C</title></circle>`).join("");
+  sv.setAttribute("viewBox",`0 0 ${W} ${H}`);sv.innerHTML=g};
+{let tro=null;try{tro=new ResizeObserver(()=>{if(filter==="temp"&&$("tsvg")){const all=(temps||[]).slice().sort((a,b)=>a.at-b.at),d=TRG[tRange][0],f=d?Date.now()-d*864e5:0,R=all.filter(x=>x.at>=f);drawTChart(R.length?R:all.slice(-1))}});tro.observe($("temp"))}catch(e){}}
+$("temp").addEventListener("click",e=>{
+  const tr=e.target.closest("[data-tr]");if(tr){tRange=tr.dataset.tr;buzz();drawTemp();return}
+  const td=e.target.closest("[data-tdel]");if(td){const i=temps.findIndex(x=>x.id===td.dataset.tdel);if(i<0)return;const [gone]=temps.splice(i,1);buzz();save();drawTemp();toast(`${gone.c.toFixed(1)}°C at ${thm(gone.at)} deleted`,()=>{temps.splice(i,0,gone);save();drawTemp()})}});
+$("temp").addEventListener("submit",e=>{if(e.target.id!=="tform")return;e.preventDefault();
+  const at=new Date($("t-at").value).getTime(),c=parseFloat($("t-c").value);if(!at||!(c>=34&&c<=43)){$("t-c").focus();return}
+  temps=Array.isArray(temps)?temps:[];const x={id:"bt"+Date.now(),at,c:Math.round(c*10)/10};temps.push(x);buzz();save();drawTemp();
+  toast(`${x.c.toFixed(1)}°C at ${thm(at)} saved`,()=>{temps=temps.filter(y=>y.id!==x.id);save();drawTemp()})});
 let mobDate=null;
 $("mob").addEventListener("change",e=>{if(e.target.id==="mob-d"){mobDate=e.target.value||null;drawMob();const g=$("mob-g");if(g)g.focus()}});
 $("mob").addEventListener("submit",e=>{if(e.target.id!=="mobform")return;e.preventDefault();const d=$("mob-d").value,v=parseFloat($("mob-g").value);
@@ -1935,7 +1995,7 @@ const roomWidget=()=>{
   $("rw").hidden=false;$("rw").setAttribute("aria-label",`Room. Open room view`);
 };
 $("cats").addEventListener("click",e=>{const cf=e.target.closest("[data-f]");if(cf){filter=cf.dataset.f==="cal"&&filter==="cal"?lastNonCal:cf.dataset.f;if(filter==="cal"){calSel=TODAY;calMon=TODAY.slice(0,7)}showDone=false;buzz();render();return}const b=e.target.closest("[data-tc]");if(!b)return;tcat=b.dataset.tc;buzz();render()});
-const GROUPS={me:["weight","room","school","feel","mob"],plans:["trips","phone"],work:["res","qs","ach"]},SUBL={qs:"Questions",mob:"Mobile data",feel:"Feelings",weight:"Weight",room:"Room",school:"School",trips:"Trips",phone:"Plans",res:"Research",ach:"Achievements"},lastSub={me:"weight",plans:"trips",work:"res"};
+const GROUPS={me:["weight","temp","room","school","feel","mob"],plans:["trips","phone"],work:["res","qs","ach"]},SUBL={temp:"Body temp",qs:"Questions",mob:"Mobile data",feel:"Feelings",weight:"Weight",room:"Room",school:"School",trips:"Trips",phone:"Plans",res:"Research",ach:"Achievements"},lastSub={me:"weight",plans:"trips",work:"res"};
 const subOK=v=>!(v==="weight"&&!W)&&!(v==="school"&&!C)&&!(v==="room"&&!R);
 $("subnav").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;filter=b.dataset.s;buzz();render();window.scrollTo({top:0,behavior:reduce?"auto":"smooth"})});
 $("tabbar").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;const v=b.dataset.v;filter=v==="tasks"?lastTask:GROUPS[v]?(subOK(lastSub[v])?lastSub[v]:GROUPS[v].find(subOK)):v;buzz();render();window.scrollTo({top:0,behavior:reduce?"auto":"smooth"})});
@@ -2026,7 +2086,7 @@ const loadData=async()=>{if(loading)return;loading=true;
   if(w&&JSON.stringify(w)!==JSON.stringify(W)){W=w;ch=true}
   if(r&&JSON.stringify(r)!==JSON.stringify(R)){R=r;roomBuilt=false;ch=true}
   loading=false;if(ch)render()};
-const APP_VERSION="2026-12-09.1";
+const APP_VERSION="2026-12-09.3";
 let verShown=false;
 const checkVersion=async()=>{if(verShown)return;try{const t=await fetch("index.html?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"");const m=t.match(/APP_VERSION="([^"]+)"/);
   if(m&&m[1]!==APP_VERSION){verShown=true;const b=document.createElement("button");b.className="upd";b.type="button";b.innerHTML="<b>New version ready</b><span>Tap to update</span>";b.onclick=()=>location.reload();document.body.appendChild(b)}}catch(e){}};
