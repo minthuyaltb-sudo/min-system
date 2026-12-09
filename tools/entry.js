@@ -24,7 +24,7 @@ const db = {
       onSnapshot(ok, bad) { return onSnapshot(r, { includeMetadataChanges: true }, s => ok(wrapSnap(s)), e => bad && bad(e)); },
       async get() { return wrapSnap(await getDoc(r)); },
       // Offline: queue the write in Firestore's local cache (it is sent when back online) and report "not synced" at once.
-      set(data) { const p = setDoc(r, data); if (!navigator.onLine) { p.catch(() => {}); return Promise.reject(offlineErr()); } return p; }
+      set(data) { const p = setDoc(r, data, { mergeFields: Object.keys(data) }); if (!navigator.onLine) { p.catch(() => {}); return Promise.reject(offlineErr()); } return p; }
     };
   }
 };
