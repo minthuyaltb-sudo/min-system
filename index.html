@@ -510,6 +510,9 @@ body:not([data-view=tasks]) #chips{display:none}
 .histhd{display:flex;align-items:flex-start;gap:12px;margin:18px 4px 4px}.histhd h2{margin:0;font-size:22px;font-weight:900;letter-spacing:-.03em}.histhd p{margin:4px 0 0;color:var(--sub);font-size:13.5px;font-weight:600}
 .histhd .go{flex:none;margin:0;border:0;background:var(--blue-soft);color:var(--blue);font-weight:800;font-size:14px;min-height:40px;padding:0 14px;border-radius:12px;cursor:pointer;font-family:inherit}
 .later.hist{margin-top:10px;background:none;box-shadow:none;border:2px dashed var(--track)}
+.waitbox{margin-top:10px;background:var(--bg);border-radius:14px;padding:10px 12px}.waitbox span{display:block;font-size:14px;font-weight:700;overflow-wrap:anywhere;margin-bottom:8px}.waitbox .wbtns{display:flex;flex-wrap:wrap;gap:8px}
+#f-wait{margin-top:8px;width:100%;box-sizing:border-box;font-size:16px;font-family:inherit;border:2px solid var(--track);border-radius:12px;padding:0 12px;min-height:46px;color:var(--ink);background:var(--card)}#f-wait:focus{outline:none;border-color:var(--blue)}
+.later.waitb{margin-bottom:12px}
 .stkrow{display:flex;justify-content:flex-end;margin-top:6px}.stk{border:0;background:none;color:var(--sub);font-size:13px;font-weight:700;padding:6px 4px;cursor:pointer;font-family:inherit}.stk:hover{color:var(--ink)}
 .stuckf{margin-top:12px;background:var(--bg);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}.stuckf b{font-size:14px;font-weight:800}
 .stuckf .swhy,.stuckf .sdays{display:flex;flex-wrap:wrap;gap:6px}.stuckf .swhy button,.stuckf .sdays button{border:2px solid var(--track);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;min-height:40px}
@@ -744,7 +747,7 @@ body.lock{overflow:hidden}
     <div class="grab"></div>
     <div class="phd"><h2 id="sheet-t">New task</h2><button type="button" class="pclose" id="xclose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <label class="f">Task<input type="text" id="f-title" required placeholder="What do you need to do?" autocomplete="off"></label>
-    <div class="f">When<div class="seg when" id="f-col"></div><input type="date" id="f-date" hidden aria-label="Due date"></div>
+    <div class="f">When<div class="seg when" id="f-col"></div><input type="date" id="f-date" hidden aria-label="Due date"><input id="f-wait" hidden maxlength="120" placeholder="Waiting for… e.g. Hori sensei's reply" aria-label="Waiting for"></div>
     <div class="f" id="f-timebox">Time (optional)<div class="tfield"><label><span>Start</span><input type="time" id="f-time" aria-label="Start time"></label><i>–</i><label><span>End</span><input type="time" id="f-end" aria-label="End time"></label></div><button type="button" class="tclear" id="f-tclear" hidden>Clear time</button></div>
     <div class="f">Category<div class="seg two" id="f-cat"></div></div>
     <div class="f">Icon<div class="seg icons" id="f-ico"></div></div>
@@ -778,10 +781,10 @@ let TODAY=iso(new Date());
     let off=e.isIntersecting?Math.round(b.bottom-v.bottom):0;if(off<0||off>b.height*.4)off=0;io=off;set()},{threshold:th}).observe(sn)})();
 const isParked=t=>!!(t&&t.park&&t.park.until>TODAY&&!prog(t).full);
 const bucket=t=>isParked(t)?"parked":bucket0(t);
-const bucket0=t=>t.due?(t.due<TODAY?(prog(t).full?"past":"today"):t.due===TODAY?"today":t.due===addDays(TODAY,1)?"tomorrow":"upcoming"):t.col==="break"?"upcoming":"someday";
+const bucket0=t=>t.col==="waiting"?"waiting":t.due?(t.due<TODAY?(prog(t).full?"past":"today"):t.due===TODAY?"today":t.due===addDays(TODAY,1)?"tomorrow":"upcoming"):t.col==="break"?"upcoming":"someday";
 const VIEWS=[{id:"today",name:"Today"},{id:"tomorrow",name:"Tomorrow"},{id:"upcoming",name:"Upcoming"},{id:"someday",name:"Someday"},{id:"cal",name:"Calendar"}];
 let calSel=null,calMon=null,lastNonCal="today",offView="tasks";
-const WHEN=[["today","Today"],["tomorrow","Tomorrow"],["date","Pick a date"],["break","Before break"],["someday","Someday"]];
+const WHEN=[["today","Today"],["tomorrow","Tomorrow"],["date","Pick a date"],["break","Before break"],["someday","Someday"],["wait","⏳ When they reply"]];
 const dayShort=s=>{const [y,m,d]=s.split("-").map(Number),dt=new Date(y,m-1,d);return `${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][dt.getDay()]} ${d} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m-1]}`};
 const dayName=s=>s===TODAY?"Today":s===addDays(TODAY,1)?"Tomorrow":dayShort(s);
 const SH='<ellipse cx="24" cy="44" rx="14" ry="2.6" fill="#000" opacity=".13"/>';
@@ -932,11 +935,11 @@ const card=(t,showDue)=>{
     ${t.id==="phone"?`<button class="golink" type="button" data-f="phone">My plan: ${(PHONES.find(q=>q.id===phonePick)||{name:"iPhone"}).name} 256GB<span>See plan ›</span></button>`:""}
     ${t.park&&!isParked(t)&&!full?`<p class="parkback">⏸ Was stuck${t.park.note?` · ${esc(t.park.note)}`:""}</p>`:""}
     <ul>${t.steps.map((s,i)=>`<li><label><input class="ck" type="checkbox" data-k="${esc(t.id)}:${i}"${ticks[t.id+":"+i]?" checked":""}><span>${esc(s)}</span></label></li>`).join("")}</ul>
-    ${isParked(t)?`<div class="parkinfo"><span>${PARK_WHY[t.park.why]?PARK_WHY[t.park.why][0]:"⏸"} ${t.park.note?esc(t.park.note):"Parked"}</span><small>Back on ${dayShort(t.park.until)}</small><button type="button" class="svbtn" data-unpark="${esc(t.id)}">Bring back now</button></div>`:full?"":stuckOpen===t.id?stuckForm(t):`<div class="stkrow"><button type="button" class="stk" data-stuck="${esc(t.id)}">Stuck?</button></div>`}
+    ${t.col==="waiting"&&!full?`<div class="waitbox"><span>⏳ Waiting for ${esc(t.wait||"a reply")}</span><div class="wbtns"><button type="button" class="svbtn pri" data-replied="${esc(t.id)}">✓ They replied · do today</button><button type="button" class="svbtn" data-edit-task="${esc(t.id)}">Pick a date</button></div></div>`:isParked(t)?`<div class="parkinfo"><span>${PARK_WHY[t.park.why]?PARK_WHY[t.park.why][0]:"⏸"} ${t.park.note?esc(t.park.note):"Parked"}</span><small>Back on ${dayShort(t.park.until)}</small><button type="button" class="svbtn" data-unpark="${esc(t.id)}">Bring back now</button></div>`:full?"":stuckOpen===t.id?stuckForm(t):`<div class="stkrow"><button type="button" class="stk" data-stuck="${esc(t.id)}">Stuck?</button></div>`}
   </article>`};
 const PARK_WHY={how:["🤔","I don't know how","My question","What exactly don't you know?"],wait:["⏳","Waiting for someone","Waiting for","Who or what? e.g. Hori sensei's reply"],big:["🧱","Too big","Tiny first step (5 min)","e.g. Open the file and read page 1"]};
 let stuckOpen=null,stuckWhy="how",stuckDays=3,stuckTxt="";
-const stuckForm=t=>{const W=PARK_WHY[stuckWhy],opts=[[1,"Tomorrow"],[3,"In 3 days"],[7,"In 1 week"]];
+const stuckForm=t=>{const W=PARK_WHY[stuckWhy],opts=[[1,"Tomorrow"],[3,"In 3 days"],[7,"In 1 week"]].concat(stuckWhy==="wait"?[[0,"When they reply"]]:[]);if(stuckWhy!=="wait"&&!stuckDays)stuckDays=3;
   return `<form class="stuckf" data-stuckf="${esc(t.id)}"><b>Why is it stuck?</b>
     <div class="swhy">${Object.keys(PARK_WHY).map(k=>`<button type="button" data-swhy="${k}" aria-pressed="${k===stuckWhy}">${PARK_WHY[k][0]} ${PARK_WHY[k][1]}</button>`).join("")}</div>
     <label>${W[2]}<input id="stuck-t" maxlength="300" placeholder="${W[3]}" value="${esc(stuckTxt)}" required></label>
@@ -974,7 +977,7 @@ const calHTML=vis=>{
 };
 const render=()=>{
   TODAY=iso(new Date());
-  if(!VIEW_IDS.includes(filter)&&filter!=="done"&&filter!=="parked"&&!["room","phone","school","weight","trips","money","ach","feel","res","mob","qs"].includes(filter))filter="today";
+  if(!VIEW_IDS.includes(filter)&&filter!=="done"&&filter!=="parked"&&filter!=="waiting"&&!["room","phone","school","weight","trips","money","ach","feel","res","mob","qs"].includes(filter))filter="today";
   document.body.dataset.view=["room","phone","school","weight","trips","money","ach","feel","res","mob","qs"].includes(filter)?filter:"tasks";
   $("room").hidden=filter!=="room";$("phone").hidden=filter!=="phone";$("school").hidden=filter!=="school";$("weight").hidden=filter!=="weight";$("trips").hidden=filter!=="trips";if(filter==="trips")drawTrips();$("money").hidden=filter!=="money";if(filter==="money")drawMoney();$("ach").hidden=filter!=="ach";if(filter==="ach")drawAch();$("feel").hidden=filter!=="feel";if(filter==="feel")drawFeel();$("res").hidden=filter!=="res";if(filter==="res")drawRes();$("mob").hidden=filter!=="mob";if(filter==="mob")drawMob();$("qs").hidden=filter!=="qs";if(filter==="qs")drawQs();if(filter==="weight")drawWeight();if(filter==="phone")drawPhone();if(filter==="school")drawSchool();
   const cur=VIEW_IDS.includes(filter)?filter:lastTask;
@@ -1017,7 +1020,8 @@ const render=()=>{
   const later=openN(vis.filter(inV("upcoming"))),tmr=openN(vis.filter(inV("tomorrow")));
   const foot=cur==="today"&&open.length&&(tmr||later)?(tmr?`<button class="later" type="button" data-f="tomorrow">${tmr} task${tmr>1?"s":""} tomorrow<span>See Tomorrow ›</span></button>`:`<button class="later" type="button" data-f="upcoming">${later} more coming up<span>See Upcoming ›</span></button>`):"";
   if(filter==="room")drawRoom();
-  const nPark=vis.filter(isParked).length;
+  const nPark=vis.filter(isParked).length,nWait=vis.filter(t=>bucket(t)==="waiting").length;
+  const waitBtn=nWait&&filter!=="waiting"?`<button class="later hist waitb" type="button" data-f="waiting">⏳ Waiting for a reply · ${nWait}<span>See ›</span></button>`:"";
   const histBtn=(nPark?`<button class="later hist" type="button" data-f="parked">⏸ Parked · ${nPark} stuck task${nPark>1?"s":""}<span>See ›</span></button>`:"")+`<button class="later hist" type="button" data-f="done">Completed history<span>See all ›</span></button>`;
   if(filter==="done"){
     const D=vis.filter(t=>prog(t).full).map(t=>({t,at:doneAt[t.id]||0})).sort((a,b)=>b.at-a.at);let h="",last=null;
@@ -1025,11 +1029,14 @@ const render=()=>{
       if(lab!==last){h+=`${last!==null?"</section>":""}<section class="group"><div class="gh"><h2>${lab}</h2><span>${D.filter(x=>{const dd=x.at?iso(new Date(x.at)):"";return (!x.at?"Earlier":dd===TODAY?"Today":dd===addDays(TODAY,-1)?"Yesterday":dayShort(dd))===lab}).length} done</span></div>`;last=lab}
       h+=card(t)});if(last!==null)h+="</section>";
     $("list").innerHTML=`<div class="histhd"><button class="go" type="button" data-f="${lastTask}">‹ Back</button><div><h2>Completed history</h2><p>Newest first. Untick a step to bring a task back.</p></div></div>`+(h||`<div class="empty">${svg("star")}No completed tasks yet.</div>`);
+  }else if(filter==="waiting"){
+    const P=vis.filter(t=>bucket(t)==="waiting");
+    $("list").innerHTML=`<div class="histhd"><button class="go" type="button" data-f="${lastTask}">‹ Back</button><div><h2>Waiting</h2><p>Tasks you'll do when someone replies. Tap "They replied" to move one to today.</p></div></div>`+(P.length?`<section class="group">${P.map(t=>card(t)).join("")}</section>`:`<div class="empty">${svg("star")}Not waiting for anyone.</div>`);
   }else if(filter==="parked"){
     const P=vis.filter(isParked).sort((a,b)=>a.park.until.localeCompare(b.park.until));
     $("list").innerHTML=`<div class="histhd"><button class="go" type="button" data-f="${lastTask}">‹ Back</button><div><h2>Parked</h2><p>Stuck tasks rest here and come back on their date.</p></div></div>`+(P.length?`<section class="group">${P.map(t=>card(t)).join("")}</section>`:`<div class="empty">${svg("star")}Nothing parked.</div>`);
   }else if(cur==="cal")$("list").innerHTML=calHTML(vis);
-  else $("list").innerHTML=html+emptyMsg+foot+doneHtml+histBtn;
+  else $("list").innerHTML=(cur==="today"?waitBtn:"")+html+emptyMsg+foot+doneHtml+(cur!=="today"?waitBtn:"")+histBtn;
   if(typeof drawNext==="function")try{drawNext()}catch(e){}
 };
 
@@ -1065,6 +1072,7 @@ const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
 
 $("list").addEventListener("submit",e=>{const f=e.target;if(!f.dataset||!f.dataset.stuckf)return;e.preventDefault();
   const t=tasks.find(x=>x.id===f.dataset.stuckf),txt=($("stuck-t")||{}).value?$("stuck-t").value.trim():"";if(!t||!txt)return;
+  if(stuckWhy==="wait"&&!stuckDays){t.col="waiting";t.wait=txt.replace(/^waiting for\s*/i,"");delete t.due;delete t.time;delete t.end;delete t.park;stuckOpen=null;stuckTxt="";buzz();save();render();toast("Moved to Waiting · shows up when they reply");return}
   const until=addDays(TODAY,stuckDays);let note=txt;
   if(stuckWhy==="how"){qs=Array.isArray(qs)?qs:[];qs.push({id:"q"+Date.now(),at:Date.now(),q:txt,task:t.id,taskT:t.title,ans:"",done:0})}
   else if(stuckWhy==="wait")note="Waiting for "+txt.replace(/^waiting for\s*/i,"");
@@ -1087,6 +1095,7 @@ $("list").addEventListener("click",e=>{
   const sw=e.target.closest("[data-swhy]");if(sw){keep();stuckWhy=sw.dataset.swhy;if(stuckWhy==="big"&&stuckDays===3)stuckDays=1;render();const i=$("stuck-t");if(i)i.focus();return}
   const sd=e.target.closest("[data-sdays]");if(sd){keep();stuckDays=+sd.dataset.sdays;render();return}
   if(e.target.closest("[data-scancel]")){stuckOpen=null;render();return}
+  const rp=e.target.closest("[data-replied]");if(rp){const t=tasks.find(x=>x.id===rp.dataset.replied);if(!t)return;const old={col:t.col,wait:t.wait};t.col="dated";t.due=TODAY;delete t.wait;buzz();save();render();toast("Moved to today",()=>{t.col=old.col;t.wait=old.wait;delete t.due;save();render()});return}
   const ub=e.target.closest("[data-unpark]");if(ub){const t=tasks.find(x=>x.id===ub.dataset.unpark);if(!t)return;const old=t.park;delete t.park;buzz();save();render();toast("Back in your list",()=>{t.park=old;save();render()});return}}
   const cd=e.target.closest("[data-cday]");if(cd){calSel=cd.dataset.cday;calMon=calSel.slice(0,7);buzz();render();return}
   const cm=e.target.closest("[data-cm]");if(cm){const k=+cm.dataset.cm;if(!k){calSel=TODAY;calMon=TODAY.slice(0,7)}else{const [y,m]=calMon.split("-").map(Number),d=new Date(y,m-1+k,1);calMon=iso(d).slice(0,7);calSel=calMon===TODAY.slice(0,7)?TODAY:iso(d)}buzz();render();return}
@@ -1111,18 +1120,19 @@ $("f-cat").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");i
 const seg=()=>{segCat();
   $("f-col").innerHTML=WHEN.map(([k,l])=>`<button type="button" data-c="${k}" aria-pressed="${pick===k}">${l}</button>`).join("");
   $("f-timebox").hidden=!["today","tomorrow","date"].includes(pick);
+  $("f-wait").hidden=pick!=="wait";
   const fd=$("f-date");fd.hidden=pick!=="date";fd.min=editId?"":addDays(TODAY,1);if(pick==="date"&&!fd.value)fd.value=addDays(TODAY,2);
   $("f-ico").innerHTML=["star",...Object.keys(ICON).filter(k=>k!=="star")].map(k=>`<button type="button" data-i="${k}" aria-pressed="${pickIco===k}" aria-label="${k}">${svg(k)}</button>`).join("");
 };
-$("f-col").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){pick=b.dataset.c;seg()}});
+$("f-col").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){pick=b.dataset.c;seg();if(pick==="wait")setTimeout(()=>$("f-wait").focus(),30)}});
 $("f-ico").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b){pickIco=b.dataset.i;seg()}});
 const openEdit=id=>{const t=tasks.find(x=>x.id===id);if(!t)return;editId=id;
-  const tom=addDays(TODAY,1);pick=t.due?(t.due===TODAY?"today":t.due===tom?"tomorrow":"date"):t.col==="break"?"break":"someday";
+  const tom=addDays(TODAY,1);pick=t.col==="waiting"?"wait":t.due?(t.due===TODAY?"today":t.due===tom?"tomorrow":"date"):t.col==="break"?"break":"someday";$("f-wait").value=t.wait||"";
   pickCat=catOf(t);pickIco=t.icon||"star";
   $("f-title").value=t.title;$("f-date").value=pick==="date"?t.due:"";$("f-time").value=t.time||"";$("f-end").value=t.end||"";$("f-tclear").hidden=!t.time;
   $("f-steps").value=(t.steps.length===1&&t.steps[0]===t.title)?"":t.steps.join("\n");$("f-note").value=t.note||"";
   $("sheet-t").textContent="Edit task";$("sheet-ok").textContent="Save";seg();$("sheet").classList.add("open");document.body.classList.add("lock")};
-const open=()=>{editId=null;$("sheet-t").textContent="New task";$("sheet-ok").textContent="Add task";pickCat=tcat==="work"?"work":"personal";pick=filter==="tomorrow"?"tomorrow":filter==="upcoming"?"date":filter==="someday"?"someday":"today";$("f-date").value=filter==="upcoming"?addDays(TODAY,2):"";
+const open=()=>{editId=null;$("sheet-t").textContent="New task";$("sheet-ok").textContent="Add task";pickCat=tcat==="work"?"work":"personal";pick=filter==="tomorrow"?"tomorrow":filter==="upcoming"?"date":filter==="someday"?"someday":filter==="waiting"?"wait":"today";$("f-wait").value="";$("f-date").value=filter==="upcoming"?addDays(TODAY,2):"";
   if(filter==="cal"&&calSel>TODAY){if(calSel===addDays(TODAY,1))pick="tomorrow";else{pick="date";$("f-date").value=calSel}}$("f-time").value="";$("f-end").value="";$("f-tclear").hidden=true;pickIco="star";seg();$("sheet").classList.add("open");document.body.classList.add("lock");if(matchMedia("(pointer:fine)").matches)setTimeout(()=>$("f-title").focus(),50)};
 const close=()=>{$("sheet").classList.remove("open");document.body.classList.remove("lock");$("add").reset();editId=null};
 $("xclose").addEventListener("click",()=>close());
@@ -1139,19 +1149,21 @@ $("add").addEventListener("submit",e=>{
   const steps=$("f-steps").value.split("\n").map(s=>s.trim()).filter(Boolean);
   const due=pick==="today"?TODAY:pick==="tomorrow"?addDays(TODAY,1):pick==="date"?$("f-date").value:"";
   if(pick==="date"&&!due){$("f-date").focus();return}
+  const wt=pick==="wait"?$("f-wait").value.trim():"";if(pick==="wait"&&!wt){$("f-wait").focus();toast("Who or what are you waiting for?");return}
   const tm=due?$("f-time").value:"",te=tm?$("f-end").value:"";
   if(tm&&te&&te<=tm){$("f-end").focus();toast("End time must be after start");return}
   if(editId){const t=tasks.find(x=>x.id===editId);if(t){
     const oldSteps=t.steps.slice(),done=new Set(oldSteps.filter((_,i)=>ticks[t.id+":"+i]));
     Object.keys(ticks).forEach(k=>{if(k.startsWith(t.id+":"))delete ticks[k]});
     t.title=title;t.cat=pickCat;t.icon=pickIco;t.note=$("f-note").value.trim();t.steps=steps.length?steps:[title];
-    if(due){t.due=due;t.col="dated"}else{delete t.due;t.col=pick==="break"?"break":"ongoing"}
+    if(due){t.due=due;t.col="dated"}else{delete t.due;t.col=pick==="wait"?"waiting":pick==="break"?"break":"ongoing"}
+    if(pick==="wait")t.wait=wt;else delete t.wait;
     if(tm)t.time=tm;else delete t.time;if(te)t.end=te;else delete t.end;
     t.steps.forEach((st,i)=>{if(done.has(st)||(oldSteps.length===1&&t.steps.length===1&&done.size))ticks[t.id+":"+i]=1});
     save();close();filter=bucket(t);render();toast("Changes saved")}
     return}
-  const t={id:"t"+Date.now(),cat:pickCat,col:due?"dated":pick==="break"?"break":"ongoing",icon:pickIco,title,note:$("f-note").value.trim(),steps:steps.length?steps:[title]};if(due)t.due=due;if(tm)t.time=tm;if(te)t.end=te;
-  tasks.push(t);save();close();if(filter==="cal"&&due){calSel=due;calMon=due.slice(0,7)}else filter=bucket(t);render();toast(`Added to ${due?dayName(due)+(tm?` at ${tm}`:""):pick==="break"?"Before break":"Someday"}`);
+  const t={id:"t"+Date.now(),cat:pickCat,col:due?"dated":pick==="wait"?"waiting":pick==="break"?"break":"ongoing",icon:pickIco,title,note:$("f-note").value.trim(),steps:steps.length?steps:[title]};if(due)t.due=due;if(tm)t.time=tm;if(te)t.end=te;if(wt)t.wait=wt;
+  tasks.push(t);save();close();if(filter==="cal"&&due){calSel=due;calMon=due.slice(0,7)}else filter=bucket(t);render();toast(`Added to ${due?dayName(due)+(tm?` at ${tm}`:""):pick==="wait"?"Waiting":pick==="break"?"Before break":"Someday"}`);
 });
 
 
@@ -2014,7 +2026,7 @@ const loadData=async()=>{if(loading)return;loading=true;
   if(w&&JSON.stringify(w)!==JSON.stringify(W)){W=w;ch=true}
   if(r&&JSON.stringify(r)!==JSON.stringify(R)){R=r;roomBuilt=false;ch=true}
   loading=false;if(ch)render()};
-const APP_VERSION="2026-12-06.6";
+const APP_VERSION="2026-12-09.1";
 let verShown=false;
 const checkVersion=async()=>{if(verShown)return;try{const t=await fetch("index.html?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"");const m=t.match(/APP_VERSION="([^"]+)"/);
   if(m&&m[1]!==APP_VERSION){verShown=true;const b=document.createElement("button");b.className="upd";b.type="button";b.innerHTML="<b>New version ready</b><span>Tap to update</span>";b.onclick=()=>location.reload();document.body.appendChild(b)}}catch(e){}};
