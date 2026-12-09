@@ -529,7 +529,7 @@ body:not([data-view=tasks]) #chips{display:none}
 .tday{font-size:13px;font-weight:800;color:var(--sub);margin:12px 2px 4px}.trow{display:flex;align-items:center;gap:10px}.trow b{margin-left:auto}
 .mobadd{background:var(--card);border-radius:20px;padding:14px;margin:12px 0;box-shadow:var(--shadow)}.mobadd .mbt{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}.mobadd .mbt b{font-size:16px;font-weight:800}.mobadd .mbt span{font-size:13px;color:var(--sub);font-weight:600}
 .mobadd .mbr{display:flex;gap:8px;align-items:flex-end}.mobadd label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:800;color:var(--sub);flex:1;min-width:0}.mobadd label.gb{flex:0 0 92px}
-#tform label.gb,#mform label.gb{flex:0 0 76px}.mlast{margin:10px 2px 0;font-size:13px;color:var(--sub);line-height:1.5}.mlast b{color:var(--ink)}.mpill{font-size:13px;font-weight:700;color:#7048e8}#tform input[type=datetime-local],#mform input[type=datetime-local]{padding-left:8px;padding-right:6px}
+#sform .mbr label{flex:1}#sform input[type=datetime-local]{padding-left:8px;padding-right:6px}#tform label.gb,#mform label.gb{flex:0 0 76px}.mlast{margin:10px 2px 0;font-size:13px;color:var(--sub);line-height:1.5}.mlast b{color:var(--ink)}.mpill{font-size:13px;font-weight:700;color:#7048e8}#tform input[type=datetime-local],#mform input[type=datetime-local]{padding-left:8px;padding-right:6px}
 .mobadd input{font-size:16px;font-family:inherit;border:2px solid var(--track);border-radius:12px;padding:0 10px;min-height:46px;color:var(--ink);background:var(--card);width:100%;box-sizing:border-box}.mobadd input:focus{outline:none;border-color:var(--blue)}.mobadd .svbtn{min-height:46px;flex:none}
 .mobadd .mbh{margin:8px 2px 0;font-size:13px;color:var(--sub);font-weight:600}
 .mobhero{background:linear-gradient(160deg,#22b8cf,#1971c2 80%);color:#fff;border-radius:28px;padding:22px 20px 18px;margin-top:8px;position:relative;overflow:hidden}
@@ -859,7 +859,7 @@ const START=[
   {id:"shoes",col:"ongoing",icon:"shoe",title:"Buy new shoes",note:"All Star bottom is very thin and has holes.",steps:["Buy new shoes"]},
   {id:"fea",col:"ongoing",icon:"mesh",title:"Learn finite element analysis",note:"To understand my research more.",steps:["Learn finite element analysis"]}
 ];
-let editId=null,W=null,C=null,tcat="all",pickCat="personal",phonePick="18p",phoneSaved=0,plans=[],ach=[],feels=[],res=null,qs=[],doneAt={},mobIn={},temps=[],meds=[],trips=null,tripEdit=null,tripKind="personal",planEdit=null,editSaved=false,lastTask="today",phoneOut=[],phoneIn=[],phz="all",R=null,metric="t",roomBuilt=false,tasks,ticks,filter="today",showDone=false,pick="today",pickIco="star",undo=null,tt=0;
+let editId=null,W=null,C=null,tcat="all",pickCat="personal",phonePick="18p",phoneSaved=0,plans=[],ach=[],feels=[],res=null,qs=[],doneAt={},mobIn={},temps=[],meds=[],shirts=[],trips=null,tripEdit=null,tripKind="personal",planEdit=null,editSaved=false,lastTask="today",phoneOut=[],phoneIn=[],phz="all",R=null,metric="t",roomBuilt=false,tasks,ticks,filter="today",showDone=false,pick="today",pickIco="star",undo=null,tt=0;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let seen=[],stamp=0,dirty=false,ref=null,busy=false,again=false,base=null,srv=null,unsynced=false;
@@ -888,13 +888,13 @@ const fixes=()=>{let ch=false;const c=tasks.find(t=>t.id==="clothes");
   {const sk=trips.find(t=>t.id==="tr1795763732056");if(sk&&sk.kind==="business"&&!sk.kfix){sk.kind="both";sk.kfix=1;ch=true}}
   if(!Array.isArray(res)){res=[{id:"lim",title:"Limitations (weaknesses)",items:[{id:"i1",t:"Strong simplification of the geometry of the oral cavity and the tongue"}]}];ch=true}
   return ch};
-const adopt=d=>{tasks=d.tasks;ticks=d.ticks||{};phoneOut=Array.isArray(d.phoneOut)?d.phoneOut:[];phoneIn=Array.isArray(d.phoneIn)?d.phoneIn:[];phonePick=typeof d.phonePick==="string"||d.phonePick===null?d.phonePick:"18p";phoneSaved=+d.phoneSaved||0;plans=Array.isArray(d.plans)?d.plans:[];ach=Array.isArray(d.ach)?d.ach:[];feels=Array.isArray(d.feels)?d.feels:[];qs=Array.isArray(d.qs)?d.qs:[];temps=Array.isArray(d.temps)?d.temps:(Array.isArray(temps)?temps:[]);meds=Array.isArray(d.meds)?d.meds:(Array.isArray(meds)?meds:[]);res=Array.isArray(d.res)?d.res:null;doneAt=d.doneAt&&typeof d.doneAt==="object"?d.doneAt:{};mobIn=d.mobIn&&typeof d.mobIn==="object"?d.mobIn:{};trips=Array.isArray(d.trips)?d.trips:null;seen=Array.isArray(d.seen)?d.seen:START.map(t=>t.id).filter(id=>!NEW_IDS.includes(id));stamp=d.updatedAt||0;const a=seedMerge();return fixes()||a};
+const adopt=d=>{tasks=d.tasks;ticks=d.ticks||{};phoneOut=Array.isArray(d.phoneOut)?d.phoneOut:[];phoneIn=Array.isArray(d.phoneIn)?d.phoneIn:[];phonePick=typeof d.phonePick==="string"||d.phonePick===null?d.phonePick:"18p";phoneSaved=+d.phoneSaved||0;plans=Array.isArray(d.plans)?d.plans:[];ach=Array.isArray(d.ach)?d.ach:[];feels=Array.isArray(d.feels)?d.feels:[];qs=Array.isArray(d.qs)?d.qs:[];temps=Array.isArray(d.temps)?d.temps:(Array.isArray(temps)?temps:[]);meds=Array.isArray(d.meds)?d.meds:(Array.isArray(meds)?meds:[]);shirts=Array.isArray(d.shirts)?d.shirts:(Array.isArray(shirts)?shirts:[]);res=Array.isArray(d.res)?d.res:null;doneAt=d.doneAt&&typeof d.doneAt==="object"?d.doneAt:{};mobIn=d.mobIn&&typeof d.mobIn==="object"?d.mobIn:{};trips=Array.isArray(d.trips)?d.trips:null;seen=Array.isArray(d.seen)?d.seen:START.map(t=>t.id).filter(id=>!NEW_IDS.includes(id));stamp=d.updatedAt||0;const a=seedMerge();return fixes()||a};
 const load=()=>{try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.tasks)){
   let rb=null;try{rb=JSON.parse(localStorage.getItem(KEY+"-base"))}catch(e){}
   base=null;if(rb&&Array.isArray(rb.tasks)){adopt(rb);base=snapState();base.updatedAt=rb.updatedAt||0}
   const ch=adopt(d);if(!base)base=snapState();
   unsynced=!!d.unsynced||!!ch;if(ch)local();return}}catch(e){}tasks=clone(START);ticks={};seen=START.map(t=>t.id);stamp=0;fixes();base=null;unsynced=false};
-const snapState=()=>JSON.parse(JSON.stringify({tasks,ticks,seen,phoneOut,phoneIn,phonePick,phoneSaved,plans,trips,ach,feels,res,qs,temps,meds,doneAt,mobIn,updatedAt:stamp}));
+const snapState=()=>JSON.parse(JSON.stringify({tasks,ticks,seen,phoneOut,phoneIn,phonePick,phoneSaved,plans,trips,ach,feels,res,qs,temps,meds,shirts,doneAt,mobIn,updatedAt:stamp}));
 const local=()=>{try{const st=snapState();st.unsynced=unsynced;localStorage.setItem(KEY,JSON.stringify(st));if(base)localStorage.setItem(KEY+"-base",JSON.stringify(base))}catch(e){}};
 // 3-way merge: keep changes from both this device and the server, so one stale device can never wipe the other's data
 const SJ=x=>JSON.stringify(x===undefined?null:x);
@@ -903,7 +903,7 @@ const mergeArr=(b,l,r)=>{if(!Array.isArray(r))return l;if(!Array.isArray(l))retu
   l.forEach(x=>{const k=id(x);if(R2.has(k))return;if(!B.has(k)||SJ(x)!==SJ(B.get(k)))out.push(x)});return out};
 const mergeMap=(b,l,r)=>{b=b||{};l=l||{};const out=Object.assign({},r||{});Object.keys(l).forEach(k=>{if(!(k in b)||SJ(l[k])!==SJ(b[k]))out[k]=l[k]});Object.keys(b).forEach(k=>{if(!(k in l))delete out[k]});return out};
 const merge3=(b,l,r)=>{b=b||{};const o={};
-  ["tasks","plans","trips","ach","feels","res","qs","temps","meds"].forEach(k=>{o[k]=mergeArr(b[k],l[k],r[k])});
+  ["tasks","plans","trips","ach","feels","res","qs","temps","meds","shirts"].forEach(k=>{o[k]=mergeArr(b[k],l[k],r[k])});
   ["ticks","doneAt","mobIn"].forEach(k=>{o[k]=mergeMap(b[k],l[k],r[k])});
   ["phoneOut","phoneIn","phonePick","phoneSaved"].forEach(k=>{o[k]=SJ(l[k])!==SJ(b[k])?l[k]:r[k]});
   o.seen=[...new Set([...(r.seen||[]),...(l.seen||[])])];return o};
@@ -1633,7 +1633,7 @@ $("offbar").addEventListener("click",async e=>{if(e.target.closest("[data-export
 /* ---- inbox: items Claude adds for Min (offline app only; applied once, tracked in doneAt) ---- */
 window.minInboxApplied=name=>!!doneAt["_ib_"+name];
 window.minApplyInbox=(name,ops)=>{if(doneAt["_ib_"+name]||!Array.isArray(ops))return false;
-  const get=f=>({tasks,plans,trips,ach,feels,qs,res,temps,meds})[f],put=(f,v)=>{if(f==="tasks")tasks=v;else if(f==="plans")plans=v;else if(f==="trips")trips=v;else if(f==="ach")ach=v;else if(f==="feels")feels=v;else if(f==="qs")qs=v;else if(f==="res")res=v;else if(f==="temps")temps=v;else if(f==="meds")meds=v};
+  const get=f=>({tasks,plans,trips,ach,feels,qs,res,temps,meds,shirts})[f],put=(f,v)=>{if(f==="tasks")tasks=v;else if(f==="plans")plans=v;else if(f==="trips")trips=v;else if(f==="ach")ach=v;else if(f==="feels")feels=v;else if(f==="qs")qs=v;else if(f==="res")res=v;else if(f==="temps")temps=v;else if(f==="meds")meds=v;else if(f==="shirts")shirts=v};
   let n=0;ops.forEach(o=>{try{let a=get(o.f);if(!Array.isArray(a)){a=[];put(o.f,a)}
     if(o.t==="add"&&o.v&&o.v.id&&!a.some(x=>x&&x.id===o.v.id)){a.push(o.v);if(o.f==="tasks"&&Array.isArray(seen)&&!seen.includes(o.v.id))seen.push(o.v.id);n++}
     else if(o.t==="set"){const it=a.find(x=>x&&x.id===o.id);if(it){it[o.k]=o.v;n++}}
@@ -1679,10 +1679,14 @@ const tp2=n=>String(n).padStart(2,"0");
 const localDT=ms=>{const d=new Date(ms);return `${d.getFullYear()}-${tp2(d.getMonth()+1)}-${tp2(d.getDate())}T${tp2(d.getHours())}:${tp2(d.getMinutes())}`};
 const thm=ms=>{const d=new Date(ms);return `${tp2(d.getHours())}:${tp2(d.getMinutes())}`};
 const tLevel=c=>c>=38?["High fever","#e03131"]:c>=37.5?["Fever","#f76707"]:c>=37?["Slightly high","#f59f00"]:c<35.5?["Low","#1c7ed6"]:["Normal","#0ca678"];
-const MEDC="#7048e8",fmtG=g=>`${String(Math.round(g*100)/100)} g`;
+const MEDC="#7048e8",SHC="#1098ad",fmtG=g=>`${String(Math.round(g*100)/100)} g`;
 const mAgo=ms=>{const m=Math.round((Date.now()-ms)/6e4);return m<1?"just now":m<60?`${m} min ago`:m<48*60?`${Math.floor(m/60)} h ${m%60?`${m%60} min `:""}ago`:`${Math.round(m/1440)} days ago`};
 const drawTemp=()=>{const el=$("temp");if(!el)return;
   const all=(temps||[]).filter(x=>x&&x.at&&x.c).slice().sort((a,b)=>a.at-b.at);
+  const SH=(shirts||[]).filter(x=>x&&x.at).slice().sort((a,b)=>a.at-b.at),ls=SH[SH.length-1],s24=SH.filter(x=>x.at>Date.now()-864e5).length;
+  const sform=`<form class="mobadd" id="sform"><div class="mbt"><b>👕 Changed T-shirt</b><span>after sweating</span></div>
+    <div class="mbr"><label><span>Time</span><input type="datetime-local" id="s-at" value="${localDT(Date.now())}" required></label><button type="submit" class="svbtn" style="background:${SHC};color:#fff">Save</button></div>
+    ${ls?`<p class="mlast"><b>Last:</b> ${dayShort(iso(new Date(ls.at)))} ${thm(ls.at)} · ${mAgo(ls.at)}<br><b>Last 24 h:</b> ${s24} time${s24===1?"":"s"}</p>`:""}</form>`;
   const MS=(meds||[]).filter(x=>x&&x.at&&x.g).slice().sort((a,b)=>a.at-b.at),lm=MS[MS.length-1],m24=MS.filter(x=>x.at>Date.now()-864e5).reduce((s,x)=>s+x.g,0);
   const mform=`<form class="mobadd" id="mform"><div class="mbt"><b>💊 Paracetamol taken</b><span>gram</span></div>
     <div class="mbr"><label><span>Time</span><input type="datetime-local" id="m-at" value="${localDT(Date.now())}" required></label><label class="gb"><span>g</span><input id="m-g" type="number" inputmode="decimal" step="0.05" min="0.05" max="2" placeholder="0.5" value="${lm?lm.g:""}" required></label><button type="submit" class="svbtn" style="background:${MEDC};color:#fff">Save</button></div>
@@ -1692,24 +1696,26 @@ const drawTemp=()=>{const el=$("temp");if(!el)return;
   const form=`<form class="mobadd" id="tform"><div class="mbt"><b>Add temperature</b><span>°C</span></div>
     <div class="mbr"><label><span>Time</span><input type="datetime-local" id="t-at" value="${localDT(Date.now())}" required></label><label class="gb"><span>°C</span><input id="t-c" type="number" inputmode="decimal" step="0.1" min="34" max="43" placeholder="36.5" required></label><button type="submit" class="svbtn pri">Save</button></div></form>`;
   const medRow=x=>`<div class="mrow static trow"><span class="mrt"><span>${thm(x.at)}</span></span><span class="mpill">💊 Paracetamol</span><b style="color:${MEDC}">${fmtG(x.g)}</b><button type="button" class="prx" data-mdel="${esc(x.id)}" aria-label="Delete paracetamol at ${thm(x.at)}">×</button></div>`;
-  if(!all.length){const gm={};MS.slice().reverse().forEach(x=>{const k=iso(new Date(x.at));(gm[k]=gm[k]||[]).push(x)});el.innerHTML=`<div class="plhd"><h2>Body temperature</h2><p>Add a reading every 1–3 hours to see the trend.</p></div>${form}${mform}<div class="empty">No temperature readings yet.</div>${MS.length?`<section class="msec"><div class="mh"><h3>Paracetamol</h3></div>${Object.keys(gm).map(k=>`<div class="tday">${dayShort(k)}</div>`+gm[k].map(medRow).join("")).join("")}</section>`:""}`;return}
+  const shRow=x=>`<div class="mrow static trow"><span class="mrt"><span>${thm(x.at)}</span></span><span class="mpill" style="color:${SHC}">👕 Changed T-shirt</span><b></b><button type="button" class="prx" data-sdel="${esc(x.id)}" aria-label="Delete T-shirt change at ${thm(x.at)}">×</button></div>`;
+  const anyRow=x=>x.k==="s"?shRow(x):medRow(x);
+  if(!all.length){const gm={};MS.map(x=>({...x,k:"m"})).concat(SH.map(x=>({...x,k:"s"}))).sort((a,b)=>a.at-b.at).reverse().forEach(x=>{const k=iso(new Date(x.at));(gm[k]=gm[k]||[]).push(x)});el.innerHTML=`<div class="plhd"><h2>Body temperature</h2><p>Add a reading every 1–3 hours to see the trend.</p></div>${form}${mform}${sform}<div class="empty">No temperature readings yet.</div>${MS.length||SH.length?`<section class="msec"><div class="mh"><h3>Log</h3></div>${Object.keys(gm).map(k=>`<div class="tday">${dayShort(k)}</div>`+gm[k].map(anyRow).join("")).join("")}</section>`:""}`;return}
   const [lv,lc]=tLevel(last.c),diff=prev?Math.round((last.c-prev.c)*10)/10:null;
   // trend: latest vs the readings 2-8 h before it
   const ref=all.filter(x=>x.at<last.at-2*36e5&&x.at>=last.at-8*36e5);let trend="";
   if(ref.length){const avg=ref.reduce((s,x)=>s+x.c,0)/ref.length,d=last.c-avg;trend=d<=-0.3?"Going down":d>=0.3?"Going up":"Steady"}
   const hi=R.length?R.reduce((m,x)=>x.c>m.c?x:m):null,lo=R.length?R.reduce((m,x)=>x.c<m.c?x:m):null;
-  const groups={};all.map(x=>({...x,k:"t"})).concat(MS.map(x=>({...x,k:"m"}))).sort((a,b)=>b.at-a.at).forEach(x=>{const k=iso(new Date(x.at));(groups[k]=groups[k]||[]).push(x)});
-  el.innerHTML=`<div class="plhd"><h2>Body temperature</h2><p>Add a reading every 1–3 hours to see the trend.</p></div>${form}${mform}
+  const groups={};all.map(x=>({...x,k:"t"})).concat(MS.map(x=>({...x,k:"m"}))).concat(SH.map(x=>({...x,k:"s"}))).sort((a,b)=>b.at-a.at).forEach(x=>{const k=iso(new Date(x.at));(groups[k]=groups[k]||[]).push(x)});
+  el.innerHTML=`<div class="plhd"><h2>Body temperature</h2><p>Add a reading every 1–3 hours to see the trend.</p></div>${form}${mform}${sform}
     <section class="thero" style="--lc:${lc}"><div><small>Latest · ${dayShort(iso(new Date(last.at)))} ${thm(last.at)}</small><b>${last.c.toFixed(1)}<i>°C</i></b><span class="tlv">${lv}</span></div>
       <div class="tside">${diff!==null?`<p><em>${diff>0?"▲":diff<0?"▼":"–"} ${diff>0?"+":""}${diff.toFixed(1)}</em> since ${thm(prev.at)}</p>`:""}${trend?`<p><em>${trend==="Going down"?"↘":trend==="Going up"?"↗":"→"}</em> ${trend}</p>`:""}</div></section>
     <div class="trange">${Object.keys(TRG).map(k=>`<button type="button" data-tr="${k}" aria-pressed="${k===tRange}">${TRG[k][1]}</button>`).join("")}</div>
     <section class="tchart"><svg id="tsvg" role="img" aria-label="Body temperature graph"></svg></section>
     ${R.length?`<div class="tstats"><div><small>Highest</small><b>${hi.c.toFixed(1)}°C</b><span>${dayShort(iso(new Date(hi.at)))} ${thm(hi.at)}</span></div><div><small>Lowest</small><b>${lo.c.toFixed(1)}°C</b><span>${dayShort(iso(new Date(lo.at)))} ${thm(lo.at)}</span></div><div><small>Readings</small><b>${R.length}</b><span>${TRG[tRange][1]}</span></div></div>`:""}
-    <section class="msec"><div class="mh"><h3>All readings</h3></div>${Object.keys(groups).map(k=>`<div class="tday">${dayShort(k)}</div>`+groups[k].map(x=>{if(x.k==="m")return medRow(x);const [l,c]=tLevel(x.c);return `<div class="mrow static trow"><span class="mrt"><span>${thm(x.at)}</span></span><b style="color:${c}">${x.c.toFixed(1)}°C</b><button type="button" class="prx" data-tdel="${esc(x.id)}" aria-label="Delete ${x.c} at ${thm(x.at)}">×</button></div>`}).join("")).join("")}</section>`;
-  drawTChart(R.length?R:all.slice(-1),MS);
+    <section class="msec"><div class="mh"><h3>All records</h3></div>${Object.keys(groups).map(k=>`<div class="tday">${dayShort(k)}</div>`+groups[k].map(x=>{if(x.k==="m")return medRow(x);if(x.k==="s")return shRow(x);const [l,c]=tLevel(x.c);return `<div class="mrow static trow"><span class="mrt"><span>${thm(x.at)}</span></span><b style="color:${c}">${x.c.toFixed(1)}°C</b><button type="button" class="prx" data-tdel="${esc(x.id)}" aria-label="Delete ${x.c} at ${thm(x.at)}">×</button></div>`}).join("")).join("")}</section>`;
+  drawTChart(R.length?R:all.slice(-1),MS,SH);
 };
-const drawTChart=(R,MS)=>{const sv=$("tsvg");if(!sv)return;const W=sv.clientWidth||340,H=sv.clientHeight||220,pl=34,pr=12,pt=12,pb=26;
-  const t0=R[0].at,t1=Math.max(R[R.length-1].at,t0+36e5),cs=R.map(x=>x.c),MM=(MS||[]).filter(x=>x.at>=t0-6e5&&x.at<=t1+6e5);
+const drawTChart=(R,MS,SH)=>{const sv=$("tsvg");if(!sv)return;const W=sv.clientWidth||340,H=sv.clientHeight||220,pl=34,pr=12,pt=12,pb=26;
+  const t0=R[0].at,t1=Math.max(R[R.length-1].at,t0+36e5),cs=R.map(x=>x.c),MM=(MS||[]).filter(x=>x.at>=t0-6e5&&x.at<=t1+6e5),SS=(SH||[]).filter(x=>x.at>=t0-6e5&&x.at<=t1+6e5);
   const y0=Math.min(35.5,Math.floor((Math.min(...cs)-0.2)*2)/2),y1=Math.max(38.5,Math.ceil((Math.max(...cs)+0.2)*2)/2);
   const X=t=>pl+(t-t0)/(t1-t0)*(W-pl-pr),Y=c=>pt+(y1-c)/(y1-y0)*(H-pt-pb);
   let g=`<rect x="${pl}" y="${Y(Math.min(y1,43))}" width="${W-pl-pr}" height="${Math.max(0,Y(37.5)-Y(Math.min(y1,43)))}" fill="#f76707" opacity=".08"/>
@@ -1719,15 +1725,21 @@ const drawTChart=(R,MS)=>{const sv=$("tsvg");if(!sv)return;const W=sv.clientWidt
   const span=t1-t0,step=span<=36*36e5?(W<420?6:3)*36e5:864e5,first=Math.ceil(t0/step)*step;
   for(let t=first;t<=t1;t+=step){const d=new Date(t),lab=step<864e5?(d.getHours()===0?`${d.getMonth()+1}/${d.getDate()}`:`${d.getHours()}:00`):`${d.getMonth()+1}/${d.getDate()}`;g+=`<text x="${X(t)}" y="${H-8}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".6">${lab}</text>`}
   g+=MM.map(x=>{const xx=Math.min(W-pr,Math.max(pl,X(x.at))).toFixed(1);return `<g><line x1="${xx}" x2="${xx}" y1="${pt+14}" y2="${H-pb}" stroke="${MEDC}" stroke-width="1.5" stroke-dasharray="3 3" opacity=".75"/><text x="${xx}" y="${pt+10}" text-anchor="middle" font-size="10" font-weight="700" fill="${MEDC}">💊${Math.round(x.g*100)/100}g</text><title>${thm(x.at)} · Paracetamol ${fmtG(x.g)}</title></g>`}).join("");
+  g+=SS.map(x=>{const xx=Math.min(W-pr,Math.max(pl,X(x.at))).toFixed(1);return `<g><line x1="${xx}" x2="${xx}" y1="${pt+14}" y2="${H-pb}" stroke="${SHC}" stroke-width="1.5" stroke-dasharray="1 4" stroke-linecap="round" opacity=".9"/><text x="${xx}" y="${H-pb-4}" text-anchor="middle" font-size="12">👕</text><title>${thm(x.at)} · Changed T-shirt</title></g>`}).join("");
   if(R.length>1)g+=`<polyline fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${R.map(x=>`${X(x.at).toFixed(1)},${Y(x.c).toFixed(1)}`).join(" ")}"/>`;
   g+=R.map(x=>`<circle cx="${X(x.at).toFixed(1)}" cy="${Y(x.c).toFixed(1)}" r="${R.length>40?2.5:4}" fill="${tLevel(x.c)[1]}" stroke="var(--card)" stroke-width="1.5"><title>${thm(x.at)} · ${x.c.toFixed(1)}°C</title></circle>`).join("");
   sv.setAttribute("viewBox",`0 0 ${W} ${H}`);sv.innerHTML=g};
-{let tro=null;try{tro=new ResizeObserver(()=>{if(filter==="temp"&&$("tsvg")){const all=(temps||[]).slice().sort((a,b)=>a.at-b.at),d=TRG[tRange][0],f=d?Date.now()-d*864e5:0,R=all.filter(x=>x.at>=f);drawTChart(R.length?R:all.slice(-1),(meds||[]).slice().sort((a,b)=>a.at-b.at))}});tro.observe($("temp"))}catch(e){}}
+{let tro=null;try{tro=new ResizeObserver(()=>{if(filter==="temp"&&$("tsvg")){const all=(temps||[]).slice().sort((a,b)=>a.at-b.at),d=TRG[tRange][0],f=d?Date.now()-d*864e5:0,R=all.filter(x=>x.at>=f);drawTChart(R.length?R:all.slice(-1),(meds||[]).slice().sort((a,b)=>a.at-b.at),shirts||[])}});tro.observe($("temp"))}catch(e){}}
 $("temp").addEventListener("click",e=>{
   const tr=e.target.closest("[data-tr]");if(tr){tRange=tr.dataset.tr;buzz();drawTemp();return}
+  const sd=e.target.closest("[data-sdel]");if(sd){const i=shirts.findIndex(x=>x.id===sd.dataset.sdel);if(i<0)return;const [gone]=shirts.splice(i,1);buzz();save();drawTemp();toast(`T-shirt change at ${thm(gone.at)} deleted`,()=>{shirts.splice(i,0,gone);save();drawTemp()});return}
   const md=e.target.closest("[data-mdel]");if(md){const i=meds.findIndex(x=>x.id===md.dataset.mdel);if(i<0)return;const [gone]=meds.splice(i,1);buzz();save();drawTemp();toast(`Paracetamol at ${thm(gone.at)} deleted`,()=>{meds.splice(i,0,gone);save();drawTemp()});return}
   const td=e.target.closest("[data-tdel]");if(td){const i=temps.findIndex(x=>x.id===td.dataset.tdel);if(i<0)return;const [gone]=temps.splice(i,1);buzz();save();drawTemp();toast(`${gone.c.toFixed(1)}°C at ${thm(gone.at)} deleted`,()=>{temps.splice(i,0,gone);save();drawTemp()})}});
-$("temp").addEventListener("submit",e=>{if(e.target.id==="mform"){e.preventDefault();
+$("temp").addEventListener("submit",e=>{if(e.target.id==="sform"){e.preventDefault();
+  const at=new Date($("s-at").value).getTime();if(!at){$("s-at").focus();return}
+  shirts=Array.isArray(shirts)?shirts:[];const x={id:"sc"+Date.now(),at};shirts.push(x);buzz();save();drawTemp();
+  toast(`T-shirt change at ${thm(at)} saved`,()=>{shirts=shirts.filter(y=>y.id!==x.id);save();drawTemp()});return}
+  if(e.target.id==="mform"){e.preventDefault();
   const at=new Date($("m-at").value).getTime(),g=parseFloat($("m-g").value);if(!at||!(g>0&&g<=2)){$("m-g").focus();return}
   meds=Array.isArray(meds)?meds:[];const x={id:"pm"+Date.now(),at,g:Math.round(g*100)/100};meds.push(x);buzz();save();drawTemp();
   toast(`Paracetamol ${fmtG(x.g)} at ${thm(at)} saved`,()=>{meds=meds.filter(y=>y.id!==x.id);save();drawTemp()});return}
@@ -2099,7 +2111,7 @@ const loadData=async()=>{if(loading)return;loading=true;
   if(w&&JSON.stringify(w)!==JSON.stringify(W)){W=w;ch=true}
   if(r&&JSON.stringify(r)!==JSON.stringify(R)){R=r;roomBuilt=false;ch=true}
   loading=false;if(ch)render()};
-const APP_VERSION="2026-12-09.5";
+const APP_VERSION="2026-12-10.1";
 let verShown=false;
 const checkVersion=async()=>{if(verShown)return;try{const t=await fetch("index.html?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"");const m=t.match(/APP_VERSION="([^"]+)"/);
   if(m&&m[1]!==APP_VERSION){verShown=true;const b=document.createElement("button");b.className="upd";b.type="button";b.innerHTML="<b>New version ready</b><span>Tap to update</span>";b.onclick=()=>location.reload();document.body.appendChild(b)}}catch(e){}};
@@ -2127,7 +2139,7 @@ load();render();tick();const timer=setInterval(tick,30000);
     if(!bkDone){bkDone=true;(async()=>{try{const bk=db.doc("data/users/"+uid+"/bk-"+TODAY),b=await bk.get();if(!b.exists)await bk.set(d)}catch(e){}})()}
     if(unsynced&&base){push();return}
     if(base&&(d.updatedAt||0)===(base.updatedAt||0)){if(!busy)setSync("ok","Synced");return}
-    const lost=(!Array.isArray(d.temps)&&temps.length)||(!Array.isArray(d.meds)&&meds.length);const added=adopt(d)||lost;base=clone(d);local();render();if(added){unsynced=true;push()}else if(!busy)setSync("ok","Synced");
+    const lost=(!Array.isArray(d.temps)&&temps.length)||(!Array.isArray(d.meds)&&meds.length)||(!Array.isArray(d.shirts)&&shirts.length);const added=adopt(d)||lost;base=clone(d);local();render();if(added){unsynced=true;push()}else if(!busy)setSync("ok","Synced");
     try{window.minOnSynced&&window.minOnSynced()}catch(e){}
   },()=>{clearTimeout(wait);setSync("off","Not synced")});
 }catch(e){setSync("off","Not synced")}})();
