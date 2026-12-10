@@ -130,7 +130,8 @@ def build_commute(path):
             spans.append((cur, NOW)); live = True
         # GPS (150 m geofence) can flap at the school edge: a "leave" followed by a new "arrive"
         # with no arrival at home in between counts as still being at school.
-        homes = [t for t, e in E if e == 'home_arrive']
+        # any home event (arrive or leave) between two stays proves a trip home; the arrive automation is sometimes missed
+        homes = [t for t, e in E if e in ('home_arrive', 'home_leave')]
         # passing the school on the bus: a stay under 15 min with no other stay within 60 min of it is dropped
         Q = timedelta(minutes=15); G = timedelta(minutes=60)
         spans = [(a_, b_) for i, (a_, b_) in enumerate(spans)
