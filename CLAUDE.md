@@ -11,3 +11,4 @@ No personal data in plain text in this repo. Everything personal is encrypted to
   `python3 tools/inbox.py ops.json`, commit `inbox/`, push. The app applies it once when it next opens online.
   Item shapes match the app's state (e.g. feel: {id:"f<ms>",at:<ms>,done:0,mood,about,next,text}).
 - App code: index.html is generated from the claude.ai artifact page + Firebase shim `fb.js` (built from entry.js with esbuild). Bump `const C=` in sw.js on each code change.
+- **"reset my feelings passcode"**: inbox op `[{"t":"fpinreset"}]` (clears state.fpin; Min sets a new one on next open).
