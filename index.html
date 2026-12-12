@@ -339,7 +339,7 @@ body:not([data-view=tasks]) #chips{display:none}
 .xbtn.pk:hover{background:var(--blue);color:#fff}
 .mine{font-size:13px;font-weight:800;color:var(--blue);white-space:nowrap}
 @media(max-width:420px){.plmain>b{font-size:18px}.plmain h2{font-size:21px}}
-.plhd{margin:6px 4px 14px}.plhd h2{margin:0;font-size:28px;font-weight:900;letter-spacing:-.04em}.plhd p{margin:4px 0 0;color:var(--sub);font-size:14px;font-weight:600}
+.fphd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.fplock{border:0;background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:700;padding:8px 12px;border-radius:999px;cursor:pointer;margin-top:4px}.fpbox{text-align:center;padding:28px 20px 22px}.fpic{font-size:40px;line-height:1}.fpbox h3{margin:10px 0 4px;font-size:20px}.fpsub{margin:0 0 16px;color:var(--sub);font-size:14px}.fpin{display:block;width:100%;max-width:240px;margin:0 auto 12px;box-sizing:border-box;text-align:center;font:inherit;font-size:24px;letter-spacing:.4em;padding:12px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}.fpin::placeholder{letter-spacing:normal;font-size:16px}.fpgo{min-width:160px;background:#3182f6;color:#fff}.fpgo[disabled]{opacity:.5}.fplink{border:0;background:none;color:var(--sub);font:inherit;font-size:13px;font-weight:600;margin-top:12px;cursor:pointer;text-decoration:underline}.fpch{display:block;margin:-6px 4px 12px}.fpbox .fperr{margin:12px 0 0;color:#e03131;font-size:14px;font-weight:600}.plhd{margin:6px 4px 14px}.plhd h2{margin:0;font-size:28px;font-weight:900;letter-spacing:-.04em}.plhd p{margin:4px 0 0;color:var(--sub);font-size:14px;font-weight:600}
 .plcard{background:var(--card);border-radius:24px;padding:18px;margin-top:10px;box-shadow:var(--shadow);animation:in .35s cubic-bezier(.2,.9,.2,1) both}
 .plct{display:flex;align-items:center;gap:4px}.plct h3{flex:1;margin:0;font-size:18px;font-weight:800;letter-spacing:-.03em}
 .plw{display:inline-block;margin-top:8px;background:var(--blue-soft);color:var(--blue);font-size:13px;font-weight:800;border-radius:10px;padding:5px 10px}
@@ -859,7 +859,7 @@ const START=[
   {id:"shoes",col:"ongoing",icon:"shoe",title:"Buy new shoes",note:"All Star bottom is very thin and has holes.",steps:["Buy new shoes"]},
   {id:"fea",col:"ongoing",icon:"mesh",title:"Learn finite element analysis",note:"To understand my research more.",steps:["Learn finite element analysis"]}
 ];
-let editId=null,W=null,C=null,tcat="all",pickCat="personal",phonePick="18p",phoneSaved=0,plans=[],ach=[],feels=[],res=null,qs=[],doneAt={},mobIn={},temps=[],meds=[],shirts=[],ibus=[],trips=null,tripEdit=null,tripKind="personal",planEdit=null,editSaved=false,lastTask="today",phoneOut=[],phoneIn=[],phz="all",R=null,metric="t",roomBuilt=false,tasks,ticks,filter="today",showDone=false,pick="today",pickIco="star",undo=null,tt=0;
+let editId=null,W=null,C=null,tcat="all",pickCat="personal",phonePick="18p",phoneSaved=0,plans=[],ach=[],feels=[],res=null,qs=[],doneAt={},mobIn={},temps=[],meds=[],shirts=[],ibus=[],fpin=null,trips=null,tripEdit=null,tripKind="personal",planEdit=null,editSaved=false,lastTask="today",phoneOut=[],phoneIn=[],phz="all",R=null,metric="t",roomBuilt=false,tasks,ticks,filter="today",showDone=false,pick="today",pickIco="star",undo=null,tt=0;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let seen=[],stamp=0,dirty=false,ref=null,busy=false,again=false,base=null,srv=null,unsynced=false;
@@ -888,13 +888,13 @@ const fixes=()=>{let ch=false;const c=tasks.find(t=>t.id==="clothes");
   {const sk=trips.find(t=>t.id==="tr1795763732056");if(sk&&sk.kind==="business"&&!sk.kfix){sk.kind="both";sk.kfix=1;ch=true}}
   if(!Array.isArray(res)){res=[{id:"lim",title:"Limitations (weaknesses)",items:[{id:"i1",t:"Strong simplification of the geometry of the oral cavity and the tongue"}]}];ch=true}
   return ch};
-const adopt=d=>{tasks=d.tasks;ticks=d.ticks||{};phoneOut=Array.isArray(d.phoneOut)?d.phoneOut:[];phoneIn=Array.isArray(d.phoneIn)?d.phoneIn:[];phonePick=typeof d.phonePick==="string"||d.phonePick===null?d.phonePick:"18p";phoneSaved=+d.phoneSaved||0;plans=Array.isArray(d.plans)?d.plans:[];ach=Array.isArray(d.ach)?d.ach:[];feels=Array.isArray(d.feels)?d.feels:[];qs=Array.isArray(d.qs)?d.qs:[];temps=Array.isArray(d.temps)?d.temps:(Array.isArray(temps)?temps:[]);meds=Array.isArray(d.meds)?d.meds:(Array.isArray(meds)?meds:[]);shirts=Array.isArray(d.shirts)?d.shirts:(Array.isArray(shirts)?shirts:[]);ibus=Array.isArray(d.ibus)?d.ibus:(Array.isArray(ibus)?ibus:[]);res=Array.isArray(d.res)?d.res:null;doneAt=d.doneAt&&typeof d.doneAt==="object"?d.doneAt:{};mobIn=d.mobIn&&typeof d.mobIn==="object"?d.mobIn:{};trips=Array.isArray(d.trips)?d.trips:null;seen=Array.isArray(d.seen)?d.seen:START.map(t=>t.id).filter(id=>!NEW_IDS.includes(id));stamp=d.updatedAt||0;const a=seedMerge();return fixes()||a};
+const adopt=d=>{tasks=d.tasks;ticks=d.ticks||{};phoneOut=Array.isArray(d.phoneOut)?d.phoneOut:[];phoneIn=Array.isArray(d.phoneIn)?d.phoneIn:[];phonePick=typeof d.phonePick==="string"||d.phonePick===null?d.phonePick:"18p";phoneSaved=+d.phoneSaved||0;plans=Array.isArray(d.plans)?d.plans:[];ach=Array.isArray(d.ach)?d.ach:[];feels=Array.isArray(d.feels)?d.feels:[];qs=Array.isArray(d.qs)?d.qs:[];temps=Array.isArray(d.temps)?d.temps:(Array.isArray(temps)?temps:[]);meds=Array.isArray(d.meds)?d.meds:(Array.isArray(meds)?meds:[]);shirts=Array.isArray(d.shirts)?d.shirts:(Array.isArray(shirts)?shirts:[]);ibus=Array.isArray(d.ibus)?d.ibus:(Array.isArray(ibus)?ibus:[]);fpin=d.fpin!==undefined?d.fpin:fpin;res=Array.isArray(d.res)?d.res:null;doneAt=d.doneAt&&typeof d.doneAt==="object"?d.doneAt:{};mobIn=d.mobIn&&typeof d.mobIn==="object"?d.mobIn:{};trips=Array.isArray(d.trips)?d.trips:null;seen=Array.isArray(d.seen)?d.seen:START.map(t=>t.id).filter(id=>!NEW_IDS.includes(id));stamp=d.updatedAt||0;const a=seedMerge();return fixes()||a};
 const load=()=>{try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.tasks)){
   let rb=null;try{rb=JSON.parse(localStorage.getItem(KEY+"-base"))}catch(e){}
   base=null;if(rb&&Array.isArray(rb.tasks)){adopt(rb);base=snapState();base.updatedAt=rb.updatedAt||0}
   const ch=adopt(d);if(!base)base=snapState();
   unsynced=!!d.unsynced||!!ch;if(ch)local();return}}catch(e){}tasks=clone(START);ticks={};seen=START.map(t=>t.id);stamp=0;fixes();base=null;unsynced=false};
-const snapState=()=>JSON.parse(JSON.stringify({tasks,ticks,seen,phoneOut,phoneIn,phonePick,phoneSaved,plans,trips,ach,feels,res,qs,temps,meds,shirts,ibus,doneAt,mobIn,updatedAt:stamp}));
+const snapState=()=>JSON.parse(JSON.stringify({tasks,ticks,seen,phoneOut,phoneIn,phonePick,phoneSaved,plans,trips,ach,feels,res,qs,temps,meds,shirts,ibus,fpin,doneAt,mobIn,updatedAt:stamp}));
 const local=()=>{try{const st=snapState();st.unsynced=unsynced;localStorage.setItem(KEY,JSON.stringify(st));if(base)localStorage.setItem(KEY+"-base",JSON.stringify(base))}catch(e){}};
 // 3-way merge: keep changes from both this device and the server, so one stale device can never wipe the other's data
 const SJ=x=>JSON.stringify(x===undefined?null:x);
@@ -905,7 +905,7 @@ const mergeMap=(b,l,r)=>{b=b||{};l=l||{};const out=Object.assign({},r||{});Objec
 const merge3=(b,l,r)=>{b=b||{};const o={};
   ["tasks","plans","trips","ach","feels","res","qs","temps","meds","shirts","ibus"].forEach(k=>{o[k]=mergeArr(b[k],l[k],r[k])});
   ["ticks","doneAt","mobIn"].forEach(k=>{o[k]=mergeMap(b[k],l[k],r[k])});
-  ["phoneOut","phoneIn","phonePick","phoneSaved"].forEach(k=>{o[k]=SJ(l[k])!==SJ(b[k])?l[k]:r[k]});
+  ["phoneOut","phoneIn","phonePick","phoneSaved","fpin"].forEach(k=>{o[k]=SJ(l[k])!==SJ(b[k])?l[k]:r[k]});
   o.seen=[...new Set([...(r.seen||[]),...(l.seen||[])])];return o};
 const setSync=(st,t)=>{const el=$("sync");el.dataset.s=st;el.lastChild.textContent=t};
 const push=async()=>{if(!ref)return;if(!srv){return}if(!base&&(srv.updatedAt||0)>0){return}if(busy){again=true;return}busy=true;setSync("saving","Saving");
@@ -988,7 +988,7 @@ const render=()=>{
   TODAY=iso(new Date());
   if(!VIEW_IDS.includes(filter)&&filter!=="done"&&filter!=="parked"&&filter!=="waiting"&&!["room","phone","school","weight","trips","money","ach","feel","res","mob","qs","temp"].includes(filter))filter="today";
   document.body.dataset.view=["room","phone","school","weight","trips","money","ach","feel","res","mob","qs","temp"].includes(filter)?filter:"tasks";
-  $("temp").hidden=filter!=="temp";if(filter==="temp")drawTemp();$("room").hidden=filter!=="room";$("phone").hidden=filter!=="phone";$("school").hidden=filter!=="school";$("weight").hidden=filter!=="weight";$("trips").hidden=filter!=="trips";if(filter==="trips")drawTrips();$("money").hidden=filter!=="money";if(filter==="money")drawMoney();$("ach").hidden=filter!=="ach";if(filter==="ach")drawAch();$("feel").hidden=filter!=="feel";if(filter==="feel")drawFeel();$("res").hidden=filter!=="res";if(filter==="res")drawRes();$("mob").hidden=filter!=="mob";if(filter==="mob")drawMob();$("qs").hidden=filter!=="qs";if(filter==="qs")drawQs();if(filter==="weight")drawWeight();if(filter==="phone")drawPhone();if(filter==="school")drawSchool();
+  $("temp").hidden=filter!=="temp";if(filter==="temp")drawTemp();$("room").hidden=filter!=="room";$("phone").hidden=filter!=="phone";$("school").hidden=filter!=="school";$("weight").hidden=filter!=="weight";$("trips").hidden=filter!=="trips";if(filter==="trips")drawTrips();$("money").hidden=filter!=="money";if(filter==="money")drawMoney();$("ach").hidden=filter!=="ach";if(filter==="ach")drawAch();$("feel").hidden=filter!=="feel";if(filter==="feel")drawFeel();else{feelOpen=false;fpSetup=null}$("res").hidden=filter!=="res";if(filter==="res")drawRes();$("mob").hidden=filter!=="mob";if(filter==="mob")drawMob();$("qs").hidden=filter!=="qs";if(filter==="qs")drawQs();if(filter==="weight")drawWeight();if(filter==="phone")drawPhone();if(filter==="school")drawSchool();
   const cur=VIEW_IDS.includes(filter)?filter:lastTask;
   const vis=tasks.filter(catOK),inV=v=>t=>bucket(t)===v;
   if(!calSel)calSel=TODAY;if(!calMon)calMon=calSel.slice(0,7);
@@ -1474,7 +1474,7 @@ const MOODS=[["Worried","😟"],["Anxious","😰"],["Sad","😔"],["Tired","😴
 const moodE=m=>(MOODS.find(x=>x[0]===m)||["","💭"])[1];
 let feelEdit=null,feelMood="Worried",feelShowDone=false;
 const feelDate=t=>{const d=new Date(t);return `${d.getDate()} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]} ${d.getFullYear()} · ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`};
-const drawFeel=()=>{
+const drawFeel0=()=>{
   const L=(feels||[]).slice().sort((a,b)=>b.at-a.at),open=L.filter(f=>!f.done),done=L.filter(f=>f.done);
   const PEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',XX='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   const form=q=>{const m=q?q.mood:feelMood;return `<form class="plcard plform" id="feform"><h3>${q?"Edit":"How are you feeling?"}</h3>
@@ -1488,7 +1488,7 @@ const drawFeel=()=>{
       <p class="ftx">${esc(f.text)}</p>${f.next?`<div class="fnx"><b>What I can do</b><p>${esc(f.next)}</p></div>`:""}
       <div class="fact"><button type="button" class="fdone" data-fdone="${esc(f.id)}">${f.done?"↺ Still on my mind":"✓ Solved / let it go"}</button></div></div>
       <button class="edt" type="button" data-fedit="${esc(f.id)}" aria-label="Edit">${PEN}</button><button class="del" type="button" data-fdel="${esc(f.id)}" aria-label="Delete">${XX}</button></article>`;
-  $("feel").innerHTML=`<div class="plhd"><h2>Feelings</h2><p>What's on your mind</p></div>
+  $("feel").innerHTML=`<div class="plhd fphd"><div><h2>Feelings</h2><p>What's on your mind</p></div><button type="button" class="fplock" data-flock="1" aria-label="Lock feelings">🔒 Lock</button></div>
     ${feelEdit==="new"?form(null):`<button type="button" class="pladd" data-fadd="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Write how I feel</button>`}
     ${open.length?`<div class="trph"><h3>On my mind</h3><span>${open.length}</span></div>${open.map(card).join("")}`:(feelEdit==="new"?"":`<p class="trhint">Nothing on your mind right now.</p>`)}
     ${done.length?`<button type="button" class="mmore fshow" data-fshow="1">${feelShowDone?"Hide":"Show"} solved (${done.length})</button>${feelShowDone?done.map(card).join(""):""}`:""}`;
@@ -1629,15 +1629,49 @@ $("offbar").addEventListener("click",async e=>{if(e.target.closest("[data-export
   try{await DL.save({filename:`Min-system-offline.html`,data:offHTML()});try{localStorage.setItem(OFFK,String(Date.now()))}catch(_){}drawOff();toast("Offline copy saved")}
   catch(err){const c=err&&err.code;if(c==="declined")return;toast(c==="host_unavailable"?"This app can't save files. Try in a browser.":c==="rate_limited"?"Please wait a moment and try again":"Couldn't save the offline copy")}});
 (async()=>{try{if(!window.claude||!window.claude.use)return;DL=await window.claude.use("downloads");drawOff()}catch(e){}})();
+/* ---- Feelings passcode (screen lock; stored as a salted hash, synced) ---- */
+let feelOpen=false,fpSetup=null,fpMsg="",fpFails=0,fpWait=0,fpIdle=null;
+const fpHash=async(salt,pin)=>{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(salt+":"+pin));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("")};
+const fpArm=()=>{clearTimeout(fpIdle);fpIdle=setTimeout(()=>{if(feelOpen){feelOpen=false;feelEdit=null;if(filter==="feel")drawFeel()}},5*60e3)};
+const fpBox=(title,sub,inner)=>`<div class="plhd"><h2>Feelings</h2><p>What's on your mind</p></div><div class="plcard fpbox"><div class="fpic">🔒</div><h3>${title}</h3><p class="fpsub">${sub}</p>${inner}${fpMsg?`<p class="fperr" role="alert">${esc(fpMsg)}</p>`:""}</div>`;
+const fpIn=(id,ph)=>`<input id="${id}" class="fpin" type="password" inputmode="numeric" autocomplete="off" pattern="[0-9]*" maxlength="6" placeholder="${ph}" aria-label="${ph}">`;
+const drawFeel=()=>{const el=$("feel");if(!el)return;
+  if(fpSetup||!fpin||!fpin.h){const step=fpSetup&&fpSetup.first?2:1;
+    el.innerHTML=fpBox(fpin&&fpin.h?"Change passcode":"Set a passcode",step===1?"Choose 4–6 digits. You'll need it to open Feelings on your phone and Mac.":"Type the same passcode again.",
+      `<form id="fpset">${fpIn("fp-a",step===1?"New passcode":"Confirm passcode")}<button type="submit" class="svbtn fpgo">${step===1?"Next":"Set passcode"}</button></form>${fpSetup?`<button type="button" class="fplink" data-fpcancel="1">Cancel</button>`:""}`);
+    setTimeout(()=>{const i=$("fp-a");if(i)i.focus()},30);return}
+  if(!feelOpen){const w=Math.max(0,Math.ceil((fpWait-Date.now())/1e3));
+    el.innerHTML=fpBox("Feelings are locked",w?`Too many tries. Wait ${w} s.`:"Enter your passcode",
+      `<form id="fpun">${fpIn("fp-u","Passcode")}<button type="submit" class="svbtn fpgo"${w?" disabled":""}>Unlock</button></form><button type="button" class="fplink" data-fpforgot="1">Forgot passcode?</button>`);
+    if(w)setTimeout(()=>{if(filter==="feel"&&!feelOpen)drawFeel()},1e3);else setTimeout(()=>{const i=$("fp-u");if(i)i.focus()},30);return}
+  fpArm();drawFeel0();
+  const hd=el.querySelector(".fphd");if(hd&&!el.querySelector("[data-fpchange]"))hd.insertAdjacentHTML("afterend",`<button type="button" class="fplink fpch" data-fpchange="1">Change passcode</button>`)};
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&feelOpen){feelOpen=false;feelEdit=null;if(filter==="feel")drawFeel()}});
+$("feel").addEventListener("click",e=>{
+  if(e.target.closest("[data-flock]")){feelOpen=false;feelEdit=null;fpMsg="";drawFeel();return}
+  if(e.target.closest("[data-fpchange]")){fpSetup={};fpMsg="";drawFeel();return}
+  if(e.target.closest("[data-fpcancel]")){fpSetup=null;fpMsg="";drawFeel();return}
+  if(e.target.closest("[data-fpforgot]")){fpMsg="Ask Claude: “reset my feelings passcode”. Your feelings stay safe.";drawFeel();return}
+  if(feelOpen)fpArm()});
+$("feel").addEventListener("submit",async e=>{const id=e.target.id;if(id!=="fpset"&&id!=="fpun")return;e.preventDefault();e.stopImmediatePropagation();
+  if(id==="fpset"){const v=$("fp-a").value.trim();if(!/^\d{4,6}$/.test(v)){fpMsg="Use 4 to 6 digits.";drawFeel();return}
+    if(!fpSetup||!fpSetup.first){fpSetup={first:v};fpMsg="";drawFeel();return}
+    if(v!==fpSetup.first){fpSetup={};fpMsg="They didn't match. Try again.";drawFeel();return}
+    const salt=Array.from(crypto.getRandomValues(new Uint8Array(12))).map(x=>x.toString(16).padStart(2,"0")).join("");
+    fpin={s:salt,h:await fpHash(salt,v),at:Date.now()};fpSetup=null;fpMsg="";feelOpen=true;buzz();save();drawFeel();toast("Passcode set");return}
+  if(Date.now()<fpWait)return;const v=$("fp-u").value.trim();
+  if(fpin&&fpin.h&&await fpHash(fpin.s,v)===fpin.h){feelOpen=true;fpFails=0;fpMsg="";buzz();drawFeel();return}
+  fpFails++;fpMsg="Wrong passcode.";if(fpFails>=5){fpWait=Date.now()+30e3;fpFails=0}drawFeel()},true);
 
 /* ---- inbox: items Claude adds for Min (offline app only; applied once, tracked in doneAt) ---- */
 window.minInboxApplied=name=>!!doneAt["_ib_"+name];
 window.minApplyInbox=(name,ops)=>{if(doneAt["_ib_"+name]||!Array.isArray(ops))return false;
   const get=f=>({tasks,plans,trips,ach,feels,qs,res,temps,meds,shirts,ibus})[f],put=(f,v)=>{if(f==="tasks")tasks=v;else if(f==="plans")plans=v;else if(f==="trips")trips=v;else if(f==="ach")ach=v;else if(f==="feels")feels=v;else if(f==="qs")qs=v;else if(f==="res")res=v;else if(f==="temps")temps=v;else if(f==="meds")meds=v;else if(f==="shirts")shirts=v;else if(f==="ibus")ibus=v};
-  let n=0;ops.forEach(o=>{try{let a=get(o.f);if(!Array.isArray(a)){a=[];put(o.f,a)}
+  let n=0;ops.forEach(o=>{try{let a=o.f?get(o.f):[];if(o.f&&!Array.isArray(a)){a=[];put(o.f,a)}
     if(o.t==="add"&&o.v&&o.v.id&&!a.some(x=>x&&x.id===o.v.id)){a.push(o.v);if(o.f==="tasks"&&Array.isArray(seen)&&!seen.includes(o.v.id))seen.push(o.v.id);n++}
     else if(o.t==="set"){const it=a.find(x=>x&&x.id===o.id);if(it){it[o.k]=o.v;n++}}
-    else if(o.t==="del"){const i=a.findIndex(x=>x&&x.id===o.id);if(i>=0){a.splice(i,1);n++}}}catch(e){}});
+    else if(o.t==="del"){const i=a.findIndex(x=>x&&x.id===o.id);if(i>=0){a.splice(i,1);n++}}
+    else if(o.t==="fpinreset"){fpin=null;feelOpen=false;n++}}catch(e){}});
   doneAt["_ib_"+name]=Date.now();save();render();if(n)toast(n===1?"Claude added 1 update":"Claude added "+n+" updates");return true};
 let MOB=null,mobLoading=false;
 const drawMob=()=>{
@@ -2122,7 +2156,7 @@ const loadData=async()=>{if(loading)return;loading=true;
   if(w&&JSON.stringify(w)!==JSON.stringify(W)){W=w;ch=true}
   if(r&&JSON.stringify(r)!==JSON.stringify(R)){R=r;roomBuilt=false;ch=true}
   loading=false;if(ch)render()};
-const APP_VERSION="2026-12-12.1";
+const APP_VERSION="2026-12-12.2";
 let verShown=false;
 const checkVersion=async()=>{if(verShown)return;try{const t=await fetch("index.html?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"");const m=t.match(/APP_VERSION="([^"]+)"/);
   if(m&&m[1]!==APP_VERSION){verShown=true;const b=document.createElement("button");b.className="upd";b.type="button";b.innerHTML="<b>New version ready</b><span>Tap to update</span>";b.onclick=()=>location.reload();document.body.appendChild(b)}}catch(e){}};
@@ -2150,7 +2184,7 @@ load();render();tick();const timer=setInterval(tick,30000);
     if(!bkDone){bkDone=true;(async()=>{try{const bk=db.doc("data/users/"+uid+"/bk-"+TODAY),b=await bk.get();if(!b.exists)await bk.set(d)}catch(e){}})()}
     if(unsynced&&base){push();return}
     if(base&&(d.updatedAt||0)===(base.updatedAt||0)){if(!busy)setSync("ok","Synced");return}
-    const lost=(!Array.isArray(d.temps)&&temps.length)||(!Array.isArray(d.meds)&&meds.length)||(!Array.isArray(d.shirts)&&shirts.length)||(!Array.isArray(d.ibus)&&ibus.length);const added=adopt(d)||lost;base=clone(d);local();render();if(added){unsynced=true;push()}else if(!busy)setSync("ok","Synced");
+    const lost=(!Array.isArray(d.temps)&&temps.length)||(!Array.isArray(d.meds)&&meds.length)||(!Array.isArray(d.shirts)&&shirts.length)||(!Array.isArray(d.ibus)&&ibus.length)||(d.fpin===undefined&&!!fpin);const added=adopt(d)||lost;base=clone(d);local();render();if(added){unsynced=true;push()}else if(!busy)setSync("ok","Synced");
     try{window.minOnSynced&&window.minOnSynced()}catch(e){}
   },()=>{clearTimeout(wait);setSync("off","Not synced")});
 }catch(e){setSync("off","Not synced")}})();
