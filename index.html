@@ -477,7 +477,7 @@ body:not([data-view=tasks]) #chips{display:none}
 .fnx{margin-top:10px;background:#e6f9f1;border-radius:14px;padding:10px 12px}.fnx b{font-size:12px;font-weight:800;color:#0a9a60}.fnx p{margin:4px 0 0;font-size:14.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
 .fact{margin-top:10px}.fdone{border:0;background:var(--blue-soft);color:var(--blue);font-weight:800;font-size:13.5px;border-radius:10px;min-height:38px;padding:0 12px;cursor:pointer;font-family:inherit}
 .plform select{display:block;width:100%;box-sizing:border-box;margin-top:6px;font-size:16px;font-family:inherit;border:2px solid var(--track);border-radius:12px;padding:0 12px;min-height:46px;color:var(--ink);background:var(--card)}
-.qmo{flex:none;width:46px;height:46px;border-radius:15px;background:#fff4e6;color:#f76707;display:grid;place-content:center;font-size:24px;font-weight:900}
+.awmo{background:#e7f5ff!important;color:#1971c2!important}.awnow{padding:18px}.awlbl{margin:0 0 10px;font-weight:700;color:var(--sub);font-size:14px}.awbig{width:100%;min-height:48px;font-size:16px}.awrun{display:flex;gap:12px;align-items:center;margin-bottom:14px}.awrun b{display:block;font-size:17px}.awrun small{color:var(--sub);font-size:14px}.awdot{width:12px;height:12px;border-radius:50%;background:#3182f6;flex:none;animation:blink 1.2s infinite}.awlist{margin:0 0 14px;padding:0;list-style:none}.awlist li{padding:10px 12px;border-radius:12px;background:var(--bg);margin-bottom:6px;font-size:15px}.qmo{flex:none;width:46px;height:46px;border-radius:15px;background:#fff4e6;color:#f76707;display:grid;place-content:center;font-size:24px;font-weight:900}
 .fcard.done .qmo{background:#e6f9f1;color:#0a9a60}
 .qtask{font-size:12px;font-weight:800;color:var(--blue);background:var(--blue-soft);border-radius:8px;padding:3px 8px;overflow-wrap:anywhere}
 .qans{margin-top:10px;background:#e6f9f1;border-radius:14px;padding:10px 12px}.qans b{font-size:12px;font-weight:800;color:#0a9a60}.qans p{margin:4px 0 0;font-size:14.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -736,6 +736,7 @@ body.lock{overflow:hidden}
   <div id="res" hidden></div>
   <div id="qs" hidden></div>
   <div id="temp" hidden></div>
+  <div id="aiw" hidden></div>
   <div id="mob" hidden></div>
 </main>
 
@@ -859,7 +860,7 @@ const START=[
   {id:"shoes",col:"ongoing",icon:"shoe",title:"Buy new shoes",note:"All Star bottom is very thin and has holes.",steps:["Buy new shoes"]},
   {id:"fea",col:"ongoing",icon:"mesh",title:"Learn finite element analysis",note:"To understand my research more.",steps:["Learn finite element analysis"]}
 ];
-let editId=null,W=null,C=null,tcat="all",pickCat="personal",phonePick="18p",phoneSaved=0,plans=[],ach=[],feels=[],res=null,qs=[],doneAt={},mobIn={},temps=[],meds=[],shirts=[],ibus=[],fpin=null,trips=null,tripEdit=null,tripKind="personal",planEdit=null,editSaved=false,lastTask="today",phoneOut=[],phoneIn=[],phz="all",R=null,metric="t",roomBuilt=false,tasks,ticks,filter="today",showDone=false,pick="today",pickIco="star",undo=null,tt=0;
+let editId=null,W=null,C=null,tcat="all",pickCat="personal",phonePick="18p",phoneSaved=0,plans=[],ach=[],feels=[],res=null,qs=[],doneAt={},mobIn={},temps=[],meds=[],shirts=[],ibus=[],fpin=null,aiw=[],trips=null,tripEdit=null,tripKind="personal",planEdit=null,editSaved=false,lastTask="today",phoneOut=[],phoneIn=[],phz="all",R=null,metric="t",roomBuilt=false,tasks,ticks,filter="today",showDone=false,pick="today",pickIco="star",undo=null,tt=0;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let seen=[],stamp=0,dirty=false,ref=null,busy=false,again=false,base=null,srv=null,unsynced=false;
@@ -879,6 +880,8 @@ const fixes=()=>{let ch=false;const c=tasks.find(t=>t.id==="clothes");
   // iPhone: changed plan to iPhone Air 256GB from Amazon, Visa 2 payments
   if(ph&&!ph.air){ph.air=1;ph.col="ongoing";delete ph.due;ph.note="iPhone Air 256GB from Amazon, ¥145,900. Credit card (Visa), 2 payments.";ph.steps[0]="Buy iPhone Air 256GB on Amazon";phonePick="air";ch=true}
   if(ph&&!ph.chk){ph.chk=1;["Buy case and screen glass","Back up iPhone 11 and LINE before Thursday","When it arrives, record the unboxing and check the color, scratches and dust","Transfer Rakuten eSIM"].forEach(x=>{if(!ph.steps.includes(x))ph.steps.push(x)});ch=true}
+  // AI wait tab: the scenario Min described (added on request)
+  if(!doneAt._aiw1){doneAt._aiw1=1;if(!Array.isArray(aiw))aiw=[];if(!aiw.some(x=>x.id==="aw1797473100000"))aiw.push({id:"aw1797473100000",k:"issue",at:1797473100000,t:"During studying, I ask AI for deep finding (deep research) and it takes time. During this time, I don't know what to do."})}
   // feeling added on request: iPhone Air decision
   if(!doneAt._f_air){doneAt._f_air=1;if(!Array.isArray(feels))feels=[];if(!feels.some(x=>x.id==="f1796150400000"))feels.push({"id": "f1796150400000", "at": 1796150400000, "done": 0, "mood": "Calm", "about": "Buying the iPhone Air", "text": "I have decided independently to buy the iPhone Air today. Trusting myself is the most important thing, right? Only I know how I feel. If I can make decisions like this firmly and confidently, I think my self-confidence will grow even more in the future. I trust myself. I will only use what other people say as signs, signals, and common mistakes to cross-check against, while thinking through and deciding the main thing with my own brain. Asking people for advice is good, and it's better to stay in the driver's seat—asking what I want to know without letting myself be influenced.", "next": ""});ch=true}
   if(!doneAt._f_air2){doneAt._f_air2=1;if(!Array.isArray(feels))feels=[];if(!feels.some(x=>x.id==="f1796150760000"))feels.push({"id": "f1796150760000", "at": 1796150760000, "done": 0, "mood": "Calm", "about": "Buying the iPhone Air", "text": "I am not someone who is too stingy to spend money on what I should do or buy. I am someone who dares to act bravely for what is right and worthwhile. There is a good reason for everything I do, and I can take full responsibility for the consequences.\n\nDec 2, 2026, 3:46 am", "next": ""});ch=true}
@@ -888,13 +891,13 @@ const fixes=()=>{let ch=false;const c=tasks.find(t=>t.id==="clothes");
   {const sk=trips.find(t=>t.id==="tr1795763732056");if(sk&&sk.kind==="business"&&!sk.kfix){sk.kind="both";sk.kfix=1;ch=true}}
   if(!Array.isArray(res)){res=[{id:"lim",title:"Limitations (weaknesses)",items:[{id:"i1",t:"Strong simplification of the geometry of the oral cavity and the tongue"}]}];ch=true}
   return ch};
-const adopt=d=>{tasks=d.tasks;ticks=d.ticks||{};phoneOut=Array.isArray(d.phoneOut)?d.phoneOut:[];phoneIn=Array.isArray(d.phoneIn)?d.phoneIn:[];phonePick=typeof d.phonePick==="string"||d.phonePick===null?d.phonePick:"18p";phoneSaved=+d.phoneSaved||0;plans=Array.isArray(d.plans)?d.plans:[];ach=Array.isArray(d.ach)?d.ach:[];feels=Array.isArray(d.feels)?d.feels:[];qs=Array.isArray(d.qs)?d.qs:[];temps=Array.isArray(d.temps)?d.temps:(Array.isArray(temps)?temps:[]);meds=Array.isArray(d.meds)?d.meds:(Array.isArray(meds)?meds:[]);shirts=Array.isArray(d.shirts)?d.shirts:(Array.isArray(shirts)?shirts:[]);ibus=Array.isArray(d.ibus)?d.ibus:(Array.isArray(ibus)?ibus:[]);fpin=d.fpin!==undefined?d.fpin:fpin;res=Array.isArray(d.res)?d.res:null;doneAt=d.doneAt&&typeof d.doneAt==="object"?d.doneAt:{};mobIn=d.mobIn&&typeof d.mobIn==="object"?d.mobIn:{};trips=Array.isArray(d.trips)?d.trips:null;seen=Array.isArray(d.seen)?d.seen:START.map(t=>t.id).filter(id=>!NEW_IDS.includes(id));stamp=d.updatedAt||0;const a=seedMerge();return fixes()||a};
+const adopt=d=>{tasks=d.tasks;ticks=d.ticks||{};phoneOut=Array.isArray(d.phoneOut)?d.phoneOut:[];phoneIn=Array.isArray(d.phoneIn)?d.phoneIn:[];phonePick=typeof d.phonePick==="string"||d.phonePick===null?d.phonePick:"18p";phoneSaved=+d.phoneSaved||0;plans=Array.isArray(d.plans)?d.plans:[];ach=Array.isArray(d.ach)?d.ach:[];feels=Array.isArray(d.feels)?d.feels:[];qs=Array.isArray(d.qs)?d.qs:[];temps=Array.isArray(d.temps)?d.temps:(Array.isArray(temps)?temps:[]);meds=Array.isArray(d.meds)?d.meds:(Array.isArray(meds)?meds:[]);shirts=Array.isArray(d.shirts)?d.shirts:(Array.isArray(shirts)?shirts:[]);ibus=Array.isArray(d.ibus)?d.ibus:(Array.isArray(ibus)?ibus:[]);fpin=d.fpin!==undefined?d.fpin:fpin;aiw=Array.isArray(d.aiw)?d.aiw:(Array.isArray(aiw)?aiw:[]);res=Array.isArray(d.res)?d.res:null;doneAt=d.doneAt&&typeof d.doneAt==="object"?d.doneAt:{};mobIn=d.mobIn&&typeof d.mobIn==="object"?d.mobIn:{};trips=Array.isArray(d.trips)?d.trips:null;seen=Array.isArray(d.seen)?d.seen:START.map(t=>t.id).filter(id=>!NEW_IDS.includes(id));stamp=d.updatedAt||0;const a=seedMerge();return fixes()||a};
 const load=()=>{try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.tasks)){
   let rb=null;try{rb=JSON.parse(localStorage.getItem(KEY+"-base"))}catch(e){}
   base=null;if(rb&&Array.isArray(rb.tasks)){adopt(rb);base=snapState();base.updatedAt=rb.updatedAt||0}
   const ch=adopt(d);if(!base)base=snapState();
   unsynced=!!d.unsynced||!!ch;if(ch)local();return}}catch(e){}tasks=clone(START);ticks={};seen=START.map(t=>t.id);stamp=0;fixes();base=null;unsynced=false};
-const snapState=()=>JSON.parse(JSON.stringify({tasks,ticks,seen,phoneOut,phoneIn,phonePick,phoneSaved,plans,trips,ach,feels,res,qs,temps,meds,shirts,ibus,fpin,doneAt,mobIn,updatedAt:stamp}));
+const snapState=()=>JSON.parse(JSON.stringify({tasks,ticks,seen,phoneOut,phoneIn,phonePick,phoneSaved,plans,trips,ach,feels,res,qs,temps,meds,shirts,ibus,fpin,aiw,doneAt,mobIn,updatedAt:stamp}));
 const local=()=>{try{const st=snapState();st.unsynced=unsynced;localStorage.setItem(KEY,JSON.stringify(st));if(base)localStorage.setItem(KEY+"-base",JSON.stringify(base))}catch(e){}};
 // 3-way merge: keep changes from both this device and the server, so one stale device can never wipe the other's data
 const SJ=x=>JSON.stringify(x===undefined?null:x);
@@ -903,7 +906,7 @@ const mergeArr=(b,l,r)=>{if(!Array.isArray(r))return l;if(!Array.isArray(l))retu
   l.forEach(x=>{const k=id(x);if(R2.has(k))return;if(!B.has(k)||SJ(x)!==SJ(B.get(k)))out.push(x)});return out};
 const mergeMap=(b,l,r)=>{b=b||{};l=l||{};const out=Object.assign({},r||{});Object.keys(l).forEach(k=>{if(!(k in b)||SJ(l[k])!==SJ(b[k]))out[k]=l[k]});Object.keys(b).forEach(k=>{if(!(k in l))delete out[k]});return out};
 const merge3=(b,l,r)=>{b=b||{};const o={};
-  ["tasks","plans","trips","ach","feels","res","qs","temps","meds","shirts","ibus"].forEach(k=>{o[k]=mergeArr(b[k],l[k],r[k])});
+  ["tasks","plans","trips","ach","feels","res","qs","temps","meds","shirts","ibus","aiw"].forEach(k=>{o[k]=mergeArr(b[k],l[k],r[k])});
   ["ticks","doneAt","mobIn"].forEach(k=>{o[k]=mergeMap(b[k],l[k],r[k])});
   ["phoneOut","phoneIn","phonePick","phoneSaved","fpin"].forEach(k=>{o[k]=SJ(l[k])!==SJ(b[k])?l[k]:r[k]});
   o.seen=[...new Set([...(r.seen||[]),...(l.seen||[])])];return o};
@@ -986,9 +989,9 @@ const calHTML=vis=>{
 };
 const render=()=>{
   TODAY=iso(new Date());
-  if(!VIEW_IDS.includes(filter)&&filter!=="done"&&filter!=="parked"&&filter!=="waiting"&&!["room","phone","school","weight","trips","money","ach","feel","res","mob","qs","temp"].includes(filter))filter="today";
-  document.body.dataset.view=["room","phone","school","weight","trips","money","ach","feel","res","mob","qs","temp"].includes(filter)?filter:"tasks";
-  $("temp").hidden=filter!=="temp";if(filter==="temp")drawTemp();$("room").hidden=filter!=="room";$("phone").hidden=filter!=="phone";$("school").hidden=filter!=="school";$("weight").hidden=filter!=="weight";$("trips").hidden=filter!=="trips";if(filter==="trips")drawTrips();$("money").hidden=filter!=="money";if(filter==="money")drawMoney();$("ach").hidden=filter!=="ach";if(filter==="ach")drawAch();$("feel").hidden=filter!=="feel";if(filter==="feel")drawFeel();else{feelOpen=false;fpSetup=null}$("res").hidden=filter!=="res";if(filter==="res")drawRes();$("mob").hidden=filter!=="mob";if(filter==="mob")drawMob();$("qs").hidden=filter!=="qs";if(filter==="qs")drawQs();if(filter==="weight")drawWeight();if(filter==="phone")drawPhone();if(filter==="school")drawSchool();
+  if(!VIEW_IDS.includes(filter)&&filter!=="done"&&filter!=="parked"&&filter!=="waiting"&&!["room","phone","school","weight","trips","money","ach","feel","res","mob","qs","temp","aiw"].includes(filter))filter="today";
+  document.body.dataset.view=["room","phone","school","weight","trips","money","ach","feel","res","mob","qs","temp","aiw"].includes(filter)?filter:"tasks";
+  $("temp").hidden=filter!=="temp";if(filter==="temp")drawTemp();$("aiw").hidden=filter!=="aiw";if(filter==="aiw")drawAiw();$("room").hidden=filter!=="room";$("phone").hidden=filter!=="phone";$("school").hidden=filter!=="school";$("weight").hidden=filter!=="weight";$("trips").hidden=filter!=="trips";if(filter==="trips")drawTrips();$("money").hidden=filter!=="money";if(filter==="money")drawMoney();$("ach").hidden=filter!=="ach";if(filter==="ach")drawAch();$("feel").hidden=filter!=="feel";if(filter==="feel")drawFeel();else{feelOpen=false;fpSetup=null}$("res").hidden=filter!=="res";if(filter==="res")drawRes();$("mob").hidden=filter!=="mob";if(filter==="mob")drawMob();$("qs").hidden=filter!=="qs";if(filter==="qs")drawQs();if(filter==="weight")drawWeight();if(filter==="phone")drawPhone();if(filter==="school")drawSchool();
   const cur=VIEW_IDS.includes(filter)?filter:lastTask;
   const vis=tasks.filter(catOK),inV=v=>t=>bucket(t)===v;
   if(!calSel)calSel=TODAY;if(!calMon)calMon=calSel.slice(0,7);
@@ -1002,7 +1005,7 @@ const render=()=>{
   $("title").textContent=!scope.length?(cur==="today"?"Nothing due today":cur==="cal"?"Nothing on "+dayShort(calSel):"Nothing here yet"):left?`${left} task${left>1?"s":""} ${word}`:"All done. Well done!";
   $("sub").textContent=(tcat!=="all"?(tcat==="work"?"Work only · ":"Personal only · "):"")+`${done} of ${all} steps done`;
   $("stack").innerHTML=scope.map(t=>`<span class="chipi${prog(t).full?" ok":""}" title="${esc(t.title)}">${svg(t.icon)}</span>`).join("");
-  const view=["room","phone","school","weight","trips","money","ach","feel","res","mob","qs","temp"].includes(filter)?filter:"tasks";if($("tab-school"))$("tab-school").hidden=!C;if($("tab-weight"))$("tab-weight").hidden=!W;if(view==="tasks")lastTask=filter;offView=view;try{drawOff()}catch(e){}if(VIEW_IDS.includes(filter)&&filter!=="cal")lastNonCal=filter;
+  const view=["room","phone","school","weight","trips","money","ach","feel","res","mob","qs","temp","aiw"].includes(filter)?filter:"tasks";if($("tab-school"))$("tab-school").hidden=!C;if($("tab-weight"))$("tab-weight").hidden=!W;if(view==="tasks")lastTask=filter;offView=view;try{drawOff()}catch(e){}if(VIEW_IDS.includes(filter)&&filter!=="cal")lastNonCal=filter;
   const grp=Object.keys(GROUPS).find(g=>GROUPS[g].includes(view))||view;if(GROUPS[grp])lastSub[grp]=view;
   document.querySelectorAll("#tabbar [data-v]").forEach(b=>b.setAttribute("aria-current",b.dataset.v===grp?"page":"false"));
   {const sn=$("subnav");if(GROUPS[grp]){const subs=GROUPS[grp].filter(subOK);sn.hidden=subs.length<2;sn.innerHTML=subs.map(v=>`<button type="button" data-s="${v}" aria-pressed="${v===view}">${SUBL[v]}</button>`).join("")}else{sn.hidden=true;sn.innerHTML=""}}{const cb=document.querySelector('#tabbar [aria-current=page]'),bar=cb&&cb.parentNode;if(bar&&bar.scrollWidth>bar.clientWidth){const l=cb.offsetLeft,r=l+cb.offsetWidth;if(l<bar.scrollLeft||r>bar.scrollLeft+bar.clientWidth)bar.scrollLeft=l-(bar.clientWidth-cb.offsetWidth)/2}}
@@ -1540,6 +1543,39 @@ $("res").addEventListener("submit",e=>{e.preventDefault();const f=e.target,v=(f.
 });
 
 let qEdit=null,qShowDone=false,qAns=null,qPreTask="";
+/* ---- AI wait: what to do while AI is doing deep research ---- */
+let awEdit=null,awTick=null;
+const awStart=()=>{try{return +localStorage.getItem("min-aiw-start")||0}catch(e){return 0}};
+const awSetStart=v=>{try{v?localStorage.setItem("min-aiw-start",String(v)):localStorage.removeItem("min-aiw-start")}catch(e){}};
+const awDur=ms=>{const m=Math.floor(ms/6e4);return m<1?"less than a minute":m<60?`${m} min`:`${Math.floor(m/60)} h ${m%60} min`};
+const drawAiw=()=>{const el=$("aiw");if(!el)return;clearInterval(awTick);
+  const A=Array.isArray(aiw)?aiw:[],iss=A.filter(x=>x.k==="issue").sort((a,b)=>a.at-b.at),ideas=A.filter(x=>x.k==="idea").sort((a,b)=>a.at-b.at),st=awStart();
+  const PEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',XX='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  const form=(k,q)=>`<form class="plcard plform" id="awform" data-k="${k}"><h3>${q?"Edit":k==="issue"?"Describe the problem":"Something I can do while waiting"}</h3>
+    <label>${k==="issue"?"What happens":"Idea"}<textarea id="aw-t" required maxlength="2000" rows="${k==="issue"?4:2}" placeholder="${k==="issue"?"What happens while I wait for AI":"e.g. something short I can do"}">${q?esc(q.t):""}</textarea></label>
+    <div class="plfb"><button type="button" class="svbtn" data-awcancel="1">Cancel</button><button type="submit" class="svbtn pri">Save</button></div></form>`;
+  const card=q=>awEdit===q.id?form(q.k,q):`<article class="fcard"><div class="qmo awmo">${q.k==="issue"?"⏳":"💡"}</div><div class="fmain"><div class="fhd"><b>${q.k==="issue"?"The problem":"Idea"}</b></div><small>${feelDate(q.at)}</small><p class="ftx">${esc(q.t)}</p></div>
+    <button class="edt" type="button" data-awedit="${esc(q.id)}" aria-label="Edit">${PEN}</button><button class="del" type="button" data-awdel="${esc(q.id)}" aria-label="Delete">${XX}</button></article>`;
+  const addBtn=(k,label)=>awEdit==="new-"+k?form(k,null):`<button type="button" class="pladd" data-awadd="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>${label}</button>`;
+  el.innerHTML=`<div class="plhd"><h2>AI wait</h2><p>When AI is doing deep research and I'm waiting</p></div>
+    <section class="plcard awnow">${st?`<div class="awrun"><span class="awdot"></span><div><b>AI is working</b><small id="aw-el">Waiting ${awDur(Date.now()-st)}</small></div></div>
+      ${ideas.length?`<p class="awlbl">While I wait, I can:</p><ul class="awlist">${ideas.map(x=>`<li>💡 ${esc(x.t)}</li>`).join("")}</ul>`:`<p class="awlbl">No ideas yet. Add some below.</p>`}
+      <button type="button" class="svbtn pri awbig" data-awstop="1">✓ AI is done</button>`
+      :`<p class="awlbl">Asked AI for deep research?</p><button type="button" class="svbtn pri awbig" data-awgo="1">▶ Start waiting</button>`}</section>
+    <div class="trph"><h3>The problem</h3><span>${iss.length}</span></div>${iss.map(card).join("")}${addBtn("issue","Add a problem")}
+    <div class="trph"><h3>Things I can do while waiting</h3><span>${ideas.length}</span></div>${ideas.map(card).join("")||(awEdit==="new-idea"?"":`<p class="trhint">Nothing yet. Add your own ideas.</p>`)}${addBtn("idea","Add an idea")}`;
+  if(st)awTick=setInterval(()=>{const e=$("aw-el");if(!e||filter!=="aiw"){clearInterval(awTick);return}e.textContent="Waiting "+awDur(Date.now()-awStart())},15e3)};
+$("aiw").addEventListener("click",e=>{
+  if(e.target.closest("[data-awgo]")){awSetStart(Date.now());buzz();drawAiw();return}
+  if(e.target.closest("[data-awstop]")){const st=awStart();awSetStart(0);buzz();drawAiw();if(st)toast(`AI took ${awDur(Date.now()-st)}`);return}
+  const ad=e.target.closest("[data-awadd]");if(ad){awEdit="new-"+ad.dataset.awadd;drawAiw();setTimeout(()=>{const i=$("aw-t");if(i)i.focus()},30);return}
+  if(e.target.closest("[data-awcancel]")){awEdit=null;drawAiw();return}
+  const ed=e.target.closest("[data-awedit]");if(ed){awEdit=ed.dataset.awedit;drawAiw();setTimeout(()=>{const i=$("aw-t");if(i)i.focus()},30);return}
+  const dl=e.target.closest("[data-awdel]");if(dl){const i=aiw.findIndex(x=>x.id===dl.dataset.awdel);if(i<0)return;const [gone]=aiw.splice(i,1);buzz();save();drawAiw();toast("Deleted",()=>{aiw.splice(i,0,gone);save();drawAiw()})}});
+$("aiw").addEventListener("submit",e=>{if(e.target.id!=="awform")return;e.preventDefault();const t=$("aw-t").value.trim();if(!t)return;
+  if(!Array.isArray(aiw))aiw=[];
+  if(awEdit&&awEdit.startsWith("new-"))aiw.push({id:"aw"+Date.now(),k:e.target.dataset.k,at:Date.now(),t});else{const q=aiw.find(x=>x.id===awEdit);if(q)q.t=t}
+  awEdit=null;buzz();save();drawAiw();toast("Saved")});
 const qTaskList=()=>tasks.filter(t=>!prog(t).full&&(!t.due||t.due>=TODAY||bucket(t)==="today")).sort((a,b)=>(a.due||"9999").localeCompare(b.due||"9999"));
 const drawQs=()=>{
   const L=(qs||[]).slice().sort((a,b)=>b.at-a.at),open=L.filter(q=>!q.done),done=L.filter(q=>q.done).sort((a,b)=>(b.doneAt||0)-(a.doneAt||0));
@@ -1666,7 +1702,7 @@ $("feel").addEventListener("submit",async e=>{const id=e.target.id;if(id!=="fpse
 /* ---- inbox: items Claude adds for Min (offline app only; applied once, tracked in doneAt) ---- */
 window.minInboxApplied=name=>!!doneAt["_ib_"+name];
 window.minApplyInbox=(name,ops)=>{if(doneAt["_ib_"+name]||!Array.isArray(ops))return false;
-  const get=f=>({tasks,plans,trips,ach,feels,qs,res,temps,meds,shirts,ibus})[f],put=(f,v)=>{if(f==="tasks")tasks=v;else if(f==="plans")plans=v;else if(f==="trips")trips=v;else if(f==="ach")ach=v;else if(f==="feels")feels=v;else if(f==="qs")qs=v;else if(f==="res")res=v;else if(f==="temps")temps=v;else if(f==="meds")meds=v;else if(f==="shirts")shirts=v;else if(f==="ibus")ibus=v};
+  const get=f=>({tasks,plans,trips,ach,feels,qs,res,temps,meds,shirts,ibus,aiw})[f],put=(f,v)=>{if(f==="tasks")tasks=v;else if(f==="plans")plans=v;else if(f==="trips")trips=v;else if(f==="ach")ach=v;else if(f==="feels")feels=v;else if(f==="qs")qs=v;else if(f==="res")res=v;else if(f==="temps")temps=v;else if(f==="meds")meds=v;else if(f==="shirts")shirts=v;else if(f==="ibus")ibus=v;else if(f==="aiw")aiw=v};
   let n=0;ops.forEach(o=>{try{let a=o.f?get(o.f):[];if(o.f&&!Array.isArray(a)){a=[];put(o.f,a)}
     if(o.t==="add"&&o.v&&o.v.id&&!a.some(x=>x&&x.id===o.v.id)){a.push(o.v);if(o.f==="tasks"&&Array.isArray(seen)&&!seen.includes(o.v.id))seen.push(o.v.id);n++}
     else if(o.t==="set"){const it=a.find(x=>x&&x.id===o.id);if(it){it[o.k]=o.v;n++}}
@@ -2065,7 +2101,7 @@ const roomWidget=()=>{
   $("rw").hidden=false;$("rw").setAttribute("aria-label",`Room. Open room view`);
 };
 $("cats").addEventListener("click",e=>{const cf=e.target.closest("[data-f]");if(cf){filter=cf.dataset.f==="cal"&&filter==="cal"?lastNonCal:cf.dataset.f;if(filter==="cal"){calSel=TODAY;calMon=TODAY.slice(0,7)}showDone=false;buzz();render();return}const b=e.target.closest("[data-tc]");if(!b)return;tcat=b.dataset.tc;buzz();render()});
-const GROUPS={me:["weight","temp","room","school","feel","mob"],plans:["trips","phone"],work:["res","qs","ach"]},SUBL={temp:"Body temp",qs:"Questions",mob:"Mobile data",feel:"Feelings",weight:"Weight",room:"Room",school:"School",trips:"Trips",phone:"Plans",res:"Research",ach:"Achievements"},lastSub={me:"weight",plans:"trips",work:"res"};
+const GROUPS={me:["weight","temp","room","school","feel","mob"],plans:["trips","phone"],work:["res","qs","aiw","ach"]},SUBL={aiw:"AI wait",temp:"Body temp",qs:"Questions",mob:"Mobile data",feel:"Feelings",weight:"Weight",room:"Room",school:"School",trips:"Trips",phone:"Plans",res:"Research",ach:"Achievements"},lastSub={me:"weight",plans:"trips",work:"res"};
 const subOK=v=>!(v==="weight"&&!W)&&!(v==="school"&&!C)&&!(v==="room"&&!R);
 $("subnav").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;filter=b.dataset.s;buzz();render();window.scrollTo({top:0,behavior:reduce?"auto":"smooth"})});
 $("tabbar").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;const v=b.dataset.v;filter=v==="tasks"?lastTask:GROUPS[v]?(subOK(lastSub[v])?lastSub[v]:GROUPS[v].find(subOK)):v;buzz();render();window.scrollTo({top:0,behavior:reduce?"auto":"smooth"})});
@@ -2156,7 +2192,7 @@ const loadData=async()=>{if(loading)return;loading=true;
   if(w&&JSON.stringify(w)!==JSON.stringify(W)){W=w;ch=true}
   if(r&&JSON.stringify(r)!==JSON.stringify(R)){R=r;roomBuilt=false;ch=true}
   loading=false;if(ch)render()};
-const APP_VERSION="2026-12-12.2";
+const APP_VERSION="2026-12-17.1";
 let verShown=false;
 const checkVersion=async()=>{if(verShown)return;try{const t=await fetch("index.html?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"");const m=t.match(/APP_VERSION="([^"]+)"/);
   if(m&&m[1]!==APP_VERSION){verShown=true;const b=document.createElement("button");b.className="upd";b.type="button";b.innerHTML="<b>New version ready</b><span>Tap to update</span>";b.onclick=()=>location.reload();document.body.appendChild(b)}}catch(e){}};
@@ -2184,7 +2220,7 @@ load();render();tick();const timer=setInterval(tick,30000);
     if(!bkDone){bkDone=true;(async()=>{try{const bk=db.doc("data/users/"+uid+"/bk-"+TODAY),b=await bk.get();if(!b.exists)await bk.set(d)}catch(e){}})()}
     if(unsynced&&base){push();return}
     if(base&&(d.updatedAt||0)===(base.updatedAt||0)){if(!busy)setSync("ok","Synced");return}
-    const lost=(!Array.isArray(d.temps)&&temps.length)||(!Array.isArray(d.meds)&&meds.length)||(!Array.isArray(d.shirts)&&shirts.length)||(!Array.isArray(d.ibus)&&ibus.length)||(d.fpin===undefined&&!!fpin);const added=adopt(d)||lost;base=clone(d);local();render();if(added){unsynced=true;push()}else if(!busy)setSync("ok","Synced");
+    const lost=(!Array.isArray(d.temps)&&temps.length)||(!Array.isArray(d.meds)&&meds.length)||(!Array.isArray(d.shirts)&&shirts.length)||(!Array.isArray(d.ibus)&&ibus.length)||(d.fpin===undefined&&!!fpin)||(!Array.isArray(d.aiw)&&aiw.length);const added=adopt(d)||lost;base=clone(d);local();render();if(added){unsynced=true;push()}else if(!busy)setSync("ok","Synced");
     try{window.minOnSynced&&window.minOnSynced()}catch(e){}
   },()=>{clearTimeout(wait);setSync("off","Not synced")});
 }catch(e){setSync("off","Not synced")}})();
