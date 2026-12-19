@@ -339,7 +339,25 @@ body:not([data-view=tasks]) #chips{display:none}
 .xbtn.pk:hover{background:var(--blue);color:#fff}
 .mine{font-size:13px;font-weight:800;color:var(--blue);white-space:nowrap}
 @media(max-width:420px){.plmain>b{font-size:18px}.plmain h2{font-size:21px}}
-.fphd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.fplock{border:0;background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:700;padding:8px 12px;border-radius:999px;cursor:pointer;margin-top:4px}.fpbox{text-align:center;padding:28px 20px 22px}.fpic{font-size:40px;line-height:1}.fpbox h3{margin:10px 0 4px;font-size:20px}.fpsub{margin:0 0 16px;color:var(--sub);font-size:14px}.fpin{display:block;width:100%;max-width:240px;margin:0 auto 12px;box-sizing:border-box;text-align:center;font:inherit;font-size:24px;letter-spacing:.4em;padding:12px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}.fpin::placeholder{letter-spacing:normal;font-size:16px}.fpgo{min-width:160px;background:#3182f6;color:#fff}.fpgo[disabled]{opacity:.5}.fplink{border:0;background:none;color:var(--sub);font:inherit;font-size:13px;font-weight:600;margin-top:12px;cursor:pointer;text-decoration:underline}.fpch{display:block;margin:-6px 4px 12px}.fpbox .fperr{margin:12px 0 0;color:#e03131;font-size:14px;font-weight:600}.rtog{width:100%;border:0;background:none;font:inherit;color:inherit;padding:0;cursor:pointer;text-align:left}.rtog span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:65%}.rlist{list-style:none;margin:10px 0 4px;padding:0}.rstop{display:flex;align-items:center;gap:10px;min-height:40px}.rdot{flex:none;width:14px;height:14px;border-radius:50%;border:3px solid #3182f6;background:var(--card);margin:0 5px}.rdot.s{background:#3182f6}.rdot.e{background:#0ca678;border-color:#0ca678}.rst{flex:1;min-width:0}.rst b{display:block;font-size:15px}.rst small{display:block;font-size:12px;opacity:.7;font-weight:600}.ract{display:flex;gap:2px;flex:none}.rleg{display:flex;align-items:center;gap:10px;margin-left:11px;padding:4px 0 4px 14px;border-left:2.5px dashed #3182f6;opacity:.95}.rlic{font-size:18px;margin-left:-28px;background:var(--card);border-radius:50%;width:26px;height:26px;display:grid;place-content:center}.rltx{font-size:13px;line-height:1.4}.rltx b{font-weight:800}.rlist>li{border-top:0!important;border-bottom:0!important}.rform label{text-align:left;align-items:stretch}.rform label small{display:inline}.trhero .rdot{border-color:#fff;background:transparent}.trhero .rdot.s{background:#fff}.trhero .rdot.e{background:#63e6be;border-color:#63e6be}.trhero .rleg{border-left-color:rgba(255,255,255,.75)}.trhero .rlic{background:transparent}.rform{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.rform label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;min-width:0}.rform label small{font-weight:500;opacity:.7}.rform input,.rform select{font:inherit;font-size:16px;padding:9px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-width:0;width:100%;box-sizing:border-box}.rfb{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}.redit{margin:6px 0}.plhd{margin:6px 4px 14px}.plhd h2{margin:0;font-size:28px;font-weight:900;letter-spacing:-.04em}.plhd p{margin:4px 0 0;color:var(--sub);font-size:14px;font-weight:600}
+.fphd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.fplock{border:0;background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:700;padding:8px 12px;border-radius:999px;cursor:pointer;margin-top:4px}.fpbox{text-align:center;padding:28px 20px 22px}.fpic{font-size:40px;line-height:1}.fpbox h3{margin:10px 0 4px;font-size:20px}.fpsub{margin:0 0 16px;color:var(--sub);font-size:14px}.fpin{display:block;width:100%;max-width:240px;margin:0 auto 12px;box-sizing:border-box;text-align:center;font:inherit;font-size:24px;letter-spacing:.4em;padding:12px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}.fpin::placeholder{letter-spacing:normal;font-size:16px}.fpgo{min-width:160px;background:#3182f6;color:#fff}.fpgo[disabled]{opacity:.5}.fplink{border:0;background:none;color:var(--sub);font:inherit;font-size:13px;font-weight:600;margin-top:12px;cursor:pointer;text-decoration:underline}.fpch{display:block;margin:-6px 4px 12px}.fpbox .fperr{margin:12px 0 0;color:#e03131;font-size:14px;font-weight:600}.rtog{width:100%;border:0;background:none;font:inherit;color:inherit;padding:0;cursor:pointer;text-align:left}.rtog span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:65%}
+.rhint{margin:6px 0 12px;font-size:12px;opacity:.75}.rflow{display:flex;flex-direction:column;align-items:stretch}
+.rnode{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;position:relative;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.rnode b{display:block;font-size:16px;line-height:1.3;padding-right:52px}.rnode small{display:block;font-size:13px;color:var(--sub);margin-top:3px;font-weight:600}
+.rbdg{position:absolute;top:10px;right:12px;white-space:nowrap;line-height:1.5;font-size:11px;font-weight:800;color:var(--sub);background:var(--card);border-radius:999px;padding:2px 8px}
+.rnode.s{border-color:#3182f6}.rnode.s .rbdg{background:#3182f6;color:#fff}.rnode.e{border-color:#0ca678}.rnode.e .rbdg{background:#0ca678;color:#fff}.rnode.on{cursor:default;border-color:#3182f6}
+.rarw{position:relative;display:flex;align-items:center;justify-content:center;min-height:64px;padding:8px 0}.rarw.short{min-height:22px;padding:0}
+.rline{position:absolute;left:50%;top:0;bottom:6px;width:0;border-left:3px solid #3182f6;transform:translateX(-50%)}.rline::after{content:"";position:absolute;left:-8px;bottom:-7px;border:6.5px solid transparent;border-top:8px solid #3182f6}.rline.dash{border-left-style:dashed;opacity:.6}.rline.dash::after{display:none}
+.rline{z-index:0}.rchip{position:relative;z-index:2;display:flex;align-items:center;gap:8px;max-width:82%;border:0;border-radius:999px;padding:7px 14px 7px 10px;background:#e8f3ff;color:#1b64da;font:inherit;cursor:pointer;text-align:left;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.rem{font-size:18px;line-height:1}.rct{min-width:0}.rct b{display:block;font-size:13px;font-weight:800}.rct small{display:block;font-size:12px;opacity:.85;line-height:1.35;overflow-wrap:anywhere}
+.rins{position:absolute;right:4px;top:50%;transform:translateY(-50%);z-index:1;width:30px;height:30px;border-radius:50%;border:1.5px dashed currentColor;background:transparent;color:inherit;font:inherit;font-size:18px;font-weight:700;cursor:pointer;opacity:.7}
+.radd{width:100%;border:2px dashed var(--line);border-radius:16px;background:transparent;color:inherit;font:inherit;font-weight:800;padding:12px;cursor:pointer}
+.rform{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rform label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;min-width:0;text-align:left;align-items:stretch}.rform label small{display:inline;font-weight:500;opacity:.7}
+.rform input,.rform select{font:inherit;font-size:16px;padding:9px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-width:0;width:100%;box-sizing:border-box}
+.rfb{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap}.rfx{display:flex;gap:6px;margin-right:auto}.rmini{border:1.5px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:700;border-radius:10px;padding:7px 10px;cursor:pointer}.rmini.rdl{color:#e03131;border-color:#ffc9c9}
+.trhero .rnode{background:#fff;color:#191f28;border-color:transparent}.trhero .rnode small{color:#4e5968}.trhero .rnode .rbdg{background:#f2f4f6;color:#4e5968}.trhero .rnode.s{border-color:#fff}.trhero .rnode.s .rbdg{background:#3182f6;color:#fff}.trhero .rnode.e{border-color:#63e6be}.trhero .rnode.e .rbdg{background:#0ca678;color:#fff}.trhero .rnode.on{border-color:#fff}
+.trhero .rnode .rform label{color:#191f28}.trhero .rnode input,.trhero .rnode select{background:#f2f4f6;color:#191f28;border-color:#e5e8eb}.trhero .rmini{color:#191f28;border-color:#e5e8eb}.trhero .rnode .svbtn:not(.pri){background:#f2f4f6;color:#191f28}
+.trhero .rline{border-left-color:#fff}.trhero .rline::after{border-top-color:#fff}.trhero .rchip{background:#d0e3ff;color:#1b4fb0}.trhero .radd{border-color:rgba(255,255,255,.6)}
+.plhd{margin:6px 4px 14px}.plhd h2{margin:0;font-size:28px;font-weight:900;letter-spacing:-.04em}.plhd p{margin:4px 0 0;color:var(--sub);font-size:14px;font-weight:600}
 .plcard{background:var(--card);border-radius:24px;padding:18px;margin-top:10px;box-shadow:var(--shadow);animation:in .35s cubic-bezier(.2,.9,.2,1) both}
 .plct{display:flex;align-items:center;gap:4px}.plct h3{flex:1;margin:0;font-size:18px;font-weight:800;letter-spacing:-.03em}
 .plw{display:inline-block;margin-top:8px;background:var(--blue-soft);color:var(--blue);font-size:13px;font-weight:800;border-radius:10px;padding:5px 10px}
@@ -1428,23 +1446,28 @@ const trOpen=new Set();
 const RMODES=[["flight","✈️","Flight"],["train","🚄","Train"],["metro","🚇","Metro"],["bus","🚌","Bus"],["taxi","🚕","Taxi / Grab"],["car","🚗","Car"],["walk","🚶","Walk"],["boat","⛴️","Boat"],["other","➡️","Other"]];
 const rMode=k=>RMODES.find(m=>m[0]===k)||RMODES[RMODES.length-1];
 const rOpen=new Set();let rEdit=null;
-const routeForm=(q,i)=>{const x=i!=null?q.route[i]:null,first=i!=null?i===0:!(q.route||[]).length;
-  return `<form class="rform" data-rf="${esc(q.id)}"${i!=null?` data-ri="${i}"`:""}>
-    <label>Place<input name="p" maxlength="80" required placeholder="${first?"Where I start":"Next place"}" value="${x?esc(x.p):""}"></label>
-    <label><span>When <small>(optional)</small></span><input name="w" maxlength="40" placeholder="e.g. 23 Dec 10:00" value="${x?esc(x.w||""):""}"></label>
+/* rEdit: "<trip>:<i>" edit stop i · "<trip>:+<i>" insert a new stop before i · "<trip>:+end" add at the end */
+const routeForm=(q,key)=>{const L=q.route||[],ins=key.startsWith("+"),at=ins?(key==="+end"?L.length:+key.slice(1)):+key,x=ins?null:L[at],first=at===0;
+  return `<form class="rform" data-rf="${esc(q.id)}" data-rk="${key}">
+    <label>Place<input name="p" maxlength="80" required placeholder="${first?"Where I start":"Place"}" value="${x?esc(x.p):""}"></label>
+    <label><span>When <small>(optional)</small></span><input name="w" maxlength="60" placeholder="e.g. 23 Dec 10:00" value="${x?esc(x.w||""):""}"></label>
     ${first?"":`<label>How I get here<select name="m">${RMODES.map(([k,e,n])=>`<option value="${k}"${(x?x.m:"")===k?" selected":""}>${e} ${n}</option>`).join("")}</select></label>
     <label><span>Details <small>(optional)</small></span><input name="d" maxlength="160" placeholder="e.g. flight no., line, price, exit" value="${x?esc(x.d||""):""}"></label>`}
-    <div class="rfb">${i!=null?`<button type="button" class="svbtn" data-rcancel="1">Cancel</button>`:""}<button type="submit" class="svbtn pri">${i!=null?"Save":"Add stop"}</button></div></form>`};
-const routeHtml=q=>{const L=q.route||[],open=rOpen.has(q.id);
-  const hd=`<button type="button" class="prh rtog" data-rtog="${esc(q.id)}" aria-expanded="${open}"><b>🗺️ Route</b><span>${L.length?`${L.length} stop${L.length===1?"":"s"}${!open&&L.length>1?` · ${esc(L[0].p)} → ${esc(L[L.length-1].p)}`:""}`:"Plan how I go"} ${open?"▴":"▾"}</span></button>`;
+    <div class="rfb">${ins?"":`<span class="rfx">${at>0?`<button type="button" class="rmini" data-rup="${esc(q.id)}:${at}" aria-label="Move up">↑</button>`:""}${at<L.length-1?`<button type="button" class="rmini" data-rdn="${esc(q.id)}:${at}" aria-label="Move down">↓</button>`:""}<button type="button" class="rmini rdl" data-rdel="${esc(q.id)}:${at}">Delete</button></span>`}
+      <button type="button" class="svbtn" data-rcancel="1">Cancel</button><button type="submit" class="svbtn pri">${ins?"Add":"Save"}</button></div></form>`};
+const routeHtml=q=>{const L=q.route||[],open=rOpen.has(q.id),id=esc(q.id),ed=rEdit&&rEdit.startsWith(q.id+":")?rEdit.slice(q.id.length+1):null;
+  const hd=`<button type="button" class="prh rtog" data-rtog="${id}" aria-expanded="${open}"><b>🗺️ Route</b><span>${L.length?`${L.length} stop${L.length===1?"":"s"}${!open&&L.length>1?` · ${esc(L[0].p)} → ${esc(L[L.length-1].p)}`:""}`:"Plan how I go"} ${open?"▴":"▾"}</span></button>`;
   if(!open)return `<div class="prep route">${hd}</div>`;
-  const rows=L.map((x,i)=>{const [,em,nm]=rMode(x.m);
-    if(rEdit===q.id+":"+i)return `<li class="redit">${routeForm(q,i)}</li>`;
-    return `${i?`<li class="rleg"><span class="rlic" aria-hidden="true">${em}</span><span class="rltx"><b>${nm}</b>${x.d?` · ${esc(x.d)}`:""}</span></li>`:""}
-      <li class="rstop"><span class="rdot${i===0?" s":i===L.length-1?" e":""}" aria-hidden="true"></span><span class="rst"><b>${esc(x.p)}</b>${x.w?`<small>${esc(x.w)}</small>`:""}</span>
-      <span class="ract">${i?`<button type="button" class="prx" data-rup="${esc(q.id)}:${i}" aria-label="Move ${esc(x.p)} up">↑</button>`:""}<button type="button" class="prx" data-red="${esc(q.id)}:${i}" aria-label="Edit ${esc(x.p)}">✎</button><button type="button" class="prx" data-rdel="${esc(q.id)}:${i}" aria-label="Remove ${esc(x.p)}">×</button></span></li>`}).join("");
-  return `<div class="prep route">${hd}${L.length?`<ol class="rlist">${rows}</ol>`:`<p class="wempty">No stops yet. Add where you start, then each place in order.</p>`}
-    ${rEdit&&rEdit.startsWith(q.id+":")?"":routeForm(q,null)}</div>`};
+  let h="";
+  L.forEach((x,i)=>{
+    if(i){const [,em,nm]=rMode(x.m);
+      h+=`<div class="rarw"><span class="rline" aria-hidden="true"></span><button type="button" class="rchip" data-red="${id}:${i}" aria-label="Edit how I get to ${esc(x.p)}"><span class="rem">${em}</span><span class="rct"><b>${nm}</b>${x.d?`<small>${esc(x.d)}</small>`:""}</span></button><button type="button" class="rins" data-rins="${id}:${i}" aria-label="Add a stop here">+</button></div>`}
+    if(ed==="+"+i)h+=`<div class="rnode on">${routeForm(q,"+"+i)}</div><div class="rarw short"><span class="rline" aria-hidden="true"></span></div>`;
+    h+=ed===String(i)?`<div class="rnode on">${routeForm(q,String(i))}</div>`
+      :`<button type="button" class="rnode${i===0?" s":i===L.length-1&&L.length>1?" e":""}" data-red="${id}:${i}"><span class="rbdg">${i===0?"Start":i===L.length-1?"Goal":i+1}</span><b>${esc(x.p)}</b>${x.w?`<small>${esc(x.w)}</small>`:""}</button>`});
+  const tail=ed==="+end"?`${L.length?`<div class="rarw short"><span class="rline" aria-hidden="true"></span></div>`:""}<div class="rnode on">${routeForm(q,"+end")}</div>`
+    :`${L.length?`<div class="rarw short"><span class="rline dash" aria-hidden="true"></span></div>`:""}<button type="button" class="radd" data-radd="${id}">+ ${L.length?"Add next stop":"Add where I start"}</button>`;
+  return `<div class="prep route">${hd}<p class="rhint">${L.length?"Tap a box or arrow to edit it. Tap + to put a stop in between.":"Build the flow one stop at a time."}</p><div class="rflow">${h}${tail}</div></div>`};
 const kindL=k=>k==="business"?"Business":k==="both"?"Business + Personal":"Personal";
 const drawTrips=()=>{
   const T=TODAY,list=(trips||[]).filter(t=>t.to>=T).sort((a,b)=>a.from<b.from?-1:1),past=(trips||[]).filter(t=>t.to<T).sort((a,b)=>a.from<b.from?1:-1);
@@ -1477,11 +1500,15 @@ $("trips").addEventListener("click",e=>{
   const tm=e.target.closest("[data-tmore]");if(tm){const id=tm.dataset.tmore;trOpen.has(id)?trOpen.delete(id):trOpen.add(id);drawTrips();return}
   const te=e.target.closest("[data-tedit]");if(te){tripEdit=te.dataset.tedit;const q=trips.find(x=>x.id===tripEdit);tripKind=q?q.kind:"personal";drawTrips();setTimeout(()=>{const f=$("trform");if(f)f.scrollIntoView({block:"start",behavior:"smooth"});const m=$("tr-m");if(te.dataset.tmem&&m)m.focus()},40);return}
   const rt=e.target.closest("[data-rtog]");if(rt){const id=rt.dataset.rtog;rOpen.has(id)?rOpen.delete(id):rOpen.add(id);rEdit=null;drawTrips();return}
+  const rFocus=()=>{const f=document.querySelector(".rnode.on input");if(f){f.focus();f.closest(".rnode").scrollIntoView({block:"center",behavior:"smooth"})}};
   if(e.target.closest("[data-rcancel]")){rEdit=null;drawTrips();return}
   const rq=b=>{const [id,i]=b.split(":"),q=trips.find(x=>x.id===id);return q&&q.route&&q.route[+i]?[q,+i]:[null,0]};
-  const ru=e.target.closest("[data-rup]");if(ru){const [q,i]=rq(ru.dataset.rup);if(!q||i<1)return;const R2=q.route;[R2[i-1],R2[i]]=[R2[i],R2[i-1]];buzz();save();drawTrips();return}
-  const re=e.target.closest("[data-red]");if(re){rEdit=re.dataset.red;drawTrips();const f=document.querySelector(".redit input");if(f)f.focus();return}
-  const rd=e.target.closest("[data-rdel]");if(rd){const [q,i]=rq(rd.dataset.rdel);if(!q)return;const [gone]=q.route.splice(i,1);rEdit=null;buzz();save();drawTrips();toast(`${gone.p} removed`,()=>{q.route.splice(i,0,gone);save();drawTrips()});return}
+  const ru=e.target.closest("[data-rup]");if(ru){const [q,i]=rq(ru.dataset.rup);if(!q||i<1)return;const R2=q.route;[R2[i-1],R2[i]]=[R2[i],R2[i-1]];if(i-1===0){delete R2[0].m;delete R2[0].d}rEdit=q.id+":"+(i-1);buzz();save();drawTrips();return}
+  const rn=e.target.closest("[data-rdn]");if(rn){const [q,i]=rq(rn.dataset.rdn);if(!q||i>=q.route.length-1)return;const R2=q.route;[R2[i],R2[i+1]]=[R2[i+1],R2[i]];if(i===0){delete R2[0].m;delete R2[0].d}rEdit=q.id+":"+(i+1);buzz();save();drawTrips();return}
+  const ri2=e.target.closest("[data-rins]");if(ri2){const [id,i]=ri2.dataset.rins.split(":");rEdit=id+":+"+i;drawTrips();rFocus();return}
+  const ra=e.target.closest("[data-radd]");if(ra){rEdit=ra.dataset.radd+":+end";drawTrips();rFocus();return}
+  const re=e.target.closest("[data-red]");if(re){rEdit=re.dataset.red;drawTrips();rFocus();return}
+  const rd=e.target.closest("[data-rdel]");if(rd){const [q,i]=rq(rd.dataset.rdel);if(!q)return;const [gone]=q.route.splice(i,1);if(i===0&&q.route[0]){delete q.route[0].m;delete q.route[0].d}rEdit=null;buzz();save();drawTrips();toast(`${gone.p} removed`,()=>{q.route.splice(i,0,gone);save();drawTrips()});return}
   const gx=e.target.closest("[data-tgx]");if(gx){const [id,i]=gx.dataset.tgx.split(":"),q=trips.find(x=>x.id===id);if(!q||!q.gifts)return;const [gone]=q.gifts.splice(+i,1);buzz();save();drawTrips();toast(`${gone.t} removed`,()=>{q.gifts.splice(+i,0,gone);save();drawTrips()});return}
   const wt=e.target.closest("[data-wt]");if(wt){const [id,k]=wt.dataset.wt.split(":");wishTab[id]=k;buzz();drawTrips();return}
   const wx=e.target.closest("[data-twx]");if(wx){const [id,k,i]=wx.dataset.twx.split(":"),q=trips.find(x=>x.id===id);if(!q||!q.wish||!q.wish[k])return;const [gone]=q.wish[k].splice(+i,1);buzz();save();drawTrips();toast(`${gone.t} removed`,()=>{q.wish[k].splice(+i,0,gone);save();drawTrips()});return}
@@ -1490,9 +1517,10 @@ $("trips").addEventListener("click",e=>{
 });
 $("trips").addEventListener("change",e=>{const g=e.target.dataset.tg;if(g){const [id,i]=g.split(":"),q=trips.find(x=>x.id===id);if(!q||!q.gifts||!q.gifts[+i])return;q.gifts[+i].d=e.target.checked?1:0;buzz();save();drawTrips();return}const w=e.target.dataset.tw;if(w){const [id,k,i]=w.split(":"),q=trips.find(x=>x.id===id);if(!q||!q.wish||!q.wish[k]||!q.wish[k][+i])return;q.wish[k][+i].d=e.target.checked?1:0;buzz();save();drawTrips();return}const k=e.target.dataset.tp;if(!k)return;const [id,i]=k.split(":"),q=trips.find(x=>x.id===id);if(!q)return;q.prep[+i].d=e.target.checked?1:0;buzz();save();drawTrips()});
 $("trips").addEventListener("submit",e=>{const rf=e.target.dataset.rf;if(rf){e.preventDefault();const q=trips.find(x=>x.id===rf);if(!q)return;const F=e.target.elements,v={p:F.p.value.trim(),w:F.w.value.trim()};if(!v.p)return;
-    if(F.m){v.m=F.m.value;v.d=F.d.value.trim()}q.route=Array.isArray(q.route)?q.route:[];
-    const ri=e.target.dataset.ri;if(ri!=null){const old=q.route[+ri];if(old)q.route[+ri]=Object.assign({},old,v);if(+ri===0){delete q.route[0].m;delete q.route[0].d}rEdit=null}else q.route.push(v);
-    buzz();save();drawTrips();if(ri==null){const f=document.querySelector(`[data-rf="${rf}"]:not([data-ri]) input`);if(f)f.focus()}return}
+    if(F.m){v.m=F.m.value;v.d=F.d.value.trim()}q.route=Array.isArray(q.route)?q.route:[];const k=e.target.dataset.rk;
+    if(k.startsWith("+")){const at=k==="+end"?q.route.length:+k.slice(1);if(at===0&&q.route[0]&&!q.route[0].m)q.route[0].m="other";q.route.splice(at,0,v)}
+    else{const at=+k,old=q.route[at];if(old)q.route[at]=Object.assign({},old,v);if(at===0){delete q.route[0].m;delete q.route[0].d}}
+    rEdit=null;buzz();save();drawTrips();return}
   const ga=e.target.dataset.tga;if(ga){e.preventDefault();const [a,b]=e.target.querySelectorAll("input"),to=a.value.trim(),t=b.value.trim(),q=trips.find(x=>x.id===ga);if(!to||!t||!q)return;(q.gifts=q.gifts||[]).push({to,t,d:0});buzz();save();drawTrips();const f=document.querySelector(`[data-tga="${ga}"] input`);if(f)f.focus();return}
   const wa=e.target.dataset.twa;if(wa){e.preventDefault();const [id,k]=wa.split(":"),v=e.target.querySelector("input").value.trim(),q=trips.find(x=>x.id===id);if(!v||!q)return;q.wish=q.wish||{};(q.wish[k]=q.wish[k]||[]).push({t:v,d:0});buzz();save();drawTrips();const f=document.querySelector(`[data-twa="${wa}"] input`);if(f)f.focus();return}
   const pa=e.target.dataset.tpa;if(pa){e.preventDefault();const inp=e.target.querySelector("input"),v=inp.value.trim();if(!v)return;const q=trips.find(x=>x.id===pa);if(!q)return;(q.prep=q.prep||[]).push({t:v,d:0});buzz();save();drawTrips();const f=document.querySelector(`[data-tpa="${pa}"] input`);if(f)f.focus();return}
@@ -1695,15 +1723,15 @@ $("feel").addEventListener("submit",async e=>{const id=e.target.id;if(id!=="fpse
   fpFails++;fpMsg="Wrong passcode.";if(fpFails>=5){fpWait=Date.now()+30e3;fpFails=0}drawFeel()},true);
 
 /* ---- inbox: items Claude adds for Min (offline app only; applied once, tracked in doneAt) ---- */
-window.minInboxApplied=name=>!!doneAt["_ib_"+name];
-window.minApplyInbox=(name,ops)=>{if(doneAt["_ib_"+name]||!Array.isArray(ops))return false;
+window.minInboxApplied=name=>!!doneAt["_ib2_"+name]||(!!doneAt["_ib_"+name]&&name<"20261219-1530");
+window.minApplyInbox=(name,ops)=>{if(window.minInboxApplied(name)||!Array.isArray(ops))return false;
   const get=f=>({tasks,plans,trips,ach,feels,qs,res,temps,meds,shirts,ibus})[f],put=(f,v)=>{if(f==="tasks")tasks=v;else if(f==="plans")plans=v;else if(f==="trips")trips=v;else if(f==="ach")ach=v;else if(f==="feels")feels=v;else if(f==="qs")qs=v;else if(f==="res")res=v;else if(f==="temps")temps=v;else if(f==="meds")meds=v;else if(f==="shirts")shirts=v;else if(f==="ibus")ibus=v};
   let n=0;ops.forEach(o=>{try{let a=o.f?get(o.f):[];if(o.f&&!Array.isArray(a)){a=[];put(o.f,a)}
     if(o.t==="add"&&o.v&&o.v.id&&!a.some(x=>x&&x.id===o.v.id)){a.push(o.v);if(o.f==="tasks"&&Array.isArray(seen)&&!seen.includes(o.v.id))seen.push(o.v.id);n++}
-    else if(o.t==="set"){const it=a.find(x=>x&&x.id===o.id);if(it){it[o.k]=o.v;n++}}
+    else if(o.t==="set"||o.t==="set2"){const it=a.find(x=>x&&x.id===o.id)||(o.where&&a.find(x=>x&&String(x.where||"").trim().toLowerCase()===String(o.where).toLowerCase()));if(it){it[o.k]=o.v;n++}}
     else if(o.t==="del"){const i=a.findIndex(x=>x&&x.id===o.id);if(i>=0){a.splice(i,1);n++}}
     else if(o.t==="fpinreset"){fpin=null;feelOpen=false;n++}}catch(e){}});
-  doneAt["_ib_"+name]=Date.now();save();render();if(n)toast(n===1?"Claude added 1 update":"Claude added "+n+" updates");return true};
+  doneAt["_ib_"+name]=doneAt["_ib2_"+name]=Date.now();save();render();if(n)toast(n===1?"Claude added 1 update":"Claude added "+n+" updates");return true};
 let MOB=null,mobLoading=false;
 const drawMob=()=>{
   const el=$("mob");
@@ -2187,7 +2215,7 @@ const loadData=async()=>{if(loading)return;loading=true;
   if(w&&JSON.stringify(w)!==JSON.stringify(W)){W=w;ch=true}
   if(r&&JSON.stringify(r)!==JSON.stringify(R)){R=r;roomBuilt=false;ch=true}
   loading=false;if(ch)render()};
-const APP_VERSION="2026-12-19.1";
+const APP_VERSION="2026-12-19.3";
 let verShown=false;
 const checkVersion=async()=>{if(verShown)return;try{const t=await fetch("index.html?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"");const m=t.match(/APP_VERSION="([^"]+)"/);
   if(m&&m[1]!==APP_VERSION){verShown=true;const b=document.createElement("button");b.className="upd";b.type="button";b.innerHTML="<b>New version ready</b><span>Tap to update</span>";b.onclick=()=>location.reload();document.body.appendChild(b)}}catch(e){}};
