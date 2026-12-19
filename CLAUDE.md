@@ -14,3 +14,4 @@ No personal data in plain text in this repo. Everything personal is encrypted to
 - **"reset my feelings passcode"**: inbox op `[{"t":"fpinreset"}]` (clears state.fpin; Min sets a new one on next open).
 - To change one field of an item use `{"t":"set2","f":"trips","id":"bkk","where":"Bangkok","k":"route","v":[...]}` (`where` = fallback match for trips). Use `set2` (not `set`): an outdated app ignores it and the current app still applies it later.
 - Never put personal data (bookings, names, places) in index.html or any plain file; only in encrypted inbox/data files.
+- To add to a list inside an item (e.g. a present): `{"t":"push2","f":"trips","id":"bkk","where":"Bangkok","k":"gifts","v":{"id":"g<ms>","to":"Father","t":"Polo shirt","d":0,"b":0}}` (b:0 = to buy, b:1 = bought; d = given).
