@@ -1443,7 +1443,7 @@ const giftHtml=q=>{if(!q.gifts)return "";const G=q.gifts,gv=G.filter(x=>x.d).len
   <form class="pradd gadd" data-tga="${esc(q.id)}"><input class="gto-in" maxlength="40" placeholder="For who" aria-label="Present for who" required><input maxlength="100" placeholder="Present" aria-label="Present" required><button type="submit" class="svbtn pri">Add</button></form></div>`};
 const trOpen=new Set();
 /* ---- Route: stops of a trip in order, and how I get to each one ---- */
-const RMODES=[["flight","✈️","Flight"],["train","🚄","Train"],["metro","🚇","Metro"],["bus","🚌","Bus"],["taxi","🚕","Taxi / Grab"],["car","🚗","Car"],["walk","🚶","Walk"],["boat","⛴️","Boat"],["other","➡️","Other"]];
+const RMODES=[["flight","✈️","Flight"],["train","🚄","Train"],["metro","🚇","Metro"],["bus","🚌","Bus"],["taxi","🚕","Taxi / Bolt"],["car","🚗","Car"],["walk","🚶","Walk"],["boat","⛴️","Boat"],["other","➡️","Other"]];
 const rMode=k=>RMODES.find(m=>m[0]===k)||RMODES[RMODES.length-1];
 const rOpen=new Set();let rEdit=null;
 /* rEdit: "<trip>:<i>" edit stop i · "<trip>:+<i>" insert a new stop before i · "<trip>:+end" add at the end */
@@ -2216,7 +2216,7 @@ const loadData=async()=>{if(loading)return;loading=true;
   if(w&&JSON.stringify(w)!==JSON.stringify(W)){W=w;ch=true}
   if(r&&JSON.stringify(r)!==JSON.stringify(R)){R=r;roomBuilt=false;ch=true}
   loading=false;if(ch)render()};
-const APP_VERSION="2026-12-19.4";
+const APP_VERSION="2026-12-19.5";
 let verShown=false;
 const checkVersion=async()=>{if(verShown)return;try{const t=await fetch("index.html?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"");const m=t.match(/APP_VERSION="([^"]+)"/);
   if(m&&m[1]!==APP_VERSION){verShown=true;const b=document.createElement("button");b.className="upd";b.type="button";b.innerHTML="<b>New version ready</b><span>Tap to update</span>";b.onclick=()=>location.reload();document.body.appendChild(b)}}catch(e){}};
