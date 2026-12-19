@@ -1705,6 +1705,7 @@ const drawFeel=()=>{const el=$("feel");if(!el)return;
     if(w)setTimeout(()=>{if(filter==="feel"&&!feelOpen)drawFeel()},1e3);else setTimeout(()=>{const i=$("fp-u");if(i)i.focus()},30);return}
   fpArm();drawFeel0();
   const hd=el.querySelector(".fphd");if(hd&&!el.querySelector("[data-fpchange]"))hd.insertAdjacentHTML("afterend",`<button type="button" class="fplink fpch" data-fpchange="1">Change passcode</button>`)};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(()=>{try{window.minOnSynced&&window.minOnSynced()}catch(e){}},1500)});
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&feelOpen){feelOpen=false;feelEdit=null;if(filter==="feel")drawFeel()}});
 $("feel").addEventListener("click",e=>{
   if(e.target.closest("[data-flock]")){feelOpen=false;feelEdit=null;fpMsg="";drawFeel();return}
@@ -2215,7 +2216,7 @@ const loadData=async()=>{if(loading)return;loading=true;
   if(w&&JSON.stringify(w)!==JSON.stringify(W)){W=w;ch=true}
   if(r&&JSON.stringify(r)!==JSON.stringify(R)){R=r;roomBuilt=false;ch=true}
   loading=false;if(ch)render()};
-const APP_VERSION="2026-12-19.3";
+const APP_VERSION="2026-12-19.4";
 let verShown=false;
 const checkVersion=async()=>{if(verShown)return;try{const t=await fetch("index.html?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"");const m=t.match(/APP_VERSION="([^"]+)"/);
   if(m&&m[1]!==APP_VERSION){verShown=true;const b=document.createElement("button");b.className="upd";b.type="button";b.innerHTML="<b>New version ready</b><span>Tap to update</span>";b.onclick=()=>location.reload();document.body.appendChild(b)}}catch(e){}};
@@ -2236,6 +2237,7 @@ load();render();tick();const timer=setInterval(tick,30000);
     if(snap.metadata.fromCache)return;
     clearTimeout(wait);
     if(snap.metadata.hasPendingWrites)return;
+    setTimeout(()=>{try{window.minOnSynced&&window.minOnSynced()}catch(e){}},800);
     if(!snap.exists){srv={updatedAt:0};if(unsynced||tasks.length)push();return}
     const d=clone(snap.data());if(!Array.isArray(d.tasks))return;
     if(stamp&&(d.updatedAt||0)===stamp){srv=d;if(!unsynced){base=clone(d);if(!busy)setSync("ok","Synced")}return}
@@ -2244,7 +2246,6 @@ load();render();tick();const timer=setInterval(tick,30000);
     if(unsynced&&base){push();return}
     if(base&&(d.updatedAt||0)===(base.updatedAt||0)){if(!busy)setSync("ok","Synced");return}
     const lost=(!Array.isArray(d.temps)&&temps.length)||(!Array.isArray(d.meds)&&meds.length)||(!Array.isArray(d.shirts)&&shirts.length)||(!Array.isArray(d.ibus)&&ibus.length)||(d.fpin===undefined&&!!fpin);const added=adopt(d)||lost;base=clone(d);local();render();if(added){unsynced=true;push()}else if(!busy)setSync("ok","Synced");
-    try{window.minOnSynced&&window.minOnSynced()}catch(e){}
   },()=>{clearTimeout(wait);setSync("off","Not synced")});
 }catch(e){setSync("off","Not synced")}})();
 }
