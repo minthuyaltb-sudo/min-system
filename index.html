@@ -361,7 +361,11 @@ body:not([data-view=tasks]) #chips{display:none}
 .llist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.lrow{display:flex;align-items:center;gap:4px;background:var(--bg);border-radius:14px;padding:4px 4px 4px 0;box-shadow:0 1px 4px rgba(0,0,0,.06)}.lrow.on{display:block;padding:10px}
 .lmain{flex:1;min-width:0;text-align:left;border:0;background:none;font:inherit;color:var(--ink);padding:9px 6px 9px 14px;cursor:pointer}.lmain b{display:block;font-size:15px;line-height:1.3}.lmain small{display:block;margin-top:2px;font-size:13px;color:var(--sub);font-weight:600;line-height:1.35;overflow-wrap:anywhere}
 .lmv{flex:none;border:0;border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:12px;font-weight:800;padding:7px 8px;cursor:pointer}.lrow .prx{color:var(--sub)}
-.lempty{margin:4px 2px 6px;font-size:14px;opacity:.8}.ladd{margin-top:12px}.lato{display:block;font-size:12px;font-weight:800;opacity:.8;margin-bottom:6px}
+.lgrp{margin-bottom:14px}.lgh{display:flex;align-items:center;gap:8px;margin:2px 2px 8px;font-size:13px;font-weight:800;letter-spacing:.02em}.lgc{padding:1px 8px;border-radius:999px;background:rgba(127,127,127,.18);font-size:12px}
+.lsug{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.lsug>span{flex:1 1 100%;font-size:12px;font-weight:700;opacity:.8}.lsugb{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:1.5px dashed currentColor;border-radius:12px;background:transparent;color:inherit;font:inherit;font-size:13px;font-weight:700;padding:6px 10px;cursor:pointer;max-width:100%}.lsugb small{font-size:11px;font-weight:600;opacity:.8}
+.lcats{flex:1 1 100%;display:flex;gap:6px}.lcat{flex:1;position:relative;cursor:pointer}.lcat input{position:absolute;opacity:0;pointer-events:none}.lcat span{display:block;text-align:center;padding:8px 4px;border-radius:10px;border:1.5px solid var(--track);font-size:13px;font-weight:800;white-space:nowrap}.lcat input:checked+span{background:#3182f6;border-color:#3182f6;color:#fff}.lcat input:focus-visible+span{outline:2px solid #3182f6;outline-offset:2px}
+.trhero .lgc{background:rgba(255,255,255,.22)}.trhero .ladd .lcat span{border-color:rgba(255,255,255,.35);color:#fff}.trhero .ladd .lcat input:checked+span{background:#fff;color:#1b4fd6;border-color:#fff}.trhero .lrow.on .lcat span{border-color:#e5e8eb;color:#191f28}
+.prep li .lcat{display:block;flex:1;min-height:0;padding:0;gap:0}.prep li .lcat input:checked+span,.trhero .prep li .lcat input:checked+span{text-decoration:none;opacity:1;color:#fff}.llist>li+li,.prep .llist li+li{border-top:0}.lempty{margin:4px 2px 6px;font-size:14px;opacity:.8}.ladd{margin-top:12px}.lato{display:block;font-size:12px;font-weight:800;opacity:.8;margin-bottom:6px}
 .lform{display:flex;flex-wrap:wrap;gap:8px}.lform input,.lform select{flex:1 1 100%;min-width:0;font:inherit;font-size:16px;border:2px solid var(--track);border-radius:12px;padding:0 12px;min-height:44px;color:var(--ink);background:var(--card);box-sizing:border-box}.lform .lgo{flex:1 1 100%}.lfb{flex:1 1 100%;display:flex;gap:8px}.lfb select{flex:1 1 auto}
 .trhero .lseg{background:rgba(255,255,255,.16)}.trhero .lseg button.on{background:#fff;color:#191f28}.trhero .lc{background:rgba(255,255,255,.22)}.trhero .lrow{background:#fff}.trhero .lmain{color:#191f28}.trhero .lmain small{color:#4e5968}.trhero .lmv{background:#f2f4f6;color:#191f28}.trhero .lrow .prx{color:#8b95a1}
 .trhero .ladd .lform input{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff}.trhero .ladd .lform input::placeholder{color:rgba(255,255,255,.7)}.trhero .lform .lgo{background:#fff;color:#1b4fd6}.trhero .lrow.on input,.trhero .lrow.on select{background:#f2f4f6;color:#191f28;border-color:#e5e8eb}.trhero .lrow.on .svbtn:not(.pri){background:#f2f4f6;color:#191f28}
@@ -1452,21 +1456,34 @@ const giftHtml=q=>{if(!q.gifts)return "";const G=q.gifts,gv=G.filter(x=>x.d).len
 const trOpen=new Set();
 /* ---- Luggage: what is in my suitcase and my hand carry, with a note per item ---- */
 const BAGS=[["lug","🧳","Luggage"],["hand","🎒","Hand carry"]];
-const lOpen=new Set(),lTab={};let lEdit=null;
+const LCATS=[["gift","🎁","Gifts"],["dress","👕","Clothes"],["other","📦","Other"]];
+const lOpen=new Set(),lTab={};let lEdit=null,lCatNew="gift";
+const lNorm=t=>String(t||"").toLowerCase().replace(/[^a-z0-9\u1000-\u109f]+/g," ").trim();
+const DRESS_W=/\b(shirts?|t ?shirts?|tee|polo|pants?|trousers|jeans|shorts|skirts?|dress(es)?|jackets?|coats?|hoodie|sweater|cardigan|socks?|underwear|bra|pyjamas?|pajamas?|leggings?|longyi|clothes|clothing|outfit|uniform|shoes|sandals|slippers|belt|cap|hat|scarf)\b/;
+const giftMatch=(q,t)=>{const n=lNorm(t);if(!n)return false;if(/\b(gift|gifts|present|presents)\b/.test(n))return true;
+  return (q.gifts||[]).some(g=>{const w=lNorm(g.t).split(" ").filter(x=>x.length>2).slice(0,2);return w.length&&w.every(x=>n.includes(x))})};
+const lCat=(q,x)=>x.c||(giftMatch(q,x.t)?"gift":DRESS_W.test(lNorm(x.t))?"dress":"other");
+const catPick=(sel,name)=>`<div class="lcats" role="radiogroup" aria-label="Kind">${LCATS.map(([k,e,n])=>`<label class="lcat"><input type="radio" name="${name}" value="${k}"${sel===k?" checked":""}><span>${e} ${n}</span></label>`).join("")}</div>`;
 const bagForm=(q,it)=>`<form class="lform" data-lf="${esc(q.id)}"${it?` data-lid="${esc(it.id)}"`:""}>
-    <input name="t" maxlength="80" required placeholder="Item, e.g. Passport" value="${it?esc(it.t):""}" aria-label="Item">
-    <input name="n" maxlength="160" placeholder="Note (optional), e.g. front pocket" value="${it?esc(it.n||""):""}" aria-label="Note">
+    ${catPick(it?lCat(q,it):lCatNew,it?"c":"cn")}
+    <input name="t" maxlength="80" required placeholder="Item, e.g. Polo shirt" value="${it?esc(it.t):""}" aria-label="Item">
+    <input name="n" maxlength="160" placeholder="Note (optional), e.g. for Father, front pocket" value="${it?esc(it.n||""):""}" aria-label="Note">
     ${it?`<div class="lfb"><select name="b" aria-label="Which bag">${BAGS.map(([k,e,n])=>`<option value="${k}"${it.b===k?" selected":""}>${e} ${n}</option>`).join("")}</select><button type="button" class="svbtn" data-lcancel="1">Cancel</button><button type="submit" class="svbtn pri">Save</button></div>`:`<button type="submit" class="svbtn pri lgo">Add</button>`}</form>`;
 const bagHtml=q=>{const L=Array.isArray(q.luggage)?q.luggage:[],open=lOpen.has(q.id),id=esc(q.id),tab=lTab[q.id]||"lug",cnt=k=>L.filter(x=>x.b===k).length;
   const hd=`<button type="button" class="prh rtog" data-ltog="${id}" aria-expanded="${open}"><b>🧳 Luggage</b><span>${L.length?`🧳 ${cnt("lug")} · 🎒 ${cnt("hand")}`:"What's in my bags"} ${open?"▴":"▾"}</span></button>`;
   if(!open)return `<div class="prep bags">${hd}</div>`;
   const I=L.filter(x=>x.b===tab),[,te,tn]=BAGS.find(b=>b[0]===tab);
+  const row=x=>lEdit===x.id?`<li class="lrow on">${bagForm(q,x)}</li>`:`<li class="lrow"><button type="button" class="lmain" data-led="${id}:${esc(x.id)}" aria-label="Edit ${esc(x.t)}"><b>${esc(x.t)}</b>${x.n?`<small>${esc(x.n)}</small>`:""}</button><button type="button" class="lmv" data-lmv="${id}:${esc(x.id)}" aria-label="Move to ${tab==="lug"?"hand carry":"luggage"}" title="Move to ${tab==="lug"?"hand carry":"luggage"}">${tab==="lug"?"→🎒":"→🧳"}</button><button type="button" class="prx" data-ldel="${id}:${esc(x.id)}" aria-label="Remove ${esc(x.t)}">×</button></li>`;
+  /* presents from the Presents list that are not packed yet */
+  const packed=L.map(x=>lNorm(x.t)),todo=(q.gifts||[]).filter(g=>{const w=lNorm(g.t).split(" ").filter(x=>x.length>2).slice(0,2);return !(w.length&&packed.some(p=>w.every(x=>p.includes(x))))});
+  const groups=LCATS.map(([k,e,n])=>{const G=I.filter(x=>lCat(q,x)===k);
+    if(!G.length&&!(k==="gift"&&todo.length))return "";
+    return `<div class="lgrp"><div class="lgh"><span>${e} ${n}</span><span class="lgc">${G.length}</span></div>${G.length?`<ul class="llist">${G.map(row).join("")}</ul>`:""}
+      ${k==="gift"&&todo.length?`<div class="lsug"><span>Not packed yet from Presents — tap to add to ${te}:</span>${todo.map(g=>`<button type="button" class="lsugb" data-lgift="${id}:${(q.gifts||[]).indexOf(g)}">＋ ${esc(g.t)}<small>For ${esc(g.to)}</small></button>`).join("")}</div>`:""}</div>`}).join("");
   return `<div class="prep bags">${hd}
     <div class="lseg" role="tablist">${BAGS.map(([k,e,n])=>`<button type="button" role="tab" aria-selected="${tab===k}" class="${tab===k?"on":""}" data-ltab="${id}:${k}"><span class="le">${e}</span>${n}<span class="lc">${cnt(k)}</span></button>`).join("")}</div>
-    ${I.length?`<ul class="llist">${I.map(x=>lEdit===x.id?`<li class="lrow on">${bagForm(q,x)}</li>`:`<li class="lrow"><button type="button" class="lmain" data-led="${id}:${esc(x.id)}" aria-label="Edit ${esc(x.t)}"><b>${esc(x.t)}</b>${x.n?`<small>${esc(x.n)}</small>`:""}</button><button type="button" class="lmv" data-lmv="${id}:${esc(x.id)}" aria-label="Move to ${tab==="lug"?"hand carry":"luggage"}" title="Move to ${tab==="lug"?"hand carry":"luggage"}">${tab==="lug"?"→🎒":"→🧳"}</button><button type="button" class="prx" data-ldel="${id}:${esc(x.id)}" aria-label="Remove ${esc(x.t)}">×</button></li>`).join("")}</ul>`
-      :`<p class="lempty">${te} Nothing in your ${tn.toLowerCase()} yet.</p>`}
+    ${groups||`<p class="lempty">${te} Nothing in your ${tn.toLowerCase()} yet.</p>`}
     ${lEdit?"":`<div class="ladd"><span class="lato">Add to ${te} ${tn}</span>${bagForm(q,null)}</div>`}</div>`};
-/* ---- Route: stops of a trip in order, and how I get to each one ---- */
 const RMODES=[["flight","✈️","Flight"],["train","🚄","Train"],["metro","🚇","Metro"],["bus","🚌","Bus"],["taxi","🚕","Taxi / Bolt"],["car","🚗","Car"],["walk","🚶","Walk"],["boat","⛴️","Boat"],["other","➡️","Other"]];
 const rMode=k=>RMODES.find(m=>m[0]===k)||RMODES[RMODES.length-1];
 const rOpen=new Set();let rEdit=null;
@@ -1527,6 +1544,7 @@ $("trips").addEventListener("click",e=>{
   const lb=e.target.closest("[data-ltab]");if(lb){const [id,k]=lb.dataset.ltab.split(":");lTab[id]=k;lEdit=null;drawTrips();return}
   if(e.target.closest("[data-lcancel]")){lEdit=null;drawTrips();return}
   const lq=v=>{const [id,iid]=v.split(":"),q=trips.find(x=>x.id===id),L=q&&Array.isArray(q.luggage)?q.luggage:[],i=L.findIndex(x=>x.id===iid);return [q,i]};
+  const lg=e.target.closest("[data-lgift]");if(lg){const [id,gi]=lg.dataset.lgift.split(":"),q=trips.find(x=>x.id===id),g=q&&q.gifts&&q.gifts[+gi];if(!g)return;q.luggage=Array.isArray(q.luggage)?q.luggage:[];q.luggage.push({id:"lg"+Date.now(),t:g.t,n:"For "+g.to,b:lTab[id]||"lug",c:"gift",at:Date.now()});buzz();save();drawTrips();toast(`${g.t} packed`);return}
   const le=e.target.closest("[data-led]");if(le){lEdit=le.dataset.led.split(":")[1];drawTrips();const f=document.querySelector(".lrow.on input");if(f)f.focus();return}
   const lm=e.target.closest("[data-lmv]");if(lm){const [q,i]=lq(lm.dataset.lmv);if(!q||i<0)return;const it=q.luggage[i];it.b=it.b==="lug"?"hand":"lug";buzz();save();drawTrips();toast(`${it.t} moved to ${it.b==="lug"?"luggage":"hand carry"}`,()=>{it.b=it.b==="lug"?"hand":"lug";save();drawTrips()});return}
   const ld=e.target.closest("[data-ldel]");if(ld){const [q,i]=lq(ld.dataset.ldel);if(!q||i<0)return;const [gone]=q.luggage.splice(i,1);buzz();save();drawTrips();toast(`${gone.t} removed`,()=>{q.luggage.splice(i,0,gone);save();drawTrips()});return}
@@ -1549,7 +1567,7 @@ $("trips").addEventListener("click",e=>{
 });
 $("trips").addEventListener("change",e=>{const g=e.target.dataset.tg;if(g){const [id,i]=g.split(":"),q=trips.find(x=>x.id===id);if(!q||!q.gifts||!q.gifts[+i])return;q.gifts[+i].d=e.target.checked?1:0;buzz();save();drawTrips();return}const w=e.target.dataset.tw;if(w){const [id,k,i]=w.split(":"),q=trips.find(x=>x.id===id);if(!q||!q.wish||!q.wish[k]||!q.wish[k][+i])return;q.wish[k][+i].d=e.target.checked?1:0;buzz();save();drawTrips();return}const k=e.target.dataset.tp;if(!k)return;const [id,i]=k.split(":"),q=trips.find(x=>x.id===id);if(!q)return;q.prep[+i].d=e.target.checked?1:0;buzz();save();drawTrips()});
 $("trips").addEventListener("submit",e=>{const lf=e.target.dataset.lf;if(lf){e.preventDefault();const q=trips.find(x=>x.id===lf);if(!q)return;const F=e.target.elements,t=F.t.value.trim(),n=F.n.value.trim();if(!t)return;q.luggage=Array.isArray(q.luggage)?q.luggage:[];
-    const lid=e.target.dataset.lid;if(lid){const it=q.luggage.find(x=>x.id===lid);if(it){it.t=t;it.n=n;if(F.b)it.b=F.b.value}lEdit=null}else{const b=lTab[q.id]||"lug";q.luggage.push({id:"lg"+Date.now(),t,n,b,at:Date.now()})}
+    const lid=e.target.dataset.lid;if(lid){const it=q.luggage.find(x=>x.id===lid);if(it){it.t=t;it.n=n;if(F.b)it.b=F.b.value;if(F.c&&F.c.value)it.c=F.c.value}lEdit=null}else{const b=lTab[q.id]||"lug",c=(F.cn&&F.cn.value)||"other";lCatNew=c;q.luggage.push({id:"lg"+Date.now(),t,n,b,c,at:Date.now()})}
     buzz();save();drawTrips();if(!lid){const f=document.querySelector(`[data-lf="${lf}"]:not([data-lid]) input`);if(f)f.focus()}return}
   const rf=e.target.dataset.rf;if(rf){e.preventDefault();const q=trips.find(x=>x.id===rf);if(!q)return;const F=e.target.elements,v={p:F.p.value.trim(),w:F.w.value.trim()};if(!v.p)return;
     if(F.m){v.m=F.m.value;v.d=F.d.value.trim()}q.route=Array.isArray(q.route)?q.route:[];const k=e.target.dataset.rk;
@@ -2252,7 +2270,7 @@ const loadData=async()=>{if(loading)return;loading=true;
   if(w&&JSON.stringify(w)!==JSON.stringify(W)){W=w;ch=true}
   if(r&&JSON.stringify(r)!==JSON.stringify(R)){R=r;roomBuilt=false;ch=true}
   loading=false;if(ch)render()};
-const APP_VERSION="2026-12-20.1";
+const APP_VERSION="2026-12-20.2";
 let verShown=false;
 const checkVersion=async()=>{if(verShown)return;try{const t=await fetch("index.html?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"");const m=t.match(/APP_VERSION="([^"]+)"/);
   if(m&&m[1]!==APP_VERSION){verShown=true;const b=document.createElement("button");b.className="upd";b.type="button";b.innerHTML="<b>New version ready</b><span>Tap to update</span>";b.onclick=()=>location.reload();document.body.appendChild(b)}}catch(e){}};
